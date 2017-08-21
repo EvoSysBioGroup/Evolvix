@@ -25,141 +25,20 @@ package Evolvix.Internal_Rep.Protobuf;
 
 // Imported files
 import "Evolvix_Protobuf_Basic.proto";
-import "Evolvix_Protobuf_General.proto";
+// import "Evolvix_Protobuf_General.proto";
 
 
 /////////////////////////// Category specific section composition ////////////////////// 
- 
-message Model_Sections {  
+
+message Task_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     // redesign these later
-    optional string                 Model_Type                      = 1;    //  
-    optional string                 Model_Definition_Error          = 2;    //  
-
+    optional string               Task_Type                    = 1;    //  
+    optional string               Task_Definition_Error        = 2;    //  
 }
 
 
-message MassActionAlgebra_Model {  
-    // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
-    // Out-comment the Sections that are not currently needed
-    // redesign these later
-    
-    
-    optional string                 Name_Brief = 31;
-    optional string                 Name_Explicit = 32;
-    optional string                 Name_Summarizing = 33;
-    optional string                 Name_Technical = 34;
-    repeated string                 Name_Synonyms = 35;
-    
-    
-    optional string                 Model_InfoBlock                     = 1;    //  
-    optional string                 Model_Errors                        = 2;    //  
-
-    optional double                 Time_Current_Simulated              = 3  [default = 0 ]; // is always model local ....must update this to enable entrainment of clocks...
-
-    repeated MassActionAlgebra_Compartment       Compartment                 = 4;    //  allows any migration.... as long as the compartment can be found...
-    
-    
-
-}
-
-message MassActionAlgebra_Compartment {                 
-    // 0 Dimensional = Compact 0 Dim        TODO: Resolve question if 0Dim compartments are compact or can have a deep inside...
-    // TODO: be consistent in giving all compartments an inside deep and outside beyond
-    
-    optional string                 Name_Brief = 31;
-    optional string                 Name_Explicit = 32;
-    optional string                 Name_Summarizing = 33;
-    optional string                 Name_Technical = 34;
-    repeated string                 Name_Synonyms = 35;
-    
-    
-    optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
-
-    optional double                 PlacesEach_Size_of_Core              = 2  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 PlacesEach_Size_of_Boundary          = 3  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-
-    optional double                 PlacesShut_Size_of_Inactive_Core     = 4  [default = 0 ];  // subtract from Size before using!
-    optional double                 PlacesShut_Size_of_Inactive_Boundary = 5     [default = 0 ];  // subtract from Size before using! 
-    
-    
-    optional double                 PlacesOpen_Size_of_Core              = 6  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 PlacesOpen_Size_of_Boundary          = 7  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-    
-    optional double                 PlacesFree_Size_of_Core              = 8  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 PlacesFree_Size_of_Boundary          = 9  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-    
-    optional double                 PlacesUsed_Size_of_Core              = 10  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 PlacesUsed_Size_of_Boundary          = 11  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-    
-    optional double                 PlacerDice_Size_of_Core              = 12  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 PlacerDice_Size_of_Boundary          = 13  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-    
-    
-    optional double                 Temperature_Core       = 14  [default = 1 ]; // measure of distribution of Speed of movement in core
-    optional double                 Temperature_Boundary   = 15  [default = 1 ]; // measure of distribution of Speed of movement in boundary
-     
-    optional double                 Speed_MeanOf_AllParticlesIn_Core       = 16  [default = 1 ]; // averaged over all types of parts... same units of time and Size / adjusted for dimensionality 
-    optional double                 Speed_MeanOf_AllParticlesIn_Boundary   = 17  [default = 1 ]; // same units of time and Size / adjusted for dimensionality 
-     
-    optional double                 Pressure_in_Core               = 18  [default = 1 ]; // measure of distribution of compression of particles in core
-    optional double                 Pressure_in_Boundary           = 19  [default = 1 ]; // measure of distribution of compression of particles in boundary
-    optional double                 Pressure_on_InsideBoundary     = 20  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
-    optional double                 Pressure_on_OutsideBoundary    = 21  [default = 1 ]; // measure of distribution of pressure of  on   boundary from outside (balancing pressure from inside)
-     
-    optional double                 ParticleDensity_per_SizeOfCore       = 22  [default = 1 ]; // measure of distribution of compression of particles in core
-    optional double                 ParticleDensity_per_SizeOfBoundary   = 23  [default = 1 ]; // measure of distribution of pressure of core on   boundary
-     
-}
-
-
-message    MassActionAlgebra_Part {
-
-    
-    optional string                 Name_Brief = 31;
-    optional string                 Name_Explicit = 32;
-    optional string                 Name_Summarizing = 33;
-    optional string                 Name_Technical = 34;
-    repeated string                 Name_Synonyms = 35;
-    
-
-    optional double                 Dimension                       = 1  [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
-    
-    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentCore               = 2  [default = 1 ]; // measured in the places units of the compartment core
-    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary          = 3  [default = 1 ]; // measured in the places units of the boundary
-                                    // for membrane bound parts, vs cytosolic either of these can be zero...
-
-// PlacesEach inside
-    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_Core                        = 6  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary           = 7  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-
-    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore              = 4  [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary          = 5  [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-
-// SpaceNames
-    optional string                 Inside_Boundary_of_Boundary_Core_SpaceName                        = 8  [default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional string                 Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName             = 9  [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-
-    optional string                 DeepInside_Compartment_of_DeepInnerCore_SpaceName                  = 10  [default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
-    optional string                 DeepInside_Compartment_of_DeepInnerBoundary_SpaceName            = 11  [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
-
-    
-    optional double                 TemperatureOf_ParticlesIn_Core       = 12  [default = 1 ]; // measure of distribution of Speed of movement of movement in core
-    optional double                 TemperatureOf_ParticlesIn_Boundary   = 13  [default = 1 ]; // measure of distribution of Speed of movement of movement in boundary
-    
-    optional double                 Speed_MeanOf_ParticlesIn_Core       = 14  [default = 0 ];  // subtract from Size before using!
-    optional double                 Speed_MeanOf_ParticlesIn_Boundary = 15     [default = 0 ];  // subtract from Size before using! 
-    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16     [default = 0 ];  // subtract from Size before using! 
-    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17     [default = 0 ];  // subtract from Size before using! 
-
-    optional double                 Pressure_in_Core               = 18  [default = 1 ]; // measure of distribution of compression of particles in core
-    optional double                 Pressure_in_Boundary           = 19  [default = 1 ]; // measure of distribution of compression of particles in boundary
-    optional double                 Pressure_on_Boundary_to_Outside     = 20  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
-    optional double                 Pressure_on_Boundary_to_Inside     = 21  [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
-
-
-} 
  
 message Query_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
@@ -168,14 +47,106 @@ message Query_Sections {
     optional string               Query_Type                    = 1;    //  
     optional string               Query_Definition_Error        = 2;    //  
 }
- 
-message Task_Sections {  
+  
+message Model_Sections {  
     // Use protocol buffer tag numbers that correspond to the sequence of Sections defined in Evolvix
     // Out-comment the Sections that are not currently needed
     // redesign these later
-    optional string               Task_Type                    = 1;    //  
-    optional string               Task_Definition_Error        = 2;    //  
+    repeated string                 Model_Type                      = 1;    //  
+    repeated string                 Model_Definition_Error          = 2;    //  
+    repeated string                 Model_Simulation_Error          = 3;    //  
+    
+    optional Compute_Resource_Manager_Type  Compute_Resource_Manager    = 4;    //
+
+    optional double                             Time_Current_Simulated  = 10  [default = 0 ];   // is always model local ....must update this to enable entrainment of clocks...
+    repeated MassActionAlgebra_Compartment      Compartment             = 11;                   //  allows any migration.... as long as the compartment can be found...
+
 }
+
+
+message MassActionAlgebra_Compartment {                 
+    // 0 Dimensional = Compact 0 Dim        TODO: Resolve question if 0Dim compartments are compact or can have a deep inside...
+    // TODO: be consistent in giving all compartments an inside deep and outside beyond
+
+    
+    optional double                 Dimension                       = 1 ;    // [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
+
+    optional double                 PlacesEach_Size_of_Core              = 2 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesEach_Size_of_Boundary          = 3 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional double                 PlacesShut_Size_of_Inactive_Core     = 4  ;    //[default = 0 ];  // subtract from Size before using!
+    optional double                 PlacesShut_Size_of_Inactive_Boundary = 5  ;    //   [default = 0 ];  // subtract from Size before using! 
+    
+    
+    optional double                 PlacesOpen_Size_of_Core              = 6 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesOpen_Size_of_Boundary          = 7 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacesFree_Size_of_Core              = 8 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesFree_Size_of_Boundary          = 9 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacesUsed_Size_of_Core              = 10 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacesUsed_Size_of_Boundary          = 11 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    optional double                 PlacerDice_Size_of_Core              = 12 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 PlacerDice_Size_of_Boundary          = 13 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+    
+    
+    optional double                 Temperature_Core       = 14  ;    //[default = 1 ]; // measure of distribution of Speed of movement in core
+    optional double                 Temperature_Boundary   = 15 ;    // [default = 1 ]; // measure of distribution of Speed of movement in boundary
+     
+    optional double                 Speed_MeanOf_AllParticlesIn_Core       = 16 ;    // [default = 1 ]; // averaged over all types of parts... same units of time and Size / adjusted for dimensionality 
+    optional double                 Speed_MeanOf_AllParticlesIn_Boundary   = 17 ;    // [default = 1 ]; // same units of time and Size / adjusted for dimensionality 
+     
+    optional double                 Pressure_in_Core               = 18 ;    // [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 Pressure_in_Boundary           = 19;    //  [default = 1 ]; // measure of distribution of compression of particles in boundary
+    optional double                 Pressure_on_InsideBoundary     = 20 ;    // [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
+    optional double                 Pressure_on_OutsideBoundary    = 21 ;    // [default = 1 ]; // measure of distribution of pressure of  on   boundary from outside (balancing pressure from inside)
+     
+    optional double                 ParticleDensity_per_SizeOfCore       = 22 ;    // [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 ParticleDensity_per_SizeOfBoundary   = 23 ;    // [default = 1 ]; // measure of distribution of pressure of core on   boundary
+     
+}
+
+
+message    MassActionAlgebra_Part {
+
+ 
+    optional double                 Dimension                       = 1 ;    // [default = 0 ]; // 0...3D   // merely informative, should not matter 0 = not thought about it....
+    
+    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentCore               = 2 ;    // [default = 1 ]; // measured in the places units of the compartment core
+    optional double                 Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary          = 3 ;    // [default = 1 ]; // measured in the places units of the boundary
+                                    // for membrane bound parts, vs cytosolic either of these can be zero...
+
+// PlacesEach inside
+    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_Core                        = 6 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary           = 7 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore              = 4 ;    // [default = 1 ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional double                 DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary          = 5 ;    // [default = 1 ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+// SpaceNames
+    optional string                 Inside_Boundary_of_Boundary_Core_SpaceName                        = 8  ;    //[default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional string                 Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName             = 9 ;    // [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    optional string                 DeepInside_Compartment_of_DeepInnerCore_SpaceName                  = 10 ;    // [default = "" ]; // Compartment_    1D = Lenght, 2D= Area, 3D = Volume
+    optional string                 DeepInside_Compartment_of_DeepInnerBoundary_SpaceName            = 11 ;    // [default = "" ]; // 1D = PointAttraction, 2D= Line, 3D = Area
+
+    
+    optional double                 TemperatureOf_ParticlesIn_Core       = 12 ;    // [default = 1 ]; // measure of distribution of Speed of movement of movement in core
+    optional double                 TemperatureOf_ParticlesIn_Boundary   = 13 ;    // [default = 1 ]; // measure of distribution of Speed of movement of movement in boundary
+    
+    optional double                 Speed_MeanOf_ParticlesIn_Core       = 14 ;    // [default = 0 ];  // subtract from Size before using!
+    optional double                 Speed_MeanOf_ParticlesIn_Boundary = 15   ;    //  [default = 0 ];  // subtract from Size before using! 
+    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16  ;    //   [default = 0 ];  // subtract from Size before using! 
+    optional double                 Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17  ;    //   [default = 0 ];  // subtract from Size before using! 
+
+    optional double                 Pressure_in_Core               = 18 ;            // [default = 1 ]; // measure of distribution of compression of particles in core
+    optional double                 Pressure_in_Boundary           = 19 ;           // [default = 1 ]; // measure of distribution of compression of particles in boundary
+    optional double                 Pressure_on_Boundary_to_Outside     = 20  ;    // [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
+    optional double                 Pressure_on_Boundary_to_Inside     = 21  ;    // [default = 1 ]; // measure of distribution of pressure of core on inside of boundary
+
+
+} 
 
 
 message Part_Sections {  
@@ -193,6 +164,7 @@ message Part_Is_Section_Fields {
 }
 message Part_Does_Section_Fields {  
     optional Field_Part_Population              Population              = 1;    //
+    optional MassActionAlgebra_Part             MAA_Part_Properties             = 2;    //
     
     // Future:  If ever we need any action participation independent form population Amount changes...
     //          Consider bundeling them with whatever the property is that is being affected (e.g. molecular states, mutation Amounts,... vs part Amounts)    
@@ -221,7 +193,7 @@ message Action_Does_Section_Fields {
     // The information is stored twice in case Forward and Backward reactions are specified in Evolvix.    
     optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Forward       = 1;    //  
     optional Field_Action_PartTransformation_ExponentialWaitingTime           PartTransformation_ExponentialWaitingTime_Backward      = 2;    //  
-    
+     
 }
 
 
@@ -256,6 +228,9 @@ message  TimeSeries_Is_Section_Fields {
 }
 message  TimeSeries_Does_Section_Fields {  
     optional Field_TimeSeries_Amount_Details         Amount_Details         = 1;    //  
+    optional   int64        TimeSeries_ObservationRecordings2disk_MaxCount   = 7 [ default = 1000000 ];  // 1e6 should be good for now... Calculate from Simulation HD storage limits...
+    optional   int64        TimeSeries_ObservationRecordings2disk_UsedCount   = 8 [ default = 0 ];  //  Calculate from counting every time a new result is written out...
+    
 }
 
 
@@ -287,12 +262,36 @@ message Simulation_Does_Section_Fields {
     
     optional int64                  Number_Of_Runs                  = 7;
     optional string                 Method_of_Simulation                            = 8;    // 2014 addition
-    optional string                 Simulation_Type_Stochastic_Deterministic        = 9;    // 2014 addition
-    optional string                 Simulation_Type_Precise_Approximation          = 10;    // 2014 addition
+    optional string                 Simulation_Type_Stochastic_Deterministic        = 9;    // 2014 addition    ???
+    optional string                 Simulation_Type_Precise_Approximation          = 10;    // 2014 addition    ????? 
     
     
-	optional		string			Computing_Time_Maxmum_Expression_in_Sec    = 11;    // 2014 addition
-	optional		double			Computing_Time_Maxmum_in_Sec			   = 12;    // 2014 addition
+    optional  Compute_Environment   Compute_Environment_Active_Simulating  = 11 ; //   allow for more than one ==> fall back computing environment
+
+                               /* 
+    
+                                optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_LiveRuns_Interactive    = 11 [ default = "60 " ];     // 2014 addition
+                                optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_BatchRuns_MyComputer    = 12 [ default = "3600" ];    // 2014 addition
+                                optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_BatchRuns_CloudServer  = 13 [ default = "72000" ];   // 2017 addition
+
+        
+                                optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_LiveRuns_Interactive			   = 14 [ default = 60 ];    // 2014 addition     
+                                optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_BatchRuns_MyComputer			   = 15 [ default = 3600 ];    // 2014 addition     
+                                optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_BatchRuns_CloudServer			   = 16 [ default = 72000 ];    // 2017 addition     
+        
+                                optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_LiveRuns_Interactive			   = 17 [ default = "1e6"  ];    // 2017 addition     
+                                optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_MyComputer			   = 18 [ default = "10e6"  ];    // 2017 addition     
+                                optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_CloudServer			   = 19 [ default =  "10e6"  ];    // 2017 addition     
+    
+        
+                                optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_LiveRuns_Interactive			   = 20 [ default = 1e6 ];    // 2017 addition     
+                                optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_MyComputer			   = 21 [ default = 10e6 ];    // 2017 addition     
+                                optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_CloudServer			   = 22 [ default = 10e6  ];    // 2017 addition     
+    
+                                */ 
+
+	
+    optional        int64                  DebugVerbosity_Current                  = 50  [ default = 1000];   // 2017 addition
 
     
 }
@@ -808,6 +807,70 @@ message Field_Simulation_Details_SSA_SDM {
 		optional    ErrorTolerance          Accuracy            = 2 ; // 
 
 } // end message Field_Simulation_Details_SSA_SDM
+
+
+
+
+
+
+
+message Compute_Environment {
+
+    optional    string   Type_Name      = 1 ; //  
+    optional    string   Item_Name      = 2 ; //  
+    optional    string   WorkUnit_Type_Name      = 6 ; //    
+
+    
+   optional  Limit_Compute_Type   Limit_Enforceable     = 3 ; //  
+   optional  Limit_Compute_Type   Resources_Used        = 4 ; //  
+   optional  Limit_Compute_Type   Resources_Have        = 5 ; //  
+   
+}
+
+
+message Limit_Compute_Type {
+
+   optional  Limit_Enforceable_Type   CPUtime_SumSec            = 1 ; //  
+   optional  Limit_Enforceable_Type   MemoryPeak_Bytes     = 2 ; //  
+   optional  Limit_Enforceable_Type   StorageKeep_Bytes     = 3 ; //  
+   optional  Limit_Enforceable_Type   Transfer_SumBytes     = 4 ; //  
+   optional  Limit_Enforceable_Type   TrafficPeak_BytePerSec     = 5 ; //  
+ 
+
+}
+
+
+message Limit_Enforceable_Type {
+
+   optional  double   MaxHard   = 1 ; //  
+   optional  double   MaxSoft   = 2 ; //  
+   optional  double   Ideal     = 3 ; //  
+   optional  double   MinSoft   = 4 ; //  
+   optional  double   MinHard   = 5 ; //  
+   
+}
+
+
+//////////////////////////////////////////////////////////////////////////////////////////
+// xxxx
+message Compute_Resource_Manager_Type {
+
+
+    // Reviewed syntax to level of OOv1  2017-08-10 Lion + Jocy OK with the following:
+    //    "Limit watch      CPUtime  to  max " ( TimeInSeconds            		    :["sec/sim"]   )?
+    //    "Limit batch      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+    //    "Limit cloud      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+		
+		
+
+   optional  Compute_Environment   Compute_Environment_Active_Scheduling  = 1 ; //  
+   optional  Compute_Environment   Watch_LiveRuns           = 2 ; //  
+   optional  Compute_Environment   BatchRuns_MyComputer     = 3 ; //  
+   optional  Compute_Environment   BatchRuns_CloudServer    = 4 ; //  
+
+        
+    
+} // end message Compute_Resource_Manager
 
 
 

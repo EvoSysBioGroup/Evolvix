@@ -25,12 +25,12 @@ grammar Evolvix_Language_Definition_ANTLR ;
 		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
 		 					// works without problem, see http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
 
-
+ 
 // TODO: Produce an error message whenever users choose an identifier that is actually a keyword.... (else the parser will complain and it looks like as if out of nowhere...)
 
 options
 {
-    language = Cpp ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
+    language = Cpp  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -181,21 +181,56 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
 
 @lexer::header {
 // Evolvix-lexer file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013,2014
+// Copyright Laurence Loewe 2011,2012,2013,2014,2015,2016,2017
 
 #include <iostream>
+#include <string>
 
 
+#include <Evolvix_Headers/Logger.hpp>
+//////////////////////////////////////////////////
+//
+//  How to do Logging in Evolvix Workers
+//
+//  Add this on top of any header of Evolvix code using the Logger:
+//      #include <Evolvix_Headers/Logger.hpp>
+//  Use Logger as:             
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+//             The macro does not evaluate the insertion operators unless
+//             the message will actually be recorded, so you do not have to
+//             worry about unrecorded messages slowing down the code.
+
+
+
+
+// Do not put any variable declarations above; that leads to compiler/linker errors!
 }
 
 @parser::header {
 // Evolvix-parser file automatically produced by ANTLRv3
-// Copyright Laurence Loewe 2011,2012,2013,2014
+// Copyright Laurence Loewe 2011,2012,2013,2014,2015,2016,2017
 
 #include <iostream>
+#include <string>
 
-// Do not put any variable declarations here; that leads to compiler/linker errors!
 
+#include <Evolvix_Headers/Logger.hpp>
+//////////////////////////////////////////////////
+//
+//  How to do Logging in Evolvix Workers
+//
+//  Add this on top of any header of Evolvix code using the Logger:
+//      #include <Evolvix_Headers/Logger.hpp>
+//  Use Logger as:             
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+//             The macro does not evaluate the insertion operators unless
+//             the message will actually be recorded, so you do not have to
+//             worry about unrecorded messages slowing down the code.
+
+
+
+
+// Do not put any variable declarations above; that leads to compiler/linker errors!
 }
 
 @lexer::traits 
@@ -229,50 +264,202 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
         EPB::Quest* myQuest;
         EIR::Interface_Input*  Quest_Input;
         EIR::Interface_Output* Quest_Output;
+        
     public:
+    
+    	// Functions:
+    
         int Set_Quest(EPB::Quest* quest);
         
-        // The following debug verbosities are above individual files
-        long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.
+        
+        
+    	// -----------------------------------
+	/// Global variables  (2017-08-17 Lion)
+    	// -----------------------------------
+	/// 	Module-wide Parser Variables with Names that are more long-term:
+    	
+    	///	Docu of naming conventions:
+    	/// 	eParseVar_	= 1st level Prefix for module-wide  (was '_Global') Evolvix Parser 
+    	///			  Variables that are visible across all rules of the ANTLR parser
+    	//
+    	///     eCalc_		= 2nd level Prefix for everything related to the Evolvix 
+    	///			  ArithmeticExpression parser implementing MaximalUnAmbiguity = 
+    	///			  MaxiUna Expressions.
+    	///     WhiteSpace_	= 2nd level Prefix for any Whitespace symbols (to help steer future syntax)
+    	//
+    	///     in_ThisFile_	= 3rd level is a Scope Prefix: as parsed in only 1 file or 
+    	///			  'in_AllFiles_' of this quest (if existent), or only 'LatestParse'
+    	///     in_AllFiles_	= 3rd level: in all files that exist for this quest
+    	/// 	LatestParse_	= 3rd level: only applies to the latest parse of the given rule
+    	/// 	Transformed_	= 3rd level: only applies to Transformed variants of the 
+    	///			  latest parse of the given rule
+    	//
+	///     Count_of, _is_, FullText, FragText , CountViolations_of CountOccurrence_of,  CountFragments_of   
+    	///			  4th level Prefix: LowestLevel Type Info: 
+    	///			  is this a count of something or "_is_" (= Bool) or FragText (Fragments) 
+    	///			  or FullText (of denoted unit) applied to some scope
+    	//
+    	///	Topic		= 5th Level is Conceptual Payload of this Name (Topic in freeform)
+    	// -----------------------------------
+
+
+
+        
+ // eCalc		 2017-08-17 	Lion
+        // Global or Module-global variables 
+        //		were previously marked by "eGlobal_" for handing info back to 
+        //		eCalc Evolvix Math ArithmeticExpressions as a whole for further 
+        //		processing elsewhere. 
+        // Approach: 	make one uniquely entered parser rule for expressions that will populate 
+        // 		the global string for the most recent Calc Expression parsed.
+        // 		So the latter is always easily accessible. 
+        // 		It works like the Verbosity settings used for some time. 
+        // 		This is possible, because the ANTLR Parser is NOT parallel.  
+        std::string	eParseVar_eCalc_LatestParse_FullText_FromEvolvix;   	// LatestParse_FullText_FromEvolvix: The payload expr text as parsed by this ANTLR parser for Evolvix. Below are some useful status variables for marking clear transition states
+        std::string	eParseVar_eCalc_Transformed_FullText_ForMuParser;   	// Transformed_FullText_ForMuParser: Construct payload expr text as you go, is ready for MuParser  (e.g. constructed by THIS ANTLR Parser)
+        std::string	eParseVar_eCalc_Transformed_FullText_ForVfGenXML;   	// Transformed_FullText_ForVfGenXML: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+        std::string	eParseVar_eCalc_Transformed_FullText_ForLLVMintR;   	// Transformed_FullText_ForLLVMintR: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+        bool		eParseVar_eCalc_LatestParse_is_WaitingForStart  ;	// LatestParse_is_WaitingForStart  : 	True if  WorkingOnProgress = False and WrappedByMove2EIR = True
+        bool		eParseVar_eCalc_LatestParse_is_WorkingOnProgress; 	// LatestParse_is_WorkingOnProgress:  	True while WaitingForStart = False and DoneAddingSymbols = False
+        bool		eParseVar_eCalc_LatestParse_is_DoneAddingSymbols;  	// LatestParse_is_DoneAddingSymbols:    True while WaitingForStart = False and DoneAddingSymbols = False
+        bool		eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR;	// LatestParse_is_WrappedByMove2EIR:    False since WaitingForStart, True after FnCall places Parse into EIR
+        long		eParseVar_eCalc_LatestParse_Count_of_ExprErrors ;	// LatestParse_Count_of_ExprErrors : >0 only if any problems exist. Details go into next report string 
+        std::string	eParseVar_eCalc_LatestParse_FullText_ErrorReport; 	// LatestParse_FullText_ErrorReport: Accumulate all problem related info here.
+        
+
+	// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+	long		eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK  ; // as judged by the ANTLR implementation for now
+	long		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   ; //  ANTLR implementation could not complete the Parse
+	
+	// eCalc Equation parsing management (cannot track bytes, ==> rather track parsed segments or rules in all expressions) ==> also useful for test case checking...
+	long		eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop  ; 	// To provide overview of calc expression complexity by counting top expressions only
+	long		eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpressions_ParseTry ; 	// These ArithmeticExpressions_ParseTry counters are cumulative, i.e. they include all successful attempts too. 
+	long		eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts  ; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+
+	long		eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop  ; 	// To provide overview of calc expression complexity by counting top expressions only
+	long		eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpressions_ParseTry ; 	// These ArithmeticExpressions_ParseTry counters are cumulative, i.e. they include all successful attempts too. 
+	long		eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts  ; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+
+	// eCalc Semantics of Nothing: tracking the missing expressions	
+	long		eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK    ; // To help with counting various types of implicit calc expressions related syntax use-cases 
+	long		eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation  ; // To help prepare for long-term Evolvix syntax with respect to implicit calc expressions.
+	long		eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule   ; // To help with counting various types of implicit calc expressions related errors 
+	
+	
+
+
+// Whitespace management (TODO: same for Comments + BEST Names management later below)
+	long		eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol  ; // eventually WS may grow to include all invisibles (e.g. other control characters)
+	long		eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK    ; // To help with counting various types of whitespace related syntax use-cases 
+	long		eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation  ; // To help prepare for long-term Evolvix syntax with respect to whitespace.
+	long		eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule   ; // To help with counting various types of whitespace related errors 
+	
+	// to help tell user where spaces are missing:
+	long		eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+	long		eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+
+																																								
+																																									/*
+																																					long	eCalc_ArithmeticExpression_MustHaveOne_Rule_Violation_Counter_AllFilesGlobal ; 	// To help with counting missing calc statements
+																																									long	eCalc_ArithmeticExpression_OptionalWasOmitted_is_OK_Counter_AllFilesGlobal ; 		// To help with counting omitted  implicit calc statements 
+																																								
+																																						
+																																					
+																																							*/
+
+
+
+	/// 	Mid-term names to transition ---- for Module-wide Parser Variables :
+        
+	
+
+	// The following debug verbosities can change while a parser works on individual files
+        long	Debug_Verbosity_Max; 				// max for all executables like parser, transformers, analyzers.  = 1e9 in long int to provide for much flexibility 
+        long	Debug_Verbosity_Min; 				// min for all executables like parser, transformers, analyzers.  = 10 or more to reserve digits for special cases
+        
+        long	Debug_Parser_Verbosity_Current; 	// current verbosity is a state variable for the current Evolvix-wide parser that may change while parsing individual files. // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+        long	Debug_Parser_Verbosity_Max; 		// max for parser verbosity; must stay in general limits above.   = 1e9 in long int to provide for much flexibility 
+        long	Debug_Parser_Verbosity_Min; 		// min for parser verbosity; must stay in general limits above 	  = 10 or more to reserve digits for special cases
+        long	Debug_Parser_Verbosity_Default; 	// Usually best use 999 as default parser verbosity; // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+        
+                 
+
+        // replace in code: 
         
         long	Debug_Parser_Verbosity; 			// verbosity is a current global parser state that is above individual files.
-        long	Debug_Parser_Verbosity_Max; 		// max for parser verbosity; resets current verbosity. 
         
         
-        // TODO: the following Debug switches need redesign...
-        long	Debug_Transformer_Verbosity_Max; 	// max for transformer verbosity; does not allow higher verbosities for any transformer. 
-        long	Debug_Analyzer_Verbosity_Max; 		// max for analyzer verbosity; resets current verbosity. 
-        
-        long	Debug_Transformer_X_Verbosity_Max;  // set specific debug states as needed in individual transformers...	
-        long	Debug_Analyzer_X_Verbosity_Max;  	// ... or analyzers; may not require these variabels here, if Debug states are set directly in the Internal_Rep
-        
+	        // TODO: the following Debug switches need redesign...
+	        // they should maybe all get their own enum of error classification
+	        long	Debug_Transformer_Verbosity_Max; 	// max for transformer verbosity; does not allow higher verbosities for any transformer. 
+	        long	Debug_Analyzer_Verbosity_Max; 		// max for analyzer verbosity; resets current verbosity. 
+	        
+	        long	Debug_Transformer_X_Verbosity_Max;  // set specific debug states as needed in individual transformers...	
+	        long	Debug_Analyzer_X_Verbosity_Max;  	// ... or analyzers; may not require these variabels here, if Debug states are set directly in the Internal_Rep
+	        
         
         // TODO: the following system of switches need to be ordered...
         enum {
-        	DebugParser__Lexer_Errors_enum 					= 100 , 
-        	DebugParser__Parser_Errors_enum 				= 500 , 
+        	DebugParser__Lexer_Errors_enum 				= 100 , 
+        	DebugParser__Parser_Errors_enum 			= 500 , 
         	DebugParser__DebugStatement_Reporting_enum 		= 900 , 
         	
         	DebugParser__Category_Initialization_enum 		= 1000 , 
         	DebugParser__Category_Initialization_PrintAfter_enum 	= 1800 , 
         	DebugParser__Section_Initialization_enum  		= 2000 ,  
-        	DebugParser__Section_Summary_enum		  		= 2500 ,  
+        	DebugParser__Section_Summary_enum		  	= 2500 ,  
         	
         	DebugParser__Field_Initialization_enum  		= 3000 ,  // all f_ rules and i_ rules (implicit...)
-        	DebugParser__Field_Summary_enum  				= 3500 ,   
-        	DebugParser__DetailData_Initialization_enum  	= 4000 ,  
-        	DebugParser__BasicData_Initialization_enum  	= 5000 ,  
+        	DebugParser__Field_Summary_enum  			= 3500 ,   
+        	DebugParser__EvolvixCalcExpression_Summary_enum  	= 3700 ,   
+        	DebugParser__EvolvixCalcExpression_Details_enum  	= 3750 ,   
+        	DebugParser__DetailData_Initialization_enum  		= 4000 ,  
+        	DebugParser__BasicData_Initialization_enum  		= 5000 ,  
         	
-        	DebugParser__BasicData_Level_2_enum  	        = 6000 ,  
-        	DebugParser__BasicData_Level_3_enum  	        = 7000 ,  
-        	DebugParser__BasicData_Level_4_enum  	        = 8000 ,  
+        	DebugParser__BasicData_Level_2_enum  	        	= 6000 ,  
+        	DebugParser__BasicData_Level_3_enum  	        	= 7000 ,  
+        	DebugParser__BasicData_Level_4_enum  	        	= 8000 ,  
 
 
         	DebugParser__Lexer_Initialization_enum  		= 9000 ,  
+        	DebugParser__WhitespaceAndComments_Tracking_enum  	= 100000 ,  
         	
-        	DebugParser__Highes_enum  = 1000000   			// end
+        	DebugParser__Highest_enum  = 1000000   			// end
 
         } ;
+        
+        
+        
+
+        
+        
+		/// 	Short-term Names for Module-wide Parser Variables :
+        
+		std::string			    GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive        ;    
+		std::string			    GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer        ;    
+		std::string			    GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer       ;    
+
+
+				        
+				        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+				        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+				        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+				        std::string	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+				        std::string	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+				        std::string	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+				        bool		Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted; 	// NotYetStarted: True if InProgress = False and Used = True
+				        bool		Evolvix_CalcExpression_CurrentlyParsing__InProgress; 		// InProgress  True while NotYetStarted and Completed = False
+				        bool		Evolvix_CalcExpression_CurrentlyParsing__Completed;  		// Completed:   True while NotYetStarted = False , Completed = False
+				        long		Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  ;  	// ErrorCount: True only if there are any problems:  place msgs in string:
+				        std::string	Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages  ; 	// ErrorMesages: accumulate all problem info here.
+				        bool		Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR  ;   // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+				        
+				        
+        
+        
+        
+        
+        
         
 }
 
@@ -286,12 +473,91 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
             Quest_Input  = new EIR::Interface_Input (myQuest);
             Quest_Output = new EIR::Interface_Output(myQuest);
             
+		 GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive  	= "60"       		;    // 2017 addition
+		 GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer  	= "1000"       		;    // 2017 addition
+		 GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer  	= "72000"       		;    // 2017 addition
 
-            
+		
+		
+
+        
+ 	// eCalc		 2017-08-17 	Lion
+        // Global or Module-global variables 
+        //		were previously marked by "eGlobal_" for handing info back to 
+        //		eCalc Evolvix Math ArithmeticExpressions as a whole for further 
+        //		processing elsewhere. 
+        // Approach: 	make one uniquely entered parser rule for expressions that will populate 
+        // 		the global string for the most recent Calc Expression parsed.
+        // 		So the latter is always easily accessible. 
+        // 		It works like the Verbosity settings used for some time. 
+        // 		This is possible, because the ANTLR Parser is NOT parallel.  
+     	eParseVar_eCalc_LatestParse_FullText_FromEvolvix  = "" ;   	// LatestParse_FullText_FromEvolvix: The payload expr text as parsed by this ANTLR parser for Evolvix. Below are some useful status variables for marking clear transition states
+     	eParseVar_eCalc_Transformed_FullText_ForMuParser  = "" ;   	// Transformed_FullText_ForMuParser: Construct payload expr text as you go, is ready for MuParser  (e.g. constructed by THIS ANTLR Parser)
+     	eParseVar_eCalc_Transformed_FullText_ForVfGenXML  = "" ;   	// Transformed_FullText_ForVfGenXML: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+     	eParseVar_eCalc_Transformed_FullText_ForLLVMintR  = "" ;   	// Transformed_FullText_ForLLVMintR: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+     	eParseVar_eCalc_LatestParse_is_WaitingForStart    = true ;	// LatestParse_is_WaitingForStart  : 	True if  WorkingOnProgress = False and WrappedByMove2EIR = True
+     	eParseVar_eCalc_LatestParse_is_WorkingOnProgress  = false; 	// LatestParse_is_WorkingOnProgress:  	True while WaitingForStart = False and DoneAddingSymbols = False
+     	eParseVar_eCalc_LatestParse_is_DoneAddingSymbols  = true ;  	// LatestParse_is_DoneAddingSymbols:    True while WaitingForStart = False and DoneAddingSymbols = False
+     	eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR  = false ;	// LatestParse_is_WrappedByMove2EIR:    False since WaitingForStart, True after FnCall places Parse into EIR
+     	eParseVar_eCalc_LatestParse_Count_of_ExprErrors   = 0;		// LatestParse_Count_of_ExprErrors : >0 only if any problems exist. Details go into next report string 
+     	eParseVar_eCalc_LatestParse_FullText_ErrorReport  = "" ; 	// LatestParse_FullText_ErrorReport: Accumulate all problem related info here.
+        
+
+	// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+	eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK    = 0; // as judged by the ANTLR implementation for now
+	eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK    = 0; //  ANTLR implementation could not complete the Parse
+	
+	// eCalc Equation parsing management (cannot track bytes, ==> rather track parsed segments or rules in all expressions) ==> also useful for test case checking...
+	eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop   = 0; 	// To provide overview of calc expression complexity by counting top expressions only
+	eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpressions_ParseTry  = 0; 	// To provide overview of futile attempts to interpret calc expressions
+	eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 0; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+
+	eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop   = 0; 	// To provide overview of calc expression complexity by counting top expressions only
+	eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpressions_ParseTry  = 0; 	// To provide overview of futile attempts to interpret calc expressions
+	eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   = 0; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+
+
+	// eCalc Semantics of Nothing: tracking the missing expressions	
+	eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK      = 0; // To help with counting various types of implicit calc expressions related syntax use-cases 
+	eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation    = 0; // To help prepare for long-term Evolvix syntax with respect to implicit calc expressions.
+	eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule     = 0; // To help with counting various types of implicit calc expressions related errors 
+		
+
+	// Whitespace management (TODO: same for Comments + BEST Names management later below)
+	eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol  = 0; // eventually WS may grow to include all invisibles (e.g. other control characters)
+	eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK    = 0; // To help with counting various types of whitespace related syntax use-cases 
+	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation  = 0; // To help prepare for long-term Evolvix syntax with respect to whitespace.
+	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule   = 0; // To help with counting various types of whitespace related errors 
+
+	
+	
+	// to help tell user where spaces are missing:
+	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 0 ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 0 ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+	
+	
+	
+	// Mix below...
+	
+	
+	
+
+        	Debug_Verbosity_Max = 1000000000; 		// max for all executables like parser, transformers, analyzers.   = 1e9 in long int to provide for much flexibility 
+        	Debug_Verbosity_Min = 10; 			// min for all executables like parser, transformers, analyzers.  = 10 or more to reserve digits for special cases
+        
+        	Debug_Parser_Verbosity_Current  = 999; 		// current verbosity is a state variable for the current Evolvix-wide parser that may change while parsing individual files. // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+        	Debug_Parser_Verbosity_Max = 1000000000; 	// max for parser verbosity; must stay in general limits above.   = 1e9 in long int to provide for much flexibility 
+        	Debug_Parser_Verbosity_Min = 10; 		// min for parser verbosity; must stay in general limits above    = 10 or more to reserve digits for special cases
+        	Debug_Parser_Verbosity_Default = 999; 		// Usually best use 999 as default parser verbosity; // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+	            
+	            
+	            
+	   	            
+	            
+	   
+	
+	            
             Debug_Parser_Verbosity = 999;  // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
-        	Debug_Verbosity_Max 				= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
-
-        	Debug_Parser_Verbosity_Max 			= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         	
         	// TODO adjust the following as needed.
         	Debug_Transformer_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
@@ -299,8 +565,24 @@ namespace EIR_2014	 = Evolvix::Evolvix_Internal_Representation ;
         	Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         	Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
         
-        	
-        	
+        
+									        
+									        
+										        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+										        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+										        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+										         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = "" ;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+										         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt = "" ;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+										         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt = "" ;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+										         Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted = true ; 	// NotYetStarted: True if InProgress = False and Used = True
+										         Evolvix_CalcExpression_CurrentlyParsing__InProgress = false ; 		// InProgress  True while NotYetStarted and Completed = False
+										         Evolvix_CalcExpression_CurrentlyParsing__Completed = false ;  		// Completed:   True while NotYetStarted = False , Completed = False
+										         Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  = 0 ;  		// ErrorCount: True only if there are any problems:  place msgs in string:
+										         Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages    = "" ; 		// ErrorMesages: accumulate all problem info here.
+										         Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR = false;    // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+										         
+									         
+         
             return 0;
         }
     }
@@ -372,12 +654,13 @@ c_QuestFile   // returns []
 		$c_QuestFile::Current_Item_ID = 0;
 		
 		
-		
-		
-		// DEBUG: 
-		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:    Category   QuestFile \n";
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: QuestFile"    
+			;
 		}
+		
 		// TODO get namespace ID... etc whenever context is changed...
 	}
 	: 
@@ -405,8 +688,8 @@ c_QuestFile   // returns []
 c_Statement_Implicit 		
 @after{  	
 
-		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
-			std::cout  << "    Complete   Statement_Implicit   after parsing =    " << $text<<  std::endl ; 
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
+			std::cout  << "    Complete  the parsing of an implicit statement ...    "<<  std::endl ; //  << $ text   // ONLY ONE of these dollar TEXT statements is posible
 		}
 
 
@@ -419,9 +702,9 @@ c_Statement_Implicit
 c_Statement_Explicit 
 @after{  	
 
-		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
 		//   std::cout  << "    Complete   Statement_Explicit   after parsing =    " << $  text   <<  std::endl ;    // If this is called, it leads to crashes... for  Debug Parser Verbosity =  2000
-		     std::cout  << "    Completed the parsing of an explicit statement  " <<    std::endl ; 
+		     std::cout  << "    Completed the parsing of an explicit statement ... " <<     std::endl ;  // << $ text 
 		}
 
 
@@ -435,7 +718,7 @@ c_Statement_Explicit
 
 	:	
 			c_Action_Statement
-	|		c_Rate_Statement
+	// |		c_Rate_Statement
 	|		c_TimeSeries_Statement 
 	;
 
@@ -468,10 +751,14 @@ c_Quest_Statement
 		$c_Quest_Statement::UserName = ""; 
 		$c_Quest_Statement::UserIndex = "";
 		
-		// DEBUG: 
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:    Category   Quest_Statement \n";
+		
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Quest_Statement"    
+			;
 		}
+
 	}
 	:
 	
@@ -494,7 +781,7 @@ c_Quest_Statement
 					$c_Quest_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Quest_Statement::UserName = $b_UserName_UIUN.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserIndex = "  << $c_Quest_Statement::UserIndex  << "   UserName = "  << $c_Quest_Statement::UserName << std::endl   ;
 					}
 					//DEBUG
@@ -506,7 +793,7 @@ c_Quest_Statement
 					$c_Quest_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Quest_Statement::UserName = $b_UserName_UNUI.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserName = "  << $c_Quest_Statement::UserName    << "   UserIndex = "  << $c_Quest_Statement::UserIndex << std::endl   ;
 					}
 				}
@@ -524,7 +811,7 @@ c_Quest_Statement
 			//	$c_Quest_Statement::UserName = $b_UserName.text; 
 				
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 							std::cout << "    Quest UserIndex = "  << $c_Quest_Statement::UserIndex << "   UserName = "  << $c_Quest_Statement::UserName  << std::endl; 
 					}
 			} 
@@ -555,10 +842,15 @@ c_Action_Statement
 		$c_Action_Statement::UserIndex = "";
 		$c_Action_Statement::Currently_Parsed_Action_ID = 0;
 		
-					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-							std::cout << "\n--- Found beginning of:    Category   Action_Statement \n";
-					}
+		
+		
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Action_Statement"    
+			;
+		}
+		
  	}
 	:
 	
@@ -573,7 +865,7 @@ c_Action_Statement
 					$c_Action_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Action_Statement::UserName = $b_UserName_UIUN.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 							std::cout  << "    UserIndex = "  << $c_Action_Statement::UserIndex  << "   UserName = "  << $c_Action_Statement::UserName << std::endl   ;
 					}
  				}
@@ -584,7 +876,7 @@ c_Action_Statement
 					$c_Action_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Action_Statement::UserName = $b_UserName_UNUI.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 							std::cout  << "    UserName = "  << $c_Action_Statement::UserName    << "   UserIndex = "  << $c_Action_Statement::UserIndex << std::endl   ;
 					}
 				}
@@ -607,7 +899,7 @@ c_Action_Statement
                                 0 ) 									// const Evolvix::Item_ID)  
                 ) ;
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 						std::cout << "    Action UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 					}
 				// DEBUG:
@@ -623,7 +915,7 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// Does.Transform {...}
-			 KS_Does ws* DOT_OPERATOR ws* KF_Transform ws* S_Bracket_Round_Open ws* i_Action_Does_Transform_Parts  ws* S_Bracket_Round_Close ws*
+			 KS_Does ws* PUNCTUATION_SYMBOL__DOT ws* KF_Transform ws* S_Bracket_Round_Open ws* i_Action_Does_Transform_Parts  ws* S_Bracket_Round_Close ws*
 		) 
 		|
 		(  // Curly bracket notation			
@@ -668,7 +960,7 @@ c_Action_Statement
 	
 s_Action_Is_Section  		:	's_Action_Is_Section' ;	
 s_Action_Has_Section  		:	's_Action_Has_Section' ;	
-s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  | f_Fields_General ;
+s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  ; // | f_Fields_General ;
 
 
 f_Action_Does_Transform_Parts   
@@ -680,7 +972,7 @@ f_Action_Does_Transform_Parts
     	S_Bracket_Round_Close 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
 							std::cout << "    Action Does Transform Field:   UserIndex = "  << $c_Action_Statement::UserIndex << "   UserName = "  << $c_Action_Statement::UserName << "   Currently_Parsed_Action_ID = "  << $c_Action_Statement::Currently_Parsed_Action_ID  << std::endl; 
 					}
 			}  
@@ -726,13 +1018,13 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 
 
 		// DEBUG:   
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
 							std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts \n";
 					}
 	}
 	@after
 	{	// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
 							std::cout 	<< "    Complete Content of:   Basic Data for     i_Action_Does_Transform_Parts.text  ==  "<< $i_Action_Does_Transform_Parts.text << std::endl;
 					}
 	}	
@@ -786,7 +1078,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 				//	$ i_Action_Does_Transform_Parts::ActionIsReversible = 			 $ i_Action_Does_Transform_Parts.ActionIsReversible; 
 				
 				// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
 							std::cout << "    Action Rate Summary"  
 								<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward
 								<< "   Forward Rate Equation Name = "  				<< $i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse
@@ -847,7 +1139,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role = "";
 		$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type = "Modifying";
 		// DEBUG:   
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Modifying_Interaction \n";
 		}
 	}
@@ -862,7 +1154,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	 		
 	 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER->getText(); 
 			// DEBUG
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
@@ -916,6 +1208,11 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_for_Propensity  	,		//  	"1.0" , 		  // TODO string		For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
  						$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+				
+                                   ,
+                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                   Debug_Parser_Verbosity_Current, // const long   Debug_Parser_Verbosity_Current__Current_code_number_vpar , 
+                                   static_cast<long>(DebugParser__DetailData_Initialization_enum ) // const long  DebugParser__DetailData_Initialization_enum_code_number_vpar
 				) ;	
 				
 				
@@ -925,7 +1222,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 
 
 				// DEBUG:
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 					std::cout << "    Event: Part"
 							  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name  
 							  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Current_Part_ID 
@@ -969,7 +1266,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 				/// Lion 2017-07  WARNING: Parser Call to C++ EIR function crashes if this is renamed to "ProducedNegative" ==> carefulll....
 				/// Currently the code crashes as EIR + solvers are not prepared for negative (....)
 		
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart \n";
 		}
 	}
@@ -984,7 +1281,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 	 		
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $IDENTIFIER->getText(); 
 			// DEBUG
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
@@ -1033,7 +1330,12 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
 						$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Interaction_Type    			// Which is it? ProducedNegative  here, not Consuming, Producing, Modifying, Inhibiting, Stimulating?
-				) ;	
+								
+                                   ,
+                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                   Debug_Parser_Verbosity_Current, // const long   Debug_Parser_Verbosity_Current__Current_code_number_vpar , 
+                                   static_cast<long>(DebugParser__DetailData_Initialization_enum ) // const long  DebugParser__DetailData_Initialization_enum_code_number_vpar
+					) ;	
 				
 				
 	 		
@@ -1042,7 +1344,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 
 
 				// DEBUG:
-        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Current_Part_ID 
@@ -1087,7 +1389,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type = "Produced";
 		// DEBUG:   
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Producing_Part \n";
 		}
 	}
@@ -1101,7 +1403,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	 		
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER->getText(); 
 			// DEBUG
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
@@ -1146,6 +1448,12 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity  	,	//  "1.0",    // TODO string					//  For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
 						$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+								
+                                   ,
+                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                   Debug_Parser_Verbosity_Current, // const long   Debug_Parser_Verbosity_Current__Current_code_number_vpar , 
+                                   static_cast<long>(DebugParser__DetailData_Initialization_enum ) // const long  DebugParser__DetailData_Initialization_enum_code_number_vpar
+
 				) ;	
 				
 				
@@ -1155,7 +1463,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 
 
 				// DEBUG:
-        		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Producing_Part::Current_Part_ID 
@@ -1197,7 +1505,7 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role = "";
 		$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type = "Consumed";
 		// DEBUG:   
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Event_Consuming_Part \n";
 		}
 	}
@@ -1212,7 +1520,7 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 	 		
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER->getText(); 
 			// DEBUG
-				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
@@ -1260,6 +1568,13 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Amount_for_Propensity  	,		// 	"1.0", 		  // TODO string	 For catalysts the Amount does not change, but they contribute to propensity calculations.
 						// The following is needed for Rate Instantiations:  Role as known to Rate Equations:       Dollar   i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Role  ,   Replace leading Dollar with text to avoid screwups...
 						$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Interaction_Type    			// Which is it? Consuming, Producing, Modifying, Inhibiting, Stimulating?
+								
+                                   ,
+                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                   Debug_Parser_Verbosity_Current, // const long   Debug_Parser_Verbosity_Current__Current_code_number_vpar , 
+                                   static_cast<long>(DebugParser__DetailData_Initialization_enum ) // const long  DebugParser__DetailData_Initialization_enum_code_number_vpar
+
+				
 				) ;	
 				
 	 		
@@ -1268,7 +1583,7 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 
 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Event: Part"
 						  << "   Name = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name  
 						  << "   ID = "  << $i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Current_Part_ID 
@@ -1296,7 +1611,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 		$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
 		$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
 		// DEBUG:   
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter \n";
 		}
 	}
@@ -1305,7 +1620,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = $d_ParameterRoleType_demanded_by_Rate.text; 
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = $d_ParameterValue_given_by_Action.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Rate Equation Input:"
 						  << "    Type = "  << $i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate  
 						  << "    Value = " << $i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action  
@@ -1326,7 +1641,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 	{		
 		$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward \n";
 		}
 	}
@@ -1334,7 +1649,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Forward Equation Name = "  << $i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward  << std::endl; 
 		}
 			} 
@@ -1353,7 +1668,7 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 		$i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward = "1";  //  this should have already been initialized
 		// was $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 		// DEBUG:   
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward \n";
 		}
 	}
@@ -1391,7 +1706,7 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward
 	 		
 	 		
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Forward MassAction Rate = "  << $i_Action_Does_Transform_Parts::Rate_MassAction_Constant_Forward  << std::endl; 
 		}
 			} 
@@ -1404,14 +1719,14 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse
 	{		
 		$i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = "1";
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse \n";
 		}
 	}
 	:	b_Number_Unsigned // b_Float_Unsigned// b_Number_Unsigned
 	 		{   $i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse = $b_Number_Unsigned.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Reverse MassAction Rate = "  << $i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse::Rate_MassAction_Constant_Reverse  << std::endl; 
 		}
 			} 
@@ -1420,6 +1735,1376 @@ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Reverse
 
 	
 ///////////////////////////////// Action Statement End //////////////////////////////////////////
+
+
+//////// Lion 2017-08-16 Start of redesign eCalc Expression Parser //////////////////
+
+
+eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint 
+	// Unique and (parser-) universal arithmetic expression access point.
+	// ALL expressions parsed anywhere in this parser MUST go through this rule
+	// ONLY ONE such HIGH-LEVEL expression parsing environment can be active
+	// at any point in time for any position in the code. 
+	//
+	// ===> These expressions MUST NOT contain other syntax that would allow
+	//	hiding furtherly nested other epressions inside of this expression.
+	//	The idea is to create a unique stand out environment that is easy to 
+	//	isolate from the rest of the other Evolvix syntax.
+	//
+	// Do all Entry-Top-Cleanup-Debug-etc Tasks here
+	// Else this is just a pass through to facilitate setting global 
+	// expression parsing result variables.
+	//
+	// Why all this? Make it easier to educate users on how to enter arithmetics.
+	//
+	scope 
+	{ 	// since this should only be active exactly once or less at any given time,
+		// the variables listed here are as good as global.
+		// In this ANTLR context global variables are used to 
+		// make them easier to access elsewhere in the parser.
+		
+      		 std::string 	ArithmeticExpression_Text_DirectLocal_Parse  ; 
+      		 long		ExpressionsParsed_LocalCount_WholeTopOK ; 	// Moving forward, alternatives are clear: it either worked or it didn't
+      		 
+
+	}
+	@init
+	{	
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			ELOG( STATE_KEY ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint >>>>>"    
+			;
+		}
+	
+	
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+
+			ELOG( DEBUG_ALL ) << "Log Parser eCalc_ArithmeticExpression: TopEntry PreReset ***** ";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+
+			ELOG( STATE_MID ) 
+			<< "Log Parser eCalc_ArithmeticExpression: TopEntry PRE-Reset DataDump 1111111 of expression-related parser-wide variable group eParseVar_eCalc_... \n"    // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "..._LatestParse_Count_of_ExprErrors   :  " << eParseVar_eCalc_LatestParse_Count_of_ExprErrors  << "\n" 
+			<< "..._LatestParse_FullText_ErrorReport  :  " << eParseVar_eCalc_LatestParse_FullText_ErrorReport << "\n" 
+			<< "..._LatestParse_FullText_FromEvolvix  :  " << eParseVar_eCalc_LatestParse_FullText_FromEvolvix << "\n" 
+			<< "..._Transformed_FullText_ForMuParser  :  " << eParseVar_eCalc_Transformed_FullText_ForMuParser  << "\n" 
+			<< "..._Transformed_FullText_ForVfGenXML  :  " << eParseVar_eCalc_Transformed_FullText_ForVfGenXML << "\n" 
+			<< "..._Transformed_FullText_ForLLVMintR  :  " << eParseVar_eCalc_Transformed_FullText_ForLLVMintR << "\n" 
+			<< "... State of expression parser:\n" 
+			<< "..._LatestParse_is_WaitingForStart    :  " << eParseVar_eCalc_LatestParse_is_WaitingForStart   << "\n" 
+			<< "..._LatestParse_is_WorkingOnProgress  :  " << eParseVar_eCalc_LatestParse_is_WorkingOnProgress << "\n" 
+			<< "..._LatestParse_is_DoneAddingSymbols  :  " << eParseVar_eCalc_LatestParse_is_DoneAddingSymbols << "\n" 
+			<< "..._LatestParse_is_WrappedByMove2EIR  :  " << eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR << "\n" 
+			<< "... FullExpressions & Fragments parsed:\n" 
+			<< "..._in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK :  " << eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK << "\n" 
+			<< "..._in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  :  " << eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK << "\n" 
+			<< "..._in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "... Omissions+Violations:\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK           :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionRecommendation         :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionMustExistRule          :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule << "\n" 
+            		<< "\n" ;
+						
+		}
+				 			
+				 			
+
+							
+							        
+	 	// eCalc		 2017-08-17 	Lion
+	        // Global or Module-global variables 
+	        //		were previously marked by "eGlobal_" for handing info back to 
+	        //		eCalc Evolvix Math ArithmeticExpressions as a whole for further 
+	        //		processing elsewhere. 
+	        // Approach: 	make one uniquely entered parser rule for expressions that will populate 
+	        // 		the global string for the most recent Calc Expression parsed.
+	        // 		So the latter is always easily accessible. 
+	        // 		It works like the Verbosity settings used for some time. 
+	        // 		This is possible, because the ANTLR Parser is NOT parallel.  
+	     	eParseVar_eCalc_LatestParse_FullText_FromEvolvix  = "" ;   	// LatestParse_FullText_FromEvolvix: The payload expr text as parsed by this ANTLR parser for Evolvix. Below are some useful status variables for marking clear transition states
+	     	eParseVar_eCalc_Transformed_FullText_ForMuParser  = "" ;   	// Transformed_FullText_ForMuParser: Construct payload expr text as you go, is ready for MuParser  (e.g. constructed by THIS ANTLR Parser)
+	     	eParseVar_eCalc_Transformed_FullText_ForVfGenXML  = "" ;   	// Transformed_FullText_ForVfGenXML: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+	     	eParseVar_eCalc_Transformed_FullText_ForLLVMintR  = "" ;   	// Transformed_FullText_ForLLVMintR: Construct as you go Translation for VfGen (Vector field generator with xml syntax that maps to LaTeX)  
+	     	eParseVar_eCalc_LatestParse_is_WaitingForStart    = false ;	// true -> false : LatestParse_is_WaitingForStart  : Starts NOW	True if  WorkingOnProgress = False and WrappedByMove2EIR = True
+	     	eParseVar_eCalc_LatestParse_is_WorkingOnProgress  = true; 	// false -> true : LatestParse_is_WorkingOnProgress:  	True while WaitingForStart = False and DoneAddingSymbols = False
+	     	eParseVar_eCalc_LatestParse_is_DoneAddingSymbols  = false ;  	// true -> false : LatestParse_is_DoneAddingSymbols:    True while WaitingForStart = False and DoneAddingSymbols = False
+	     	eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR  = false ;	// maybe true -> false : LatestParse_is_WrappedByMove2EIR:    False since WaitingForStart, True after FnCall places Parse into EIR
+	     	eParseVar_eCalc_LatestParse_Count_of_ExprErrors   = 0;		// LatestParse_Count_of_ExprErrors : >0 only if any problems exist. Details go into next report string 
+	     	eParseVar_eCalc_LatestParse_FullText_ErrorReport  = "" ; 	// LatestParse_FullText_ErrorReport: Accumulate all problem related info here.
+	        
+					
+		// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+		eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK    = 0; // as judged by the ANTLR implementation for now
+		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK    = 0; //  ANTLR implementation could complete these fractions of the Parse
+	
+		
+		
+		
+		// Reset all that is needed for parsing a new arithmetic expression
+		$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ArithmeticExpression_Text_DirectLocal_Parse  = "" ; // store here the final result  
+      		$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK      = 0  ; // Moving forward, alternatives are clear: it either worked or it didn't
+      		
+      		
+      		
+      		
+		// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+		// These ArithmeticExpressions_ParseTry counters are cumulative, i.e. they include all successful attempts too. 
+			eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpressions_ParseTry    =      // To provide overview of futile attempts to interpret calc expressions
+			eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpressions_ParseTry + 1; 	//  ANTLR implementation attempted to  Parse
+			 
+			eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpressions_ParseTry    = 	// To provide overview of futile attempts to interpret calc expressions
+			eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpressions_ParseTry + 1; 	//  ANTLR implementation attempted to  Parse
+			 
+       		
+		
+	
+		// Error Reporting Init Checkpoint. 
+		
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+	
+		ELOG( DEBUG_ALL ) << "Log Parser eCalc_ArithmeticExpression: TopEntry POST-Reset ***** ";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+	
+	
+		ELOG( STATE_MID ) 
+			<< "Log Parser eCalc_ArithmeticExpression: TopEntry POST-Reset DataDump 2222222 of expression-related parser-wide variable group eParseVar_eCalc_... \n"    // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "..._LatestParse_Count_of_ExprErrors   :  " << eParseVar_eCalc_LatestParse_Count_of_ExprErrors  << "\n" 
+			<< "..._LatestParse_FullText_ErrorReport  :  " << eParseVar_eCalc_LatestParse_FullText_ErrorReport << "\n" 
+			<< "..._LatestParse_FullText_FromEvolvix  :  " << eParseVar_eCalc_LatestParse_FullText_FromEvolvix << "\n" 
+			<< "..._Transformed_FullText_ForMuParser  :  " << eParseVar_eCalc_Transformed_FullText_ForMuParser  << "\n" 
+			<< "..._Transformed_FullText_ForVfGenXML  :  " << eParseVar_eCalc_Transformed_FullText_ForVfGenXML << "\n" 
+			<< "..._Transformed_FullText_ForLLVMintR  :  " << eParseVar_eCalc_Transformed_FullText_ForLLVMintR << "\n" 
+			<< "... State of expression parser:\n" 
+			<< "..._LatestParse_is_WaitingForStart    :  " << eParseVar_eCalc_LatestParse_is_WaitingForStart   << "\n" 
+			<< "..._LatestParse_is_WorkingOnProgress  :  " << eParseVar_eCalc_LatestParse_is_WorkingOnProgress << "\n" 
+			<< "..._LatestParse_is_DoneAddingSymbols  :  " << eParseVar_eCalc_LatestParse_is_DoneAddingSymbols << "\n" 
+			<< "..._LatestParse_is_WrappedByMove2EIR  :  " << eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR << "\n" 
+			<< "... FullExpressions & Fragments parsed:\n" 
+			<< "..._in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK :  " << eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK << "\n" 
+			<< "..._in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  :  " << eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK << "\n" 
+			<< "..._in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "... Omissions+Violations:\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK           :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionRecommendation         :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionMustExistRule          :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule << "\n" 
+            		<< "\n" ;
+		}
+	
+	}	
+	
+	
+	@after
+	{
+	
+	
+	if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+	
+		ELOG( DEBUG_ALL ) << "Log Parser eCalc_ArithmeticExpression: TopExit PRE-Finalize ***** ";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+	
+	
+	
+		ELOG( STATE_MID ) 
+			<< "Log Parser eCalc_ArithmeticExpression: TopExit PRE-Finalize DataDump 3333333 of expression-related parser-wide variable group eParseVar_eCalc_... \n"    // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "..._LatestParse_Count_of_ExprErrors   :  " << eParseVar_eCalc_LatestParse_Count_of_ExprErrors  << "\n" 
+			<< "..._LatestParse_FullText_ErrorReport  :  " << eParseVar_eCalc_LatestParse_FullText_ErrorReport << "\n" 
+			<< "..._LatestParse_FullText_FromEvolvix  :  " << eParseVar_eCalc_LatestParse_FullText_FromEvolvix << "\n" 
+			<< "..._Transformed_FullText_ForMuParser  :  " << eParseVar_eCalc_Transformed_FullText_ForMuParser  << "\n" 
+			<< "..._Transformed_FullText_ForVfGenXML  :  " << eParseVar_eCalc_Transformed_FullText_ForVfGenXML << "\n" 
+			<< "..._Transformed_FullText_ForLLVMintR  :  " << eParseVar_eCalc_Transformed_FullText_ForLLVMintR << "\n" 
+			<< "... State of expression parser:\n" 
+			<< "..._LatestParse_is_WaitingForStart    :  " << eParseVar_eCalc_LatestParse_is_WaitingForStart   << "\n" 
+			<< "..._LatestParse_is_WorkingOnProgress  :  " << eParseVar_eCalc_LatestParse_is_WorkingOnProgress << "\n" 
+			<< "..._LatestParse_is_DoneAddingSymbols  :  " << eParseVar_eCalc_LatestParse_is_DoneAddingSymbols << "\n" 
+			<< "..._LatestParse_is_WrappedByMove2EIR  :  " << eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR << "\n" 
+			<< "... FullExpressions & Fragments parsed:\n" 
+			<< "..._in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK :  " << eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK << "\n" 
+			<< "..._in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  :  " << eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK << "\n" 
+			<< "..._in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "... Omissions+Violations:\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK           :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionRecommendation         :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionMustExistRule          :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule << "\n" 
+            		<< "\n" ;
+		}	
+	
+	
+	
+	
+	
+	         // Parsing is done; what follows is wrapping up to save the results.	
+	         eParseVar_eCalc_LatestParse_is_WorkingOnProgress = false ; 		
+	         	// InProgress  True while WaitingForStart and Completed = False
+	         	
+	         eParseVar_eCalc_LatestParse_is_DoneAddingSymbols = true ;  		
+	         	// Completed:   True while ( WaitingForStart = False , Completed = False)
+		
+		// The final upload cannot happen here, since this rule could be called 
+		// from many places. Thus, the next variable cannot be set appropriately here. 
+		// This needs to be done somewhere else (==> and creates a check for 
+		// the outside on whether all has been moved properly.) 
+		// *** Remains for now : ***   	
+		//	eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR  = false ; // later --> true ;   
+		//	eParseVar_eCalc_LatestParse_is_WaitingForStart    = false ; // later --> true ;  
+		// Both should only be set to   True   after the right FnCall places ParseProduct into EIR
+
+		
+		// Save all output in a form that is easy to access by the code that
+		// called this rule (e.g. to copy it all back to the EIR). 
+	
+			if ( 	$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK == 0 ) {
+			// then parsing this expression was unsuccessful and some serious error needs to be raised 
+			// it is hard to say, whether the user (poor typing) or the developers failed 
+			// until the parser is tested out fully. Thus both warnings will remain in place for now. 
+			
+			// Write an Error to Log, usually this is a User error (but only after the parser works):
+			ELOG( ERROR_BY_USER ) 
+				<< "Log Parser eCalc_ArithmeticExpression: TopExit AfterCompletion of Parse "
+				<<"***** Error: There was a problem with parsing this Arithmetic Expression: "
+				<< $text ;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			ELOG( ERROR_BY_CODER ) 
+				<< "Log Parser eCalc_ArithmeticExpression: TopExit AfterCompletion of Parse; Could not be parsed, possibly due to a syntax error on part of the user"
+				<<"***** Error: In case the error in this Arithmetic Expression is not "
+				<<"easily resolved, please send a copy of this message and your "
+				<<"offending source code line to http://evolvix.org/contact/bug-report "
+				<<" including this attempt to parse the Arithmetic Expression: "
+				<< $text ;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			
+			eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule =
+			eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule   + (1) ; 
+
+
+		} else {
+			if (  $eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK      == 1 )  
+			{
+	
+				//  parsing the expression was successful and the result should be saved
+	
+				//  Dangerous operation, since Dollar text could be anything 
+				//  However, we know here that it must contain some successful parse 
+				//  ( since ExpressionsParsed_LocalCount_WholeTopOK  is used to keep track )
+				//  Using dollar text is a hack here; it can only ever be used once in this ANTLR grammar file....
+				//  
+				eParseVar_eCalc_LatestParse_FullText_FromEvolvix   = $text  ; // <<<--- The BIG TRANSACTION IS HERE  <<<---  ***************
+				
+				$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ArithmeticExpression_Text_DirectLocal_Parse  = 
+							eParseVar_eCalc_LatestParse_FullText_FromEvolvix ;
+			
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
+		
+					ELOG( DEBUG_ALL ) 
+						<< "Log Parser eCalc_ArithmeticExpression: TopExit AfterCompletion of this Parse: "
+						<< eParseVar_eCalc_LatestParse_FullText_FromEvolvix ;
+						;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+				}	
+		
+				
+				// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+				// These ArithmeticExpressions_ParseTry counters are cumulative, i.e. they include all successful attempts too. 
+				eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    =      // To provide overview of futile attempts to interpret calc expressions
+				eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop + 1; 	//  ANTLR implementation attempted to  Parse
+				 
+				eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    = 	// To provide overview of futile attempts to interpret calc expressions
+				eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop + 1; 	//  ANTLR implementation attempted to  Parse
+							
+				
+				
+			} else {
+			
+			// in this case there were too many parses (>1): unclear how such a condition could arise here. => throw programming errors. 
+
+			// HELP
+			ELOG( ERROR_BY_CODER ) 
+				<<  "Log Parser eCalc_ArithmeticExpression: TopExit AfterCompletion of Parse: " << $text 
+				<<  " This came from supposedly osedly " << $eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK 
+				<<   " parsed Expressions (or equivalents).  It is unclear how that could have happened."
+				<<  " Please send a copy of this message and related source code to http://evolvix.org/contact/bug-report "
+				;;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			
+			
+			
+			ELOG( ERROR_BY_CODER  ) 
+				<< "Log **** This is so wrong it does not even exist. ************ eCalc_ArithmeticExpressionTop  ******** " ;
+		} }
+							
+		// eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK      = 0; // To help with counting various types of implicit calc expressions related syntax use-cases 
+		// eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation    = 0; // To help prepare for long-term Evolvix syntax with respect to implicit calc expressions.
+		// eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule     = 0; // To help with counting various types of implicit calc expressions related errors 
+		
+		
+		
+		
+	if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+	
+		ELOG( DEBUG_ALL ) << "Log Parser eCalc_ArithmeticExpression: TopExit POST-Finalize ***** ";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		
+		ELOG( STATE_MID ) 
+			<< "Log Parser eCalc_ArithmeticExpression: TopExit POST-Finalize DataDump 4444444 of expression-related parser-wide variable group eParseVar_eCalc_... \n"    // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "..._LatestParse_Count_of_ExprErrors   :  " << eParseVar_eCalc_LatestParse_Count_of_ExprErrors  << "\n" 
+			<< "..._LatestParse_FullText_ErrorReport  :  " << eParseVar_eCalc_LatestParse_FullText_ErrorReport << "\n" 
+			<< "..._LatestParse_FullText_FromEvolvix  :  " << eParseVar_eCalc_LatestParse_FullText_FromEvolvix << "\n" 
+			<< "..._Transformed_FullText_ForMuParser  :  " << eParseVar_eCalc_Transformed_FullText_ForMuParser  << "\n" 
+			<< "..._Transformed_FullText_ForVfGenXML  :  " << eParseVar_eCalc_Transformed_FullText_ForVfGenXML << "\n" 
+			<< "..._Transformed_FullText_ForLLVMintR  :  " << eParseVar_eCalc_Transformed_FullText_ForLLVMintR << "\n" 
+			<< "... State of expression parser:\n" 
+			<< "..._LatestParse_is_WaitingForStart    :  " << eParseVar_eCalc_LatestParse_is_WaitingForStart   << "\n" 
+			<< "..._LatestParse_is_WorkingOnProgress  :  " << eParseVar_eCalc_LatestParse_is_WorkingOnProgress << "\n" 
+			<< "..._LatestParse_is_DoneAddingSymbols  :  " << eParseVar_eCalc_LatestParse_is_DoneAddingSymbols << "\n" 
+			<< "..._LatestParse_is_WrappedByMove2EIR  :  " << eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR << "\n" 
+			<< "... FullExpressions & Fragments parsed:\n" 
+			<< "..._in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK :  " << eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK << "\n" 
+			<< "..._in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  :  " << eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK << "\n" 
+			<< "..._in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+			<< "..._in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+			<< "... Omissions+Violations:\n" 
+			<< "..._in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK           :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionRecommendation         :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation << "\n" 
+			<< "..._in_AllFiles_CountViolations_of_ExpressionMustExistRule          :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule << "\n" 
+            		<< "\n" ;
+	}	
+	
+	
+			
+		
+		
+		
+		
+		
+		
+	}
+	:	
+			
+
+		// No parsing here, but all parsing tasks pass through here
+		// Expect all before and after Top Parenthesis to be  
+		// removed when arriving here (nicer pretty printing).
+					
+		// Rule above is expected to consume all white space up to here. This rule should not consume whitespace after here.
+		// This is to keep the expression well-contained in its bracket (without trailing huge ws) and thus read for easier plotting.
+		
+		// Do not search for parts in this expression here; these must be identified later by
+		// a Transformer, to guarantee all have been read in. Here: focus on reading in the string ready for use in MuParser.
+		
+		( 	eCalc_ArithmeticExpression_in_Parentheses	
+			{ 
+				$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK = 
+				$eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint::ExpressionsParsed_LocalCount_WholeTopOK + 1 ; // detects that parsing occurred!
+				
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+			} 
+		) 	// Counters will only move, when actual rule is recognized. 
+		
+	{ 	// Execute during parsing --- but rules are less clearly defined. ==> do not use this here for now
+	}
+	;
+
+
+
+eCalc_ArithmeticExpression_in_Parentheses
+	:	
+		// Lion 2017-08-16  W7: 
+		// Do NOT include Sum, Product, Number, 
+		// DotPrefix_Identifier, DotPrefixQuoted_Identifier, 
+		// or Function_Keyword_LetterInitials THEY ALL increase confusion 
+		
+		// Fundamentally Arithmetic Expressions are lists of 
+		// 		'counts' that exists,
+		// Hence the natural entry level of Arithmetic Expressions
+		// is the count (and by extensions the Sum).
+		// The repetitive operations (Sum, Product) and 
+		// simple elements (Number, Name, ...) are
+		// excluded from these lists, because they would mislead the parser
+		// into too much redundant checking (as they show up every where).
+		
+		'('
+		wsr 		
+		(
+		  eCalc_Difference
+		| eCalc_Quotient
+		| eCalc_ExponentOperatorResult
+		| eCalc_RootOperatorResult
+		| eCalc_LogarithmOperatorResult
+		) 
+		// wsr 
+		')'
+		
+			{ 
+				
+				eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   = 
+		 		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  + 1 ; 	//  fragments of this expression that are parse OK.
+
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+			} 		
+	;
+
+eCalc_Difference
+	:  (  
+		(  	eCalc_Sum) ? 
+		// eCalc_ArithmeticExpression_in_Parentheses 
+		
+		( 	'-' wsr
+			
+			(	(	eCalc_Product
+			
+			//	|	eCalc_Number				   // equivalent to anonymous content 	 = fill in lambda calculus
+			//	|	eCalc_DotPrefix_Identifier		   // equivalent to label that could point to content elsewhere = wildcard in lambda calculus	
+			//	|	eCalc_ArithmeticExpression_in_Parentheses  // equivalent to anonymous identifier = form in lambda calculus
+				)
+			
+				{ 
+				eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   = 
+		 		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  + 1 ; 	//  fragments of this expression that are parse OK.
+
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				} 	
+			)	
+			wsr
+			
+		)?
+		
+	     ) 	//  
+	{
+	}
+	;
+	
+	
+	
+
+eCalc_Quotient
+	:  (  
+		(  	eCalc_Product) ? 
+		// eCalc_ArithmeticExpression_in_Parentheses 
+		
+		( 	'/' wsr
+			
+			(	(	// eCalc_Product  would be confusing here; thus insert all what a Product could be: 
+			
+			 		eCalc_Number				   // equivalent to anonymous content 	 = fill in lambda calculus
+				|	eCalc_DotPrefix_Identifier		   // equivalent to label that could point to content elsewhere = wildcard in lambda calculus	
+				|	eCalc_ArithmeticExpression_in_Parentheses  // equivalent to anonymous identifier = form in lambda calculus
+				|	eCalc_Keyword_Function_Call		   // named function
+				)
+			
+				{ 
+				eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   = 
+		 		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  + 1 ; 	//  fragments of this expression that are parse OK.
+
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				} 	
+			)	
+			wsr
+		)?
+		
+	     ) 	//  
+	{
+	}
+	;	
+
+eCalc_ExponentOperatorResult
+	:	
+			'^' 
+
+	{
+	}
+	; 
+eCalc_RootOperatorResult
+	:				'^/' 
+
+	{
+	}
+	;
+eCalc_LogarithmOperatorResult
+	:				'^_' 
+
+	{
+	}
+	;
+
+eCalc_Number 	// Signs and Spaces are processed elsewhere 
+		// Integers, FloatingPoints with or without exponent, 
+		// Zeros, but no FlexiIndexes
+	:	( b_Number_Unsigned )	//  
+	{
+	}
+	;
+
+	
+// eCalc_DotPrefixQuoted_Identifier // Single DoubleQuotes ."x y z"
+//	:	( eCalc_ArithmeticExpression_in_Parentheses )	//  
+//	{ } ;	
+	
+eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
+	scope {
+	      	std::string 	FinalString_IDENTIFIER; 
+	      	std::string 	FinalString_eCalc_DotPrefix_Identifier; 
+		long 		LineNumber; 
+		long 		PositionInLine; 
+		
+    	}
+	@init
+	{		
+		$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 			= "NothingHere";  // is not anonymous and there is no guarantee what is here is an ID (which implying any existence)
+		$eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 	= "NothingHere";  // is not anonymous (which implies existence)
+		$eCalc_DotPrefix_Identifier::LineNumber 	= 0; 
+		$eCalc_DotPrefix_Identifier::PositionInLine 	= 0; 
+		// DEBUG:
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+		
+			ELOG( DEBUG_ALL ) 
+				<< "Log Parser DotPrefix_Identifier: TopEntry  >>>>> ";
+					//		std::cout << "\n--- Found beginning of:   Basic Data for     eCalc_DotPrefix_Identifier \n";
+		}
+	}
+	@after
+	{	// DEBUG:
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			//std::cout 	<< "    Complete Content of:   Basic Data for     eCalc_DotPrefix_Identifier at Line "  << $eCalc_DotPrefix_Identifier::LineNumber 
+			//		<< " Position "  << $eCalc_DotPrefix_Identifier::PositionInLine << " ==  "<< $eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER << std::endl;
+		
+						
+			if ($eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 	== "NothingHere") 
+			{
+					$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 		= "";
+				ELOG( DEBUG_ALL ) 
+					<< "Log Parser DotPrefix_Identifier: TopExit Found:   NothingHere <<<<<";
+					
+			} else {
+				ELOG( DEBUG_ALL ) 
+					<< "Log Parser DotPrefix_Identifier: TopExit Found:   " 
+					<< $eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 
+					<< " (at line "  << $eCalc_DotPrefix_Identifier::LineNumber 
+					<< ", pos "  << $eCalc_DotPrefix_Identifier::PositionInLine 				 
+					<< ") <<<<< ";
+			}
+		
+		}
+					
+	}	
+	:	( PUNCTUATION_SYMBOL__DOT    IDENTIFIER )
+	{   	
+		$eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 		= $eCalc_DotPrefix_Identifier.text  ; // ->getText()  ; 
+		$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 		= $IDENTIFIER->getText()  ; 
+		$eCalc_DotPrefix_Identifier::LineNumber 		= $IDENTIFIER->get_line() ; 
+		$eCalc_DotPrefix_Identifier::PositionInLine 		= $IDENTIFIER->get_charPositionInLine() ; 
+		
+		// DEBUG
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(  DebugParser__BasicData_Level_4_enum  ) ) 
+		{   
+  			std::cout  
+  			<< "  eCalc_DotPrefix_Identifier  IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl  
+  			<< "  eCalc_DotPrefix_Identifier  IDENTIFIER =   "  
+  			<< $eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER  << std::endl  
+  			<< "  eCalc_DotPrefix_Identifier  FinalString_eCalc_DotPrefix_Identifier =   "  
+  			<< $eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier  << std::endl  
+  			
+  			 ; 
+		}
+	}	
+	
+
+
+
+  ;
+  
+
+
+
+
+	
+
+		
+eCalc_Sum // AdditionOpResult
+	:	( 	( '+' wsr )?
+	
+			(	eCalc_Product
+			// |	eCalc_DotPrefix_Identifier
+			// |	eCalc_Number
+			// |	eCalc_ArithmeticExpression_in_Parentheses
+			)
+			wsr
+		)
+		(
+			(  '+' wsr  )
+			
+			(	
+				(	eCalc_Product
+				// |	eCalc_DotPrefix_Identifier
+				// |	eCalc_Number
+				// |	eCalc_ArithmeticExpression_in_Parentheses
+				)
+
+				{ 
+				eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   = 
+		 		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  + 1 ; 	//  fragments of this expression that are parse OK.
+
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				} 	
+			)	
+			wsr
+
+		)*
+	{
+	}
+	;
+	
+
+		
+eCalc_Product 
+// MultiplicationOpResult
+	:	( 	
+	
+			(	eCalc_Number				   // equivalent to anonymous content 	 = fill in lambda calculus
+			|	eCalc_DotPrefix_Identifier		   // equivalent to label that could point to content elsewhere = wildcard in lambda calculus	
+			|	eCalc_ArithmeticExpression_in_Parentheses  // equivalent to anonymous identifier = anonymous form = function in lambda calculus
+			|	eCalc_Keyword_Function_Call		   // named function
+			)
+			wsr
+		)
+		(
+			(  '*' wsr  )
+			
+			(	(	eCalc_Number				   // equivalent to anonymous content 	 = fill in lambda calculus
+				|	eCalc_DotPrefix_Identifier		   // equivalent to label that could point to content elsewhere = wildcard in lambda calculus	
+				|	eCalc_ArithmeticExpression_in_Parentheses  // equivalent to anonymous identifier = form in lambda calculus
+				|	eCalc_Keyword_Function_Call		   // named function
+				)
+			
+				{ 
+				eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK   = 
+		 		eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  + 1 ; 	//  fragments of this expression that are parse OK.
+
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts   = 
+				eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts   =  
+				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
+				} 	
+			)	
+
+		)*
+	{
+	}
+	;
+	
+		
+
+eCalc_Keyword_Function_Call		// all start with a letter from now on
+	:   (	( 
+			'log10' 
+		| 	'log2'
+		| 	'LogE'
+		| 	'Log2'
+		| 	'Log10'
+		
+		)
+		wso '(' eCalc_Product   ')')	//  
+	{
+	}
+	;
+	
+	
+	/*
+eCalc_Term 	// Single Element of Sum as needed for Addition 
+	:	( eCalc_ArithmeticExpression_in_Parentheses )	//  
+	{
+	}
+	;
+eCalc_Factor 	// Single Element of Product as needed for Multiplication 
+	:	( eCalc_ArithmeticExpression_in_Parentheses )	//  
+	{
+	}
+	;
+
+
+	*/
+	
+wsr1	// == WhitespaceRecommended exactly only 1 recommended; is necessary to avoid multiple warnings!  
+		scope 
+	{ 	// Set up a variable that will be able to detect if ANY whitespace (ws) was recognized
+		long	WhitespaceCounter_Local ; 
+		// long	eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol ; 
+		// long	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation ; 
+	}
+	@init
+	{	// Reset WhitespaceCounter at Init Checkpoint  to enable 
+		// the recogniztion of 'nothing' (i.e. no whitespace)
+		// and accordingly produce a warning to users to 
+		// encourage the use of syntax compatible with future Evolvix
+		$wsr1::WhitespaceCounter_Local = 0; 
+	}
+	@after
+	{
+		// Output a warning to log and screen IFF there was NO whitespace
+		// As needed, do other Error Reporting Final Checkpoint. 
+		
+		if ( $wsr1::WhitespaceCounter_Local == 0  ) {
+			
+			
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation = 
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation + 1 ;
+		 	
+			ELOG( WARNING_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		 		<< "WhiteSpace Missing at line " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile
+		 		<< ", pos " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine
+		 	<< " ! ADDING a whitespace is RECOMMENDED to work better with formalisms Evolvix is likely to use in the future (Violation " << eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " of a WhitespaceRecommendation)." ;
+		
+		} else {
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol =
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol + $wsr1::WhitespaceCounter_Local ; 
+		}
+		
+		
+		
+		// Execute along with live visualization of Whitespace positions
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+			ELOG( STATE_ALL ) 
+					<< "WhiteSpace counted so far: "<< $wsr1::WhitespaceCounter_Local << " here, "
+					<< eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol << " in file; omissions: "
+					<< eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK << " OK, "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " OKO (ADD space RECOMMENDED), "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule << " KO (ADD space REQUIRED)." 
+					<< " "; // 
+
+		}
+		
+		
+	}
+	:	( 	ws_single	
+			{ 
+				$wsr1::WhitespaceCounter_Local = 
+				$wsr1::WhitespaceCounter_Local + 1 ; 
+				// std::cout << "WS solo count++";
+			} 
+		)*	// Counter will only move, when actual ws is recognized. 
+		
+	
+	;	
+
+	
+wsr // == WhitespaceRecommended One or More // Enforced Allowed  == other options + counters
+	scope 
+	{ 	// Set up a variable that will be able to detect if ANY whitespace (ws) was recognized
+		long	WhitespaceCounter_Local ; 
+		// long	eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol ; 
+		// long	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation ; 
+	}
+	@init
+	{	// Reset WhitespaceCounter at Init Checkpoint  to enable 
+		// the recogniztion of 'nothing' (i.e. no whitespace)
+		// and accordingly produce a warning to users to 
+		// encourage the use of syntax compatible with future Evolvix
+		$wsr::WhitespaceCounter_Local = 0; 
+	}
+	@after
+	{
+		// Output a warning to log and screen IFF there was NO whitespace
+		// As needed, do other Error Reporting Final Checkpoint. 
+		
+		if ( $wsr::WhitespaceCounter_Local == 0  ) {
+			
+			
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation = 
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation + 1 ;
+		 	
+			ELOG( WARNING_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		 		<< "WhiteSpace Missing at line " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile
+		 		<< ", pos " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine
+		 	<< " ! ADDING a whitespace is RECOMMENDED to work better with formalisms Evolvix is likely to use in the future (Violation " << eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " of a WhitespaceRecommendation)." ;
+		
+		} else {
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol =
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol + $wsr::WhitespaceCounter_Local ; 
+		}
+		
+		
+		
+		// Execute along with live visualization of Whitespace positions
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+			ELOG( STATE_ALL ) 
+					<< "WhiteSpace counted so far: "<< $wsr::WhitespaceCounter_Local << " here, "
+					<< eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol << " in file; omissions: "
+					<< eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK << " OK, "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " OKO (ADD space RECOMMENDED), "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule << " KO (ADD space REQUIRED)." 
+					<< " "; // 
+
+		}
+		
+		
+	}
+	:	( 	ws_single	
+			{ 
+				$wsr::WhitespaceCounter_Local = 
+				$wsr::WhitespaceCounter_Local + 1 ; 
+				// std::cout << "WS R count++";
+			} 
+		)*	// Counter will only move, when actual ws is recognized. 
+		
+	
+	;	
+
+wsm // == WhitespaceMustHaveOne // WhitespaceRecommended WhitespaceOptional  == other options + counters
+	scope 
+	{ 	// Set up a variable that will be able to detect if ANY whitespace (ws) was recognized
+		long	WhitespaceCounter_Local ; 
+		// long	eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol ; 
+		// long	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation ; 
+	}
+	@init
+	{	// Reset WhitespaceCounter at Init Checkpoint  to enable 
+		// the recogniztion of 'nothing' (i.e. no whitespace)
+		// and accordingly produce a warning to users to 
+		// encourage the use of syntax compatible with future Evolvix
+		$wsm::WhitespaceCounter_Local = 0; 
+	}
+	@after
+	{
+		// Output a warning to log and screen IFF there was NO whitespace
+		// As needed, do other Error Reporting Final Checkpoint. 
+		
+		if ( $wsm::WhitespaceCounter_Local == 0  ) {
+			
+			
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule = 
+		 	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule + 1 ;
+		 	
+		 	
+			ELOG( WARNING_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		 		<< "WhiteSpace Missing at line " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile
+		 		<< ", pos " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine
+		 	<< " ! It MUST be ADDED (Violation " << eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule << " of a Whitespace_MustHaveOne_Rule)." ;
+		
+		} else {
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol =
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol + $wsm::WhitespaceCounter_Local ; 
+		}
+		
+		
+		
+		// Execute along with live visualization of Whitespace positions
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+			
+			ELOG( STATE_ALL ) 
+					<< "WhiteSpace counted so far: "<< $wsm::WhitespaceCounter_Local << " here, "
+					<< eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol << " in file; omissions: "
+					<< eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK << " OK, "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " OKO (ADD space RECOMMENDED), "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule << " KO (ADD space REQUIRED)." 
+					<< " "; // 
+
+		}
+		
+		
+	}
+	:	( 	ws_single	
+			{ 
+				$wsm::WhitespaceCounter_Local = 
+				$wsm::WhitespaceCounter_Local + 1 ; 
+				
+				// std::cout << "WS M count++";
+			} 
+		)*	// Counter will only move, when actual ws is recognized. 
+		
+	
+	;	
+		
+
+wso // == WhitespaceOptional // WhitespaceMustHaveOne // WhitespaceRecommended WhitespaceOptional  == other options + counters
+	scope 
+	{ 	// Set up a variable that will be able to detect if ANY whitespace (ws) was recognized
+		long	WhitespaceCounter_Local ; 
+		// long	eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol ; 
+		// long	eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation ; 
+	}
+	@init
+	{	// Reset WhitespaceCounter at Init Checkpoint  to enable 
+		// the recogniztion of 'nothing' (i.e. no whitespace)
+		// and accordingly produce a warning to users to 
+		// encourage the use of syntax compatible with future Evolvix
+		$wso::WhitespaceCounter_Local = 0; 
+	}
+	@after
+	{
+		// Output a warning to log and screen IFF there was NO whitespace
+		// As needed, do other Error Reporting Final Checkpoint. 
+		
+		if ( $wso::WhitespaceCounter_Local == 0  ) {
+			
+			
+		 	eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK = 
+		 	eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK + 1 ;
+		 	
+			if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {			
+		 	
+			ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		 		<< "WhiteSpace omitting at line " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile
+		 		<< ", pos " << eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine
+				<< " ! Omitting or adding whitespace is equally OK here (count " 
+		 		<< eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK << " of WhitespaceOmissionIsOK)." ;
+			}
+		
+		} else {
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol =
+			eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol + $wso::WhitespaceCounter_Local ; 
+		}
+		
+		
+		
+		// Execute along with live visualization of Whitespace positions
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {			
+			ELOG( STATE_ALL ) 
+					<< "WhiteSpace counted so far: "<< $wso::WhitespaceCounter_Local << " here, "
+					<< eParseVar_Whitespace_in_ThisFile_CountOccurrence_of_EachInvisibleSymbol << " in file; omissions: "
+					<< eParseVar_Whitespace_in_AllFiles_CountOccurrence_of_SpaceOmissionIsOK << " OK, "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceRecommendation << " OKO (ADD space RECOMMENDED), "
+					<< eParseVar_Whitespace_in_AllFiles_CountViolations_of_SpaceMustExistRule << " KO (ADD space REQUIRED)." 
+					<< " "; // 
+		}
+		
+		
+	}
+	:	( 	ws_single	
+			{ 
+				$wso::WhitespaceCounter_Local = 
+				$wso::WhitespaceCounter_Local + 1 ; 
+				
+				// std::cout << "WSMcount++";
+			} 
+		)*	// Counter will only move, when actual ws is recognized. 
+		
+	
+	;	
+
+
+ws_single
+	
+		// @ after
+		// see DEBUG output below for indicating positions of recognized whitespaces
+		// 
+		// Higher level Functions will : Output a warning to log and screen 
+		// IFF there was NO whitespace where one was expected.  
+		// ==> Goal: Train users to work with Evolvix Whitespace
+		
+		
+	:
+			// Later: Todo integrate Comments ...
+			// COMMENT_MULTI_LINE_NESTED_Unimportant   
+			// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
+			// COMMENT_SINGLE_LINE 
+
+	 	(	// should be equivalent to ws
+			( 	LINE_ENDING 
+			{
+				// Execute for live visualization of Whitespace positions
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+					
+					// Remember the last potential whitespace single position, that may not have been parsed	
+					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+						<< "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for SPACE_TAB and "W" for LINE_ENDING etc.
+						<< "line"    <<  ( 0 + $LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+						<< ", pos"   <<  ( 1 + $LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+						; 
+					// std::cout << "Wle" ; // << std::endl
+					// << " line ending  LineNumber = "  << ( 0 + $LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $LINE_ENDING->getText() << "<-" << std::endl   
+					
+					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
+					 				
+				}	
+	
+				// to help tell user where spaces are missing:
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+				( 0 + $LINE_ENDING->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+				( 1 + $LINE_ENDING->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+	
+					
+			}
+			)
+		| 	
+			(	SPACE_TAB
+			{
+				// Execute for live visualization of Whitespace positions
+				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+					
+					// Remember the last potential whitespace single position, that may not have been parsed	
+					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+						<< "ws-st: "    // Indicate to users that any whitespace was recognized, where "w" stands for SPACE_TAB and "W" for LINE_ENDING etc.
+						<< "line"    <<  ( 0 + $SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+						<< ", pos"   <<  ( 1 + $SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+						; 
+					// std::cout << "Wst" ; // << std::endl
+					// << " line ending  LineNumber = "  << ( 0 + $SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $SPACE_TAB->getText() << "<-" << std::endl   
+					
+					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
+					 				
+				}	
+	
+				// to help tell user where spaces are missing:
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+				( 0 + $SPACE_TAB->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+				( 1 + $SPACE_TAB->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+	
+			}
+			)
+		)  
+	;
+			
+			
+		
+	
+		 		
+//////// Lion 2017-08-16 End of redesign eCalc Expression Parser //////////////////
+
+/* 
+
+c_Calc_Evolvix_ElementaryArithmeticExpression_ExplicitCalc___WhiteSpaceTailMin1_ProcessedBelow  // elementary Calculation is already in brackets outside of here! 
+// consuming all white space up to here. 
+// in brackets, do not search for parts here; 
+// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
+	:	  ( ( 'calc' wsr ) | ( 'Calc'  wsr )   )
+		  (  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere   ws* )
+	;
+
+
+c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere 
+	scope {       	 
+      		//  declaring this here clashes with ANTLRs auto generated code - std::string Evolvix_ ElementaryArithmeticExpression_Returned;
+      		 std::string Evolvix_ElementaryArithmeticExpression; 
+    	}
+	@init
+	{	
+	
+		
+		// DEBUG: 
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc \n"
+			<< "   Reset Global State of    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt et al. (was: " 
+			<< Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt << " )" << std::endl;
+		}
+	 			
+ 		     if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+					std::cout 	<< "     PRE_RESET --- Evolvix_CalcExpression_CurrentlyParsing State  = \n" 
+							 <<  "      __Latest_CalcExpr_AsParsedInEvx_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4MuParser_Txt = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4vfGen_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt 	<<   " |\n"
+							 <<  "      __NotYetStarted     = "  << Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted 		<<   " |\n"
+							 <<  "      __InProgress        = "  << Evolvix_CalcExpression_CurrentlyParsing__InProgress 		<<   " |\n"
+							 <<  "      __Completed         = "  << Evolvix_CalcExpression_CurrentlyParsing__Completed 			<<   " |\n"
+							 <<  "      __UsedByMovingToEIR = "  << Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR 		<<   " |\n"
+							 <<  "      __ErrorCount        = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorCount 		<<   " |\n"
+							 <<  "      __ErrorMessages     = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages 		<<   "  |\n"
+							 << std::endl
+								; 
+			}	
+
+		
+		$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = ""; 
+		//   Evolvix_ ElementaryArithmetic Expression_Returned = "( 0 )"; 
+		
+		
+		
+		// TURN ON the global bool FSM that tracks the current status of Evolvix_CalcExpression_CurrentlyParsing
+        
+	        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+	        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+	        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = "" ;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt = "" ;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt = "" ;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+	         Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted = false  ; 	// NotYetStarted: True if InProgress = False and Used = True
+	         Evolvix_CalcExpression_CurrentlyParsing__InProgress = true ; 		// InProgress  True while NotYetStarted and Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__Completed = false ;  		// Completed:   True while NotYetStarted = False , Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  = 0 ;  		// ErrorCount: True only if there are any problems:  place msgs in string:
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages = "" ; 		// ErrorMesages: accumulate all problem info here.
+	         Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR = false;    // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+	         
+
+		// Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt was reset above
+		
+ 			
+ 		     if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+					std::cout 	<< "     POST-RESET --- Evolvix_CalcExpression_CurrentlyParsing State  = \n" 
+							 <<  "      __Latest_CalcExpr_AsParsedInEvx_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4MuParser_Txt = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4vfGen_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt 	<<   " |\n"
+							 <<  "      __NotYetStarted     = "  << Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted 		<<   " |\n"
+							 <<  "      __InProgress        = "  << Evolvix_CalcExpression_CurrentlyParsing__InProgress 		<<   " |\n"
+							 <<  "      __Completed         = "  << Evolvix_CalcExpression_CurrentlyParsing__Completed 			<<   " |\n"
+							 <<  "      __UsedByMovingToEIR = "  << Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR 		<<   " |\n"
+							 <<  "      __ErrorCount        = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorCount 		<<   " |\n"
+							 <<  "      __ErrorMessages     = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages 		<<   "  |\n"
+							 << std::endl
+								; 
+			}	
+		
+		
+ 	}	@after
+	{	
+	
+	 			
+ 		     if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+					std::cout 	<< "     AFTER-PARSING-BEFORE-CHANGE --- Evolvix_CalcExpression_CurrentlyParsing State  = \n" 
+							 <<  "      __Latest_CalcExpr_AsParsedInEvx_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4MuParser_Txt = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4vfGen_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt 	<<   " |\n"
+							 <<  "      __NotYetStarted     = "  << Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted 		<<   " |\n"
+							 <<  "      __InProgress        = "  << Evolvix_CalcExpression_CurrentlyParsing__InProgress 		<<   " |\n"
+							 <<  "      __Completed         = "  << Evolvix_CalcExpression_CurrentlyParsing__Completed 			<<   " |\n"
+							 <<  "      __UsedByMovingToEIR = "  << Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR 		<<   " |\n"
+							 <<  "      __ErrorCount        = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorCount 		<<   " |\n"
+							 <<  "      __ErrorMessages     = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages 		<<   "  |\n"
+							 << std::endl
+								; 
+			}	
+
+	
+	
+	   // *************************** Dangerous operation, since Dollar text could be anything:
+			Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt   = $text  ; 
+			$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt; 
+
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
+			std::cout  << "    Complete   Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc   after parsing =    "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt <<  std::endl ; 
+		}
+
+
+
+		// TURN OFF the global bool FSM that tracks the current status of Evolvix_CalcExpression_CurrentlyParsing
+        
+	        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+	        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+	        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+	 //         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = "" ;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+	 //         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt = "" ;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+	 //         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt = "" ;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+	 //         Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted = true ; 	// NotYetStarted: True if InProgress = False and Used = True
+	         Evolvix_CalcExpression_CurrentlyParsing__InProgress = false ; 		// InProgress  True while NotYetStarted and Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__Completed = true ;  		// Completed:   True while NotYetStarted = False , Completed = False
+	   //       Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  = 0 ;  		// ErrorCount: True only if there are any problems:  place msgs in string:
+	  //        Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages = "" ; 		// ErrorMesages: accumulate all problem info here.
+	   //       Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR = false;    // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+	         
+         	
+		// DEBUG:
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+		  std::cout 	<< "    Complete Count of CalcExpression Errors:  " << Evolvix_CalcExpression_CurrentlyParsing__ErrorCount 
+		  		<< " Errors:   " << Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages  << std::endl;
+		}
+		
+		// DEBUG:
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
+		  std::cout 	<< "    Complete Content of:   Basic Data for    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt as set by Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc Dollar Text ==  "
+		  			<< Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt << std::endl;
+		}
+		
+		
+ 			
+ 		     if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+					std::cout 	<< "     AFTER-PARSING-POST-CHANGE --- Evolvix_CalcExpression_CurrentlyParsing State  = \n" 
+							 <<  "      __Latest_CalcExpr_AsParsedInEvx_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4MuParser_Txt = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt 	<<   " |\n"
+							 <<  "      __Latest_CalcExpr_AsBuilt4vfGen_Txt    = "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt 	<<   " |\n"
+							 <<  "      __NotYetStarted     = "  << Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted 		<<   " |\n"
+							 <<  "      __InProgress        = "  << Evolvix_CalcExpression_CurrentlyParsing__InProgress 		<<   " |\n"
+							 <<  "      __Completed         = "  << Evolvix_CalcExpression_CurrentlyParsing__Completed 			<<   " |\n"
+							 <<  "      __UsedByMovingToEIR = "  << Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR 		<<   " |\n"
+							 <<  "      __ErrorCount        = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorCount 		<<   " |\n"
+							 <<  "      __ErrorMessages     = "  << Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages 		<<   "  |\n"
+							 << std::endl
+								; 
+			}	
+		
+		
+	}	
+
+// consuming all white space up to here, but none after here, to keep the expression well-contained in its bracket (without trailing huge ws).
+// in brackets, do not search for parts here; 
+// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
+	:	  ( '(' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow                                ')'  )   
+ 	{
+		// Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = $ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow.text.c_str() ;
+	// 	if ( $  c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow.text != "") {
+		// 	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = $ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow.text ;
+			std::cout<< "Was here to set: Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt to " << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt << std::endl;
+		// }
+	}
+	;
+
+*/
+
+/*
+c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow
+	:( 
+		(      ('+' ws+ )?    c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  ( '+' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  )*  )
+	    // |  (  '(' ws+ '-' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  ')' ws+ ) 
+	 )	
+	//     |  ( '(' ws+  c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow  ')' ws+ )	
+	;
+
+c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere 
+	:	
+	
+	 	( '('   '-' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere     ')' ws+ )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere     ')' ws+ )
+		
+	|	(                  c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow        )
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+ )
+	
+	// |	(            '-' ws+      c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow       )     // was c_Calc_ Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere
+	|	( '(' ws+          c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow  ')' ws+ )     // was c_Calc_ Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow  ')' ws+ )  // was c_Calc_ Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere
+	
+	;
+	
+c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow 
+	:	c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ( '*' ws+  c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   )*
+	;
+c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere 
+	:	
+	                      (           c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove          ws+ )
+	|	( '(' ws+         '-' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+//	|	( '(' ws* '1' ws* '/' ws+ c_Calc_Evolvix_Number_Unsigned___ WhiteSpaceTailAll_ProcessedAbove ws* ')' ws+ )
+	|	( '(' ws+         '+' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+
+	|	(                          c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove          ws+ )
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+//	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_IdentifierName___ WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+	|	( '(' ws+  	   '+' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
+
+	
+	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
+	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
+	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
+	
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		           ')' ws+ )
+	|	( '('           c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		 	   ')' ws+ )
+	
+	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow  ')' ws+  )
+	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow  ')' ws+  )
+	|	( '(' ws+          c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow  ')' ws+  )
+	;
+	
+c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow :
+
+		(      c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere      )
+
+
+	|	(        c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere     )
+
+
+	|	(       c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere     )
+
+
+	|	(  'Exp' ws* '('           c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	
+	|	( 'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	
+	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')'   )
+	
+
+	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	
+
+	|	(  'Log' ws* '(' ws+  	'..Fill:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   
+					'..Base:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ')' ws+  )
+	
+
+
+
+	;
+	
+
+
+c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  			
+
+    scope {
+	      	std::string FinalString; 
+		    long 		LineNumber; 
+		    long 		PositionInLine; 
+    }
+	@init
+	{		
+		$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= "NoNameHere"; 
+		$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 		= 0; 
+		$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 	= 0; 
+		// DEBUG:
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout << "\n--- Found beginning of:   Basic Data for     c_Calc_Evolvix_IdentifierName \n";
+					}
+	}
+	@after
+	{	// DEBUG:
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+							std::cout 	<< "    Complete Content of:   Basic Data for     c_Calc_Evolvix_IdentifierName at Line "  << $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 
+										<< " Position "  << $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine << " ==  "<< $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString << std::endl;
+					}
+					
+			if ($c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 	== "NoNameHere") {$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= "";}		
+					
+	}	
+	:	IDENTIFIER
+			{   $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= $IDENTIFIER->getText()  ; 
+				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 		= $IDENTIFIER->get_line() ; 
+				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
+			// DEBUG
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+			  			std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+					}
+			}	
+	
+
+
+
+  ;
+  
+  
+  
+c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove 			:	b_Number_Unsigned ;
+
+
+*/
+
+
+/*
 
 ///////////////////////////////// Rate Statement Start //////////////////////////////////////////
 	
@@ -1435,10 +3120,15 @@ c_Rate_Statement
 		$c_Rate_Statement::UserIndex = "";
 		$c_Rate_Statement::Currently_Parsed_Rate_ID = 0;
 		
-		// DEBUG: 
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:    Category   Rate_Statement \n";
+		
+		
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Rate_Statement"    
+			;
 		}
+		
  	}
 	:
 	
@@ -1455,7 +3145,7 @@ c_Rate_Statement
 					$c_Rate_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_Rate_Statement::UserName = $b_UserName_UIUN.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserIndex = "  << $c_Rate_Statement::UserIndex  << "   UserName = "  << $c_Rate_Statement::UserName << std::endl   ;
 					}
 				}
@@ -1466,7 +3156,7 @@ c_Rate_Statement
 					$c_Rate_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_Rate_Statement::UserName = $b_UserName_UNUI.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserName = "  << $c_Rate_Statement::UserName    << "   UserIndex = "  << $c_Rate_Statement::UserIndex << std::endl   ;
 					}
 				}
@@ -1478,7 +3168,7 @@ c_Rate_Statement
  			{   // 	$ c_Rate_Statement::UserIndex = $ b_UserIndex.text; 
 				//	$ c_Rate_Statement::UserName = $ b_UserName.text; 
 					// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 						 	std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 					}
  			} 
@@ -1505,163 +3195,16 @@ s_Rate_Does_Section   		:	i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 f_Fields_General	:	 'f_Fields_General not yet implemented for Rate...' ;
 
 
-
-c_Calc_Evolvix_ElementaryArithmeticExpression_ExplicitCalc___WhiteSpaceTailMin1_ProcessedBelow  // elementary Calculation is already in brackets outside of here! 
-// consuming all white space up to here. 
-// in brackets, do not search for parts here; 
-// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
-	:	  ( ( 'calc' ws* ) | ( 'Calc'  ws* )   )
-		  (  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere    )
-	;
-
-
-c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere returns [  const char *  Evolvix_ElementaryArithmeticExpression_Returned]  // const char *
- // elementary Calculation is already in brackets outside of here! 
-	scope {       	 
-      		//  declaring this here clashes with ANTLRs auto generated code - std::string Evolvix_ ElementaryArithmeticExpression_Returned;
-      		std::string Evolvix_ElementaryArithmeticExpression; 
-    	}
-	@init
-	{		
-		$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = ""; 
-		// $ Evolvix_ElementaryArithmetic Expression_Returned = "( 0 )"; 
-		
-		// DEBUG: 
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc \n";
-		}
- 	}	@after
-	{	if ( $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text != "") {
-		     $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression =
-		     $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text ;
-			$Evolvix_ElementaryArithmeticExpression_Returned =   $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.text.c_str() ; // 
-		}
-		
-		
-		// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
-							std::cout 	<< "    Complete Content of:   Basic Data for     c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text  ==  "<< $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression.c_str() << std::endl;
-					}
-	}	
-
-// consuming all white space up to here. 
-// in brackets, do not search for parts here; 
-// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
-	:	  ( '(' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow                                ')' ws+ )   
-		// is below in sum too: | ( '(' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc     ')' ws+ )
-	;
-
-c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow
-	:	(          c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  ( '+' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  )*  )
-	     |  ( '-' ws+  c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere  )	
-	;
-
-c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere 
-	:	
-	
-	 	( '(' ws+  '-' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere   ws+   ')' ws+ )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere   ws+   ')' ws+ )
-		
-	|	(                  c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow        )
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+  )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow    ')' ws+ )
-	
-	|	(                  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere       )
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere  ')' ws+ )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere  ')' ws+ )
-	
-	;
-	
-c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow 
-	:	c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ( '*' ws+  c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   )*
-	;
-c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere 
-	:	
-	                      (           c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove          ws+ )
-	|	( '(' ws+         '-' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
-//	|	( '(' ws* '1' ws* '/' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove ws* ')' ws+ )
-	|	( '(' ws+         '+' ws+ c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
-
-	|	(                          c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove          ws+ )
-	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
-//	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
-	|	( '(' ws+  	   '+' ws+ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  ws+ ')' ws+ )
-
-	
-	|	( '(' ws+  	   '-' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
-	|	( '(' ws+  '1' ws* '/' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
-	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
-	
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		           ')' ws+ )
-	|	( '(' ws+          c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		 	   ')' ws+ )
-	
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	;
-	
-c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHere :
-
-		( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Power
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  '^' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-
-
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Roots
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^/' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-
-
-	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )	// Logs
-	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	( '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ws+ '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-
-
-	|	(  'Exp' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'Exp' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'Exp' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	
-//	|	(  'Log10' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	(  'Log10' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	
-//	|	(  'Log2' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere  ')' ws+  )
-	|	(  'Log2' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	
-
-//	|	(  'LogE' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'LogE' ws* '(' ws+  '+' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	
-
-//	|	(  'Log' ws* '(' ws+  '-' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
-	|	(  'Log' ws* '(' ws+  	'..Fill:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   
-					'..Base:' ws+ ('+' ws+)? c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere ')' ws+  )
-	
-
-
-
-	;
-	
-
-
-c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove  			:	 IDENTIFIER ;
-c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove 			:	b_Number_Unsigned ;
-
-
-
-
-
-
-
-
 i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 	@init
-	{	// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "--- Found beginning of:   i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime \n";
+	{	 
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_KEY ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Rate_Does_Field_Rate_Equation_ExponentialWaitingTime >>>>>"    
+			;
 		}
+	 
 	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
 		S_Bracket_Round_Open ws* 
@@ -1673,7 +3216,7 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 		
     	S_Bracket_Round_Close
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 		}
 			}  
@@ -1691,8 +3234,11 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = ""; 
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = "";
+		
+		
+		
 		// DEBUG:   
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Parameter_Input \n";
 		}
 	}
@@ -1701,7 +3247,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Input Parameter"  
 					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
 					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
@@ -1723,7 +3269,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = "";
 		$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = "";
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 			std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Parameter_Output \n";
 		}
 	}
@@ -1732,7 +3278,7 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
 					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
 				// DEBUG:
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Output Parameter"  
 					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type 
 					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short 
@@ -1750,14 +3296,14 @@ d_Rate_Does_Compute_Exponential_Computation
 	{		
 		$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = "";
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "--- Found beginning of:   d_Rate_Does_Compute_Exponential_Computation \n";
 		}
 	}
 	:	'Computation' ws+ b_Equation
 	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
 				// DEBUG:
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout << "    Computation"   << "   Equation = "  << $d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
 				}
 			} 
@@ -1765,8 +3311,8 @@ d_Rate_Does_Compute_Exponential_Computation
 	
 	
 b_Parameter_Type  			:	IDENTIFIER		;
-b_Parameter_Name_Short  	:	IDENTIFIER		;
-b_Parameter_Name_Speaking  	:	IDENTIFIER		;
+b_Parameter_Name_Short  		:	IDENTIFIER		;
+b_Parameter_Name_Speaking  		:	IDENTIFIER		;
 b_Equation  				:	b_String		;
 	
 
@@ -1774,6 +3320,8 @@ b_Equation  				:	b_String		;
 	
 
 ///////////////////////////////// Rate Statement End //////////////////////////////////////////
+
+*/
 
 ///////////////////////////////// TimeSeries Statement Start //////////////////////////////////////////
 	
@@ -1829,10 +3377,11 @@ b_Equation  				:	b_String		;
 		$c_TimeSeries_Statement::CombinationType = "Separately" ; 	// = false;	 // = not a PhaseDiagram = not "Simultaneously" and not "Adding"
 			
 			
-		
-		// DEBUG:
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-				std::cout << "\n--- Found beginning of:    Category   TimeSeries_Statement \n";
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: TimeSeries_Statement"    
+			;
 		}
 	}
 	:	
@@ -1846,7 +3395,7 @@ b_Equation  				:	b_String		;
 					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UIUN.text; 
 					$c_TimeSeries_Statement::UserName = $b_UserName_UIUN.text; 
 					// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserIndex = "  << $c_TimeSeries_Statement::UserIndex  << "   UserName = "  << $c_TimeSeries_Statement::UserName << std::endl   ;
 					}
  				}
@@ -1857,7 +3406,7 @@ b_Equation  				:	b_String		;
 					$c_TimeSeries_Statement::UserIndex = $b_UserIndex_UNUI.text; 
 					$c_TimeSeries_Statement::UserName = $b_UserName_UNUI.text; 
 					// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 							std::cout  << "    UserName = "  << $c_TimeSeries_Statement::UserName    << "   UserIndex = "  << $c_TimeSeries_Statement::UserIndex << std::endl   ;
 					}
 				}
@@ -1884,7 +3433,7 @@ b_Equation  				:	b_String		;
 					
 					
 				// DEBUG:
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries UserIndex = "  << $c_TimeSeries_Statement::UserIndex << "   UserName = "  << $c_TimeSeries_Statement::UserName 
 									<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
 				}
@@ -1940,7 +3489,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 			{    
 					$c_TimeSeries_Statement::DerivativeOrder = $s_TimeSeries_Is_DerivativeOrder.text ;
 					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 										<< " ) Does     DerivativeOrder = "  << $c_TimeSeries_Statement::DerivativeOrder  
 										 << std::endl; 
@@ -2015,7 +3564,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 		 		 	// and set both Accuracy and ReportingTime_Interval.
 		 		 	$c_TimeSeries_Statement::AccuracyMethod = "Time" ;
 		 		 	// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 										<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
 					}
@@ -2114,7 +3663,7 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
 
 								
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout << "    TimeSeries:   UserIndex = "  << $c_TimeSeries_Statement::UserIndex 
 						<< "   UserName = "  << $c_TimeSeries_Statement::UserName 
 						<< "   Currently_Parsed_TimeSeries_ID = "  << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  
@@ -2158,7 +3707,7 @@ s_TimeSeries_Is_CombinationType
 			{    
 				$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     CombinationType = "  << $c_TimeSeries_Statement::CombinationType   << std::endl; 
 				}
@@ -2179,7 +3728,7 @@ d_TimeSeries_Does_Observe_Parts_Identifier_List   			// list of parts with comma
 				{    
 					$c_TimeSeries_Statement::Parts_Identifier_List = $text ;
 					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 										<< " ) Does     Parts_Identifier_List = "  << $c_TimeSeries_Statement::Parts_Identifier_List   << std::endl; 
 					}
@@ -2196,7 +3745,7 @@ d_TimeSeries_Does_Record_Time_When_Crossing_Value_List   			// comma separated v
 				{    
 					$c_TimeSeries_Statement::Crossing_Value_List = $text ;
 					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 										<< " ) Does     Crossing_Value_List = "  << $c_TimeSeries_Statement::Crossing_Value_List   << std::endl; 
 					}
@@ -2214,7 +3763,7 @@ d_TimeSeries_Does_Record_Value_When_Crossing_Times_List   			// comma separated 
 				{    
 					$c_TimeSeries_Statement::Crossing_Times_List = $text ;
 					// DEBUG: 
-			        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 							std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 										<< " ) Does     Crossing_Times_List = "  << $c_TimeSeries_Statement::Crossing_Times_List   << std::endl; 
 					}
@@ -2247,7 +3796,7 @@ d_TimeSeries_Does_Start_Time
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Start_Time = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Start_Time = "  << $c_TimeSeries_Statement::Start_Time   << std::endl; 
 				}
@@ -2258,7 +3807,7 @@ d_TimeSeries_Does_Stop_Time
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Stop_Time = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Stop_Time = "  << $c_TimeSeries_Statement::Stop_Time   << std::endl; 
 				}
@@ -2269,7 +3818,7 @@ d_TimeSeries_Does_Lower_Limit
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Lower_Limit = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Lower_Limit = "  << $c_TimeSeries_Statement::Lower_Limit   << std::endl; 
 				}
@@ -2280,7 +3829,7 @@ d_TimeSeries_Does_Upper_Limit
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Upper_Limit = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Upper_Limit = "  << $c_TimeSeries_Statement::Upper_Limit   << std::endl; 
 				}
@@ -2308,7 +3857,7 @@ d_TimeSeries_Does_AccuracyMethod
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     AccuracyMethod = "  << $c_TimeSeries_Statement::AccuracyMethod   << std::endl; 
 				}
@@ -2319,7 +3868,7 @@ d_TimeSeries_Does_Accuracy
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Accuracy  = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Accuracy  = "  << $c_TimeSeries_Statement::Accuracy    << std::endl; 
 				}
@@ -2330,7 +3879,7 @@ d_TimeSeries_Does_Accuracy2
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Accuracy2  = $b_Number_Unsigned.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Accuracy2  = "  << $c_TimeSeries_Statement::Accuracy2    << std::endl; 
 				}
@@ -2342,7 +3891,7 @@ d_TimeSeries_Does_ReportingTime_Interval
 				$c_TimeSeries_Statement::Accuracy   = $b_Number_Unsigned.text ;
 				$c_TimeSeries_Statement::ReportingTime_Interval  = $c_TimeSeries_Statement::Accuracy  ;						// TODO: Remove the transient need to submit through 2 chanels.
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     ReportingTime_Interval = "  << $c_TimeSeries_Statement::ReportingTime_Interval   << std::endl; 
 				}
@@ -2353,7 +3902,7 @@ d_TimeSeries_Does_Results_File_Name
 			{   //  Record these items for observations and store in Protobuf structures
 				$c_TimeSeries_Statement::Results_File_Name = $b_String.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
 									<< " ) Does     Results_File_Name = "  << $c_TimeSeries_Statement::Results_File_Name   << std::endl; 
 				}
@@ -2374,7 +3923,7 @@ d_TimeSeries_Does_Observe_Part
 				// $ c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
 				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
 				// DEBUG: 
-		        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
 						<< "   Observed_Item_Name = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source << "   Currently_Parsed_TimeSeries_ID = " 
 						 << $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID  << std::endl; 
@@ -2404,7 +3953,9 @@ i_Part_Initialize_Amount
       	std::string 		Part_Initialize_Amount_Part_IdentifierName ; 
       	std::string 		Part_Initialize_Amount_Amount ; 
       	
-      	std::string 		Part_Initialize_Amount_EvolvixCalc_InitialAmount ;
+      	//std::string 		Part_Initialize_Amount_EvolvixCalc_InitialAmount ;
+      	std::string 		Part_Initialize_Amount_to_InitialAmount__eCalc_LatestParse_FullText_FromEvolvix ;
+      	std::string 		Part_Initialize_Amount_to_InitialAmount__eCalc_Transformed_FullText_ForMuParser ;
       	
       	
       	Evolvix::Part_ID 	Part_Initialize_Amount_Part_ID; 
@@ -2413,99 +3964,203 @@ i_Part_Initialize_Amount
 	{		
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName = ""; 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Amount = "0";
-		$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount = "( 0 )";
+		
+
+ 		$i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_LatestParse_FullText_FromEvolvix = "( 0 )";
+ 		$i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_Transformed_FullText_ForMuParser = "( 0 )";
+ 		// $ i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount = "( 0 )";
 
 		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = -1;  // -1 indicates a deliberately invalid value
 		
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "\n--- Found beginning of:   i_Part_Initialize_Amount \n";
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Part_Initialize_Amount"    
+			;
 		}
+		
+		
+		
+		
+		
+		
+		
  	}
-	:	( 	KI_Initial ws+ Keyword_Amount ws+ 
-			('of' ws+)? 
-			(          b_Part_Initialize_Amount_Part_IdentifierName ws+ 	  	
+	:	( 	KI_Initial wsm Keyword_Amount wsm
+			('of' wsm) 
+			(          b_Part_Initialize_Amount_Part_IdentifierName 
+				   wsm	  	
 			 {   if ( $b_Part_Initialize_Amount_Part_IdentifierName.text != "") {
 			     
-				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= $b_Part_Initialize_Amount_Part_IdentifierName.text;  
-				  if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout << "\n--- Complete    b_Part_Initialize_Amount_Part_IdentifierName == "<< $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName << " \n";
+				$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 	= 
+					$b_Part_Initialize_Amount_Part_IdentifierName.text;  
+				
+				// DEBUG:  
+		        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				   ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+					<< "Log ParserDetail Part_Initialize rule: IdentifierName == "
+					<< $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName << " ";
 			          }
  				
  			     }
 			 }
 			 )	
-			 (('=' ws+) | ('is' ws+ ) )
+			 (('is' wsm ) ) // was also ('=' wsm) | 
 			 ( 	
-			 	( b_Part_Initialize_Amount_Amount  {   
+			 	( b_Part_Initialize_Amount_Amount  
+			 	{   
 			 		 $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  = $b_Part_Initialize_Amount_Amount.text;   
-			 		} ) 
-			 | 	(  (('calc' ws*) | ('Calc' ws* ) ) 
-			 			 b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc { 
-			 		std::cout << "PRE-IF: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; 
-
-					
-					$i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount =
-						 $b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed;
-					
-					
-			 		if ( 	1 == 1 // $ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text != ""
-			 		) {
-			 	      		// $ i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  = "38.47538475"
-			 	      		// $ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc.text;  
-			 	      		 std::cout << "THEN: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; 
-			 		}    else { std::cout << "ELSE: Debug b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc was here" << std::endl; }
-			 		}  ) 
-			 ) (ws* b_Units )? 		
-			ws*  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
+			 	} 
+			 	) 
+			 | 	
+			 	(  
+			 		(('calc' wso) | ('Calc' wso ) ) 
+			 			 eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint 
+			 			 
+			 			 
+			         ) 
+			 ) (wso b_Units )? 		
+			wsm  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
- 	
- 			
+ 	 			{ 
+			 			 
+			 			 
+			 			 
+			 		eParseVar_eCalc_Transformed_FullText_ForMuParser = eParseVar_eCalc_LatestParse_FullText_FromEvolvix    ;
+			 			   
 
+			 			 
+			 			 
+			 			 
+			 		$i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_LatestParse_FullText_FromEvolvix = 
+			 						eParseVar_eCalc_LatestParse_FullText_FromEvolvix ;
+			 		$i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_Transformed_FullText_ForMuParser = 
+			 						eParseVar_eCalc_Transformed_FullText_ForMuParser ;
+			 						
+			 			
+			 		// was: 	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt;
+			 		// std::cout << "PRE-IF: Debug Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt was here" << std::endl; 
+
+							/*			
+								if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Summary_enum ) ) { 
+								
+								
+									
+									
+							 		if ( 	Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt !=  "" ) 	
+							 		{ 
+							 	      		
+							 	      		 // std::cout << "THEN: Debug Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 
+							 	      		 was NOT EMPTY: " 
+							 	      		 std::cout << "    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt == " 
+							 	      		 << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt << std::endl; 
+							 			}    else { std::cout << "    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt 
+							 			== EMPTY" << std::endl; }
+							 		}
+							 		
+							*/
+				}
 	
-				//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
+			//	1. Get the Part_ID for the part in this timeseries  from the Interface      or create a new one if none already exists  (
 				//     TODO: Check if creating a new part should happen here?? It probably should not matter if parts are created here...
-	        	$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = static_cast <Evolvix::Part_ID> 
-	        	(
+	        		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID = static_cast <Evolvix::Part_ID> 
+	        		(  // startcast of Part_ID
 		        		Quest_Input->Get_Part_ID(	
-		        			
 		        			static_cast <long> ( $c_QuestFile::Current_Namespace_ID	),    				// provide namespace context
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName ,  	// currently used name of the Part
-		                    "" , 		// UserIndex (of the Part)	; should remain empty, as this information is not available here.
-	                        "" , 		// SubCategory_Name   		; should remain empty, as this information is not available here.
-	                        0 )  		// SubCategory_ID			; should remain empty, as this information is not available here.
+		                    		$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName ,  	// currently used name of the Part
+		                    		"" , 		// UserIndex (of the Part)	; should remain empty, as this information is not available here.
+	                        		"" , 		// SubCategory_Name   		; should remain empty, as this information is not available here.
+	                        		0 )  		// SubCategory_ID			; should remain empty, as this information is not available here.
 	                        
-	            ) ; 	// end cast Part_ID of Part to be initialized.
-			
-			 if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout 	<< " Quest_Input->Set_EIR__Part__Amount_Initial WILL  be set to   Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
-								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
-								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  
-							<< std::endl
-								; 
-			}			 			
- 				// 2. Set the initial Amount for this Part
+	            		) ; 	// end cast Part_ID of Part to be initialized.
+						/*
+						 if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+								std::cout 	 	<< "    Quest_Input->Set_EIR__Part__Amount_Initial WILL  be set to   Part_Initialize_Amount:  
+								 Part_IdentifierName = "  << $ i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+											<< "    Amount = "  << $ i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
+											<< "    EvolvixCalc = "  << $ i_Part_Initialize_Amount::P
+											art_Initialize_Amount_EvolvixCalc_InitialAmount  
+										<< std::endl
+											; 
+						}	*/		 			
+ 			// 	2. Set the initial Amount for this Part
  			
-		        Quest_Input->Set_EIR__Part__Amount_Initial (	
+		        	Quest_Input->Set_EIR__Part__Amount_Initial (	
 		        			
-		        			$i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   , 		// Inititial Amount for simulation
-		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount
+		        	    $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_ID ,  	// currently used name of the Part
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount   , 	// Inititial Amount for simulation
+		                    $i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_Transformed_FullText_ForMuParser
 
 	                        
-	            ) ; 	 
+	            		) ; 	 
  			
  			
+ 			//////////////// Upldate the Last Expression Parsed FSM as   it gets transferred into the EIR
  			
- 			// DEBUG:
-	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-					std::cout 	<< " Quest_Input->Set_EIR__Part__Amount_Initial   WAS  also set:  Part_Initialize_Amount:   Part_IdentifierName = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
-								<< "   Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
-								<< "   EvolvixCalc = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_EvolvixCalc_InitialAmount  
-								 << std::endl
-								; 
-			}
+		     	eParseVar_eCalc_LatestParse_is_WaitingForStart    = true ;	// LatestParse_is_WaitingForStart  : 	True if  WorkingOnProgress = False and WrappedByMove2EIR = True
+		     	eParseVar_eCalc_LatestParse_is_WorkingOnProgress  = false; 	// LatestParse_is_WorkingOnProgress:  	True while WaitingForStart = False and DoneAddingSymbols = False
+		     	eParseVar_eCalc_LatestParse_is_DoneAddingSymbols  = true ;  	// LatestParse_is_DoneAddingSymbols:    True while WaitingForStart = False and WrappedByMove2EIR = False
+		     	eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR  = true ;	// LatestParse_is_WrappedByMove2EIR:    False since WaitingForStart, True after FnCall places Parse into EIR
+		     	
+		     	// store these beyond this expression in case some larger context wants to bring them up:
+		     	// eParseVar_eCalc_LatestParse_Count_of_ExprErrors   = 0;		// LatestParse_Count_of_ExprErrors : >0 only if any problems exist. Details go into next report string 
+		     	// eParseVar_eCalc_LatestParse_FullText_ErrorReport  = "" ; 		// LatestParse_FullText_ErrorReport: Accumulate all problem related info here.
+		        
+		
+		// eCalc_ArithmeticExpression - Existence management for ErrorReporting and increasing Backwards Compatibility
+			eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK    = 0; // as judged by the ANTLR implementation for now
+			eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK    = 0; //  ANTLR implementation could not complete the Parse
+			
+		
+			         		 			
+		
+			if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__EvolvixCalcExpression_Details_enum ) ) {
+		
+				ELOG( DEBUG_ALL ) << "Log Parser eCalc_ArithmeticExpression: TopEntry POST-Submission ***** ";   
+				// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+		
+				ELOG( STATE_MID ) 
+					<< "Log Parser eCalc_ArithmeticExpression: POST-Submission DataDump 5555555 of expression-related parser-wide variable group eParseVar_eCalc_... \n"    // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+					<< "..._LatestParse_Count_of_ExprErrors   :  " << eParseVar_eCalc_LatestParse_Count_of_ExprErrors  << "\n" 
+					<< "..._LatestParse_FullText_ErrorReport  :  " << eParseVar_eCalc_LatestParse_FullText_ErrorReport << "\n" 
+					<< "..._LatestParse_FullText_FromEvolvix  :  " << eParseVar_eCalc_LatestParse_FullText_FromEvolvix << "\n" 
+					<< "..._Transformed_FullText_ForMuParser  :  " << eParseVar_eCalc_Transformed_FullText_ForMuParser  << "\n" 
+					<< "..._Transformed_FullText_ForVfGenXML  :  " << eParseVar_eCalc_Transformed_FullText_ForVfGenXML << "\n" 
+					<< "..._Transformed_FullText_ForLLVMintR  :  " << eParseVar_eCalc_Transformed_FullText_ForLLVMintR << "\n" 
+					<< "... State of expression parser:\n" 
+					<< "..._LatestParse_is_WaitingForStart    :  " << eParseVar_eCalc_LatestParse_is_WaitingForStart   << "\n" 
+					<< "..._LatestParse_is_WorkingOnProgress  :  " << eParseVar_eCalc_LatestParse_is_WorkingOnProgress << "\n" 
+					<< "..._LatestParse_is_DoneAddingSymbols  :  " << eParseVar_eCalc_LatestParse_is_DoneAddingSymbols << "\n" 
+					<< "..._LatestParse_is_WrappedByMove2EIR  :  " << eParseVar_eCalc_LatestParse_is_WrappedByMove2EIR << "\n" 
+					<< "... FullExpressions & Fragments parsed:\n" 
+					<< "..._in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK :  " << eParseVar_eCalc_in_ThisExpr_CountOccurrence_of_ArithmeticExpressions_WholeTopOK << "\n" 
+					<< "..._in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK  :  " << eParseVar_eCalc_in_ThisExpr_CountFragments_of_ArithmeticExpressions_AnyPartsOK << "\n" 
+					<< "..._in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_ThisFile_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+					<< "..._in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_ThisFile_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+					<< "..._in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop    :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ArithmeticExpression_WholeTop << "\n" 
+					<< "..._in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts    :  " << eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts << "\n" 
+					<< "... Omissions+Violations:\n" 
+					<< "..._in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK           :  " << eParseVar_eCalc_in_AllFiles_CountOccurrence_of_ExpressionOmissionIsOK << "\n" 
+					<< "..._in_AllFiles_CountViolations_of_ExpressionRecommendation         :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionRecommendation << "\n" 
+					<< "..._in_AllFiles_CountViolations_of_ExpressionMustExistRule          :  " << eParseVar_eCalc_in_AllFiles_CountViolations_of_ExpressionMustExistRule << "\n" 
+		            		<< "\n" ;
+								
+				}
+						 			
+	
+			         		 						         		 			
+				// DEBUG:  
+		        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+					ELOG( DEBUG_KEY ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+					<< "Log Parser Initial Amount statement was sent to Quest_Input->Set_EIR__Part__Amount_Initial using     Name = "
+					<<  $i_Part_Initialize_Amount::Part_Initialize_Amount_Part_IdentifierName 
+					<< ",    Amount = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_Amount  
+			 		<< ",    eCalc ForMuParser = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_Transformed_FullText_ForMuParser   
+			 		<< ",    FromEvolvix = "  << $i_Part_Initialize_Amount::Part_Initialize_Amount_to_InitialAmount__eCalc_LatestParse_FullText_FromEvolvix  
+					<< "<<<<<";
+					 
+				}
 			} 
 		)
 		
@@ -2513,35 +4168,36 @@ i_Part_Initialize_Amount
 		
 	 
 	 
- b_Part_Initialize_Amount_Part_IdentifierName  	:	IDENTIFIER ;
- b_Part_Initialize_Amount_Amount  				:	b_Number_Unsigned ;
+ b_Part_Initialize_Amount_Part_IdentifierName  		:	eCalc_DotPrefix_Identifier ;
+ b_Part_Initialize_Amount_Amount  			:	b_Number_Unsigned ;
  
  
  
- 
- b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc returns [  const char *   Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed]  // const char *
+ b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc  
  	scope {
-      	// std::string 		Part_Initialize_Amount_   EvolvixCalc_InitialAmount_AsParsed ;      
+      	 std::string 		Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed ;      
       	
     	}
 	@init
-	{		
-		// $ Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed =  nullptr;
-
-		
+	{		$b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc::Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed = "";
+		 
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				// std::cout << "\n--- Found beginning of:   i_Part_Initialize_Amount \n";
+        	if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				  std::cout << "\n--- Found beginning of:   b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc \n" << std::endl;
 		}
  	}
- 	:	c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere
+ 	:	( eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint
+ 		)
+ 		
+
+ 	{    	
+ 			$b_Part_Initialize_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc::Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed =  
+ 		 		eParseVar_eCalc_Transformed_FullText_ForMuParser;   // should have been set in previous rule
  	
- 	{    
- 		$Part_Initialize_Amount_EvolvixCalc_InitialAmount_AsParsed =
-			$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.Evolvix_ElementaryArithmeticExpression_Returned.c_str();
-			
- 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				  std::cout << "\n--- Parsed   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere . Evolvix_ElementaryArithmeticExpression_Returned = \n" << $c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere.Evolvix_ElementaryArithmeticExpression_Returned << std::endl;
+ 		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+				  std::cout << "\n--- Parsed   eCalc_ArithmeticExpression_in_TopParentheses_EntryExitPoint and set\n" 
+				  << " eParseVar_eCalc_Transformed_FullText_ForMuParser = \n" 
+				  << eParseVar_eCalc_Transformed_FullText_ForMuParser ; 
 		}					
  	}
  	;
@@ -2564,21 +4220,23 @@ i_Simulate_Easy_Start
       	
              EIR_2014::SimulationTask* CurrentSimulationTask  ;  // 2014 addition
      	
-			std::string			    Computing_Time_Maxmum_Expression_in_Sec        ;    // 2014 addition
+     	
 			std::string 			Number_Of_Single_Run_Repeats_Planned     	   ;	// 2014 addition		
 			std::string				Method_of_Simulation                           ;    // 2014 addition
 			std::string				Simulation_Type_Stochastic_Deterministic       ;    // 2014 addition
 			std::string				Simulation_Type_Precise_Approximation          ;    // 2014 addition
       	
       	
+
+				
+     	
       	
     	}
 	@init
 	{		
-        $i_Simulate_Easy_Start::CurrentSimulationTask  = new   EIR_2014::SimulationTask (myQuest);  
-        
-        
+        	$i_Simulate_Easy_Start::CurrentSimulationTask  = new   EIR_2014::SimulationTask (myQuest);  
 		$i_Simulate_Easy_Start::Current_Simulation_ID = $i_Simulate_Easy_Start::CurrentSimulationTask -> Get_Simulation_ID () ; // 2014: Auto Initialize... => allow multiple simulations in one quest.... // 2013: -1 ;  // not yet initialized
+		
 		$i_Simulate_Easy_Start::Simulation_Time_Start = "0"; 
 		$i_Simulate_Easy_Start::Simulation_Time_Stop = "1000";
 		$i_Simulate_Easy_Start::Simulation_SubCagetory = "SSA_SDM";  			// 2013 code: this will disappear 2014: Wrong use of "Category"...
@@ -2586,19 +4244,22 @@ i_Simulate_Easy_Start
 		$i_Simulate_Easy_Start::Relative_Tolerance = "1e-8";
 		$i_Simulate_Easy_Start::Initial_Stepsize = "0.001";
 		
+	     	
 		
-		$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec  	= "240"       		;    // 2014 addition
+		
 		$i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned     	= "3" 	   			;	// 2014 addition		
 		$i_Simulate_Easy_Start::Method_of_Simulation                  		= "SSA_SDM" 	    ;    // 2014 addition
 		$i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic    = "Stochastic"      ;    // 2014 addition
 		$i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation       = ""      	;    // 2014 addition
 		
-		
-		
+			
 		// DEBUG:  
-        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:   i_Simulate_Easy_Start \n";
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Simulate_Easy_Start"    
+			;
 		}
+		
 	}
 		/// C++ left over 	//	$ i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
 		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: ANTLR will replace the $i variables and c++ will not be happy....
@@ -2658,11 +4319,7 @@ i_Simulate_Easy_Start
 			(	 'initial'  ws* 'stepsize'   ws* '='   ws* b_Initial_Stepsize  ws* ( ';' ws*)? {   $i_Simulate_Easy_Start::Initial_Stepsize = $b_Initial_Stepsize.text;   }  ) 
 			)*   ws* ')' 
 		)?
-		(	( 'limiting' ws*   'CPU-time' ws* 'to')  ws* b_Limit_CPU_time ws*  'Seconds/SingleRun'
-					{    	 
-						   	$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec = $b_Limit_CPU_time.text;   
- 					} 
-		)?
+		
 
 	 	{   //Export parsing results here  
 	 	
@@ -2712,11 +4369,10 @@ i_Simulate_Easy_Start
 				) ;
 
 				
-			 	$i_Simulate_Easy_Start::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
-						$i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec   
-				) ;
-
 				
+			
+			
+    
 
 				
 				
@@ -2739,7 +4395,7 @@ i_Simulate_Easy_Start
 	 			
 	 			
 	 		 // DEBUG:
-	        if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+	        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "   Simulation Simple:"
 									<< "   Simulation_Type_Precise_Approximation 	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Precise_Approximation  
 									<< "   Simulation_Type_Stochastic_Deterministic	= "  	<< $i_Simulate_Easy_Start::Simulation_Type_Stochastic_Deterministic  
@@ -2751,11 +4407,9 @@ i_Simulate_Easy_Start
 									<< "   DAE RelTol = "  	<< $i_Simulate_Easy_Start::Relative_Tolerance  
 									<< "   InitStep = "  	<< $i_Simulate_Easy_Start::Initial_Stepsize  
 	
- 		
-									<< "   Computing_Time_Maxmum_Expression_in_Sec 	= "  	<< $i_Simulate_Easy_Start::Computing_Time_Maxmum_Expression_in_Sec  
 									<< "   Number_Of_Single_Run_Repeats_Planned 	= "  	<< $i_Simulate_Easy_Start::Number_Of_Single_Run_Repeats_Planned  
 
-									<< "   Repeats 					(old EIR 2013)	= "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
+									<< "   Repeats 			(old EIR 2013)	= "  	<< $i_Simulate_Easy_Start::Simulation_Repeats 
 									<< "   Simulation_SubCagetory 	(old EIR 2013)	= "  	<< $i_Simulate_Easy_Start::Simulation_SubCagetory 
 									<< std::endl; 
 			}
@@ -2774,7 +4428,219 @@ i_Simulate_Easy_Start
  b_Simulation_Time_Stop  :	b_Number_Unsigned ;
  b_Relative_Tolerance  :	b_Number_Unsigned ;
  b_Initial_Stepsize  :		b_Number_Unsigned ;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ c_Limit_CPUtime_statement
+ 	
+	scope {
+
+      		Evolvix::Simulation_ID 	Current_Simulation_ID; 
+             	EIR_2014::SimulationTask* CurrentSimulationTask  ;   
+     	
+			std::string			    Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive        ;    
+			std::string			    Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer        ;    
+			std::string			    Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer        ;    
+			
+			std::string 				Compute_Environment_ToWhich_Limit_Applies     	   ;	 
+			std::string 				Compute_TaskType_ToWhich_Limit_Applies     	   ;	 
+      	
+      	
+
+				
+				
+      	
+    	}
+	@init
+	{		
+	
+			// Get Simulation ID from current Quest, BUT There should not be any new Simulation task generated
+			// Limits should be independent of task and thus be stored outside else weird links get generated.
+	
+        	$c_Limit_CPUtime_statement::CurrentSimulationTask  = new   EIR_2014::SimulationTask (myQuest);  
+		$c_Limit_CPUtime_statement::Current_Simulation_ID = $c_Limit_CPUtime_statement::CurrentSimulationTask -> Get_Simulation_ID () ; 
+			// 2014: Auto Initialize... => allow multiple simulations in one quest.... // 2013: -1 ;  // not yet initialized
+		
+		$c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive  	= "60"       		;    // 2017 addition
+		$c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer  	= "1000"       		;    // 2017 addition
+		$c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer  	= "72000"       	;    // 2017 addition
+		
+		
+		$c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies     	= "watch" 	   	 ;	// default	
+		$c_Limit_CPUtime_statement::Compute_TaskType_ToWhich_Limit_Applies    		= "SimulationSingleRun"      ;          // 
+		
+
+		      ///   "Limit interactive       CPU_time  to  " ( TimeInSeconds            :["sec/sim"]   )?
+		      ///   "Limit batch   CPU_time  to  " ( TimeInSeconds                      :["sec/sim"]   )?
+		      ///   "Limit cloud   CPU_time  to  " ( TimeInSeconds                      :["sec/sim"]   )?
+
+
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: Limit_CPUtime_statement"    
+			;
+		}
+			
+	}
+		/// C++ left over 	//	$ i_Simulate_Easy_Start::Simulator_Name = "SSA_SDM";
+		/// WARNING: If comments like these are left in the init c++ code above or elsewhere, they will mess up things: 
+		/// ANTLR will replace the $ i variables and c++ will not be happy....
+		 
+
+	:	
+			
+				
+    // Reviewed syntax to level of OOv1  2017-08-10 Lion + Jocy OK with the following:
+    //    "Limit watch      CPUtime  to  max " ( TimeInSeconds            		:["sec/sim"]   )?
+    //    "Limit batch      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+    //    "Limit cloud      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+		
+		
+		'Limit' ws+ 
+		(
+			( b_Compute_Environment_ToWhich_Limit_Applies_KeywordIdentifier ws+ { 
+				$c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies = $b_Compute_Environment_ToWhich_Limit_Applies_KeywordIdentifier.text;  
+			} )
+		)
+		
+		'CPUtime' ws+  'to' ws+ 'max' ws+ 
+		
+		(
+			( b_Limit_CPU_time  ws+ { 
+			
+			if ($c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies == "watch" ) {
+			   $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive = $b_Limit_CPU_time.text;  
+			}
+				
+			if ($c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies == "batch" ) {
+			   $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer = $b_Limit_CPU_time.text;  
+			}
+				
+			if ($c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies == "cloud" ) {
+			   $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer = $b_Limit_CPU_time.text;  
+			}
+				
+			// If none of the above apply, then the default remains what was put there at initialization time above (= watch)
+			
+			} )
+			
+		)
+		(
+			':["sec/sim"]'  ws+   {   $c_Limit_CPUtime_statement::Compute_TaskType_ToWhich_Limit_Applies    	= "SimulationSingleRun"  ;
+						// capture time unit separately some time later	SingleSimulation_RunTime_Seconds
+			  } 
+		) 
+		
+		
+
+	 	{   //Export parsing results here  
+	 	
+	//TODO   - May need to initialize the simulation ID here ....   			
+	 			
+	 			
+	 			// 1. Get the ID for the current simulation (and generate the Simulation Item if necessary)
+	 			//    no longer needed to:   $i_Simulate_Easy_Start::Current_Simulation_ID	= Quest_Input->Add_Simulation();
+	 			//    This is now done at Simulation statement init time above : Current_Simulation_ID = CurrentSimulationTask -> Get_Simulation_ID ()
+				//    Current_Simulation_ID   is set in the process, so the old interface can still be used..... 
+				//    The new one is available at :   CurrentSimulationTask -> method...
+				
+			
+		//   			 GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive  	= "60"       		;    // 2017 addition
+		//    GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer  	= "1000"       		;    // 2017 addition
+		//    GlobalCurrentLimit__Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer  = "72000"       		;    // 2017 addition
+
+
+
+
+        
+        Quest_Input-> Put_EIR_Limitation_CPUtime_SingleRunRepeat_Enforceable  (
+        
+        		$c_Limit_CPUtime_statement::Compute_Environment_ToWhich_Limit_Applies, //   const std::string& Compute_Environment_vrpar ,
+                	$b_Limit_CPU_time.text , // const std::string& Limit_CPUtime_statement_vrpar ,
+                	$c_Limit_CPUtime_statement::Compute_TaskType_ToWhich_Limit_Applies   //  const std::string&  Compute_TaskType_ToWhich_Limit_Applies_vrpar
+                
+                // Reviewed syntax to level of OOv1  2017-08-10 Lion + Jocy OK with the following:
+                //    "Limit watch      CPUtime  to  max " ( TimeInSeconds            		    :["sec/sim"]   )?
+                //    "Limit batch      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+                //    "Limit cloud      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+                
+                );
+				
+					
+					/*
+					
+										// 2. Add simulation time.
+						        		Quest_Input->Set_EIR__Simulation__Time (	
+						        			
+						        			$ c_Limit_CPUtime_statement::Current_Simulation_ID  ,     // provide context by pointing to Simulation Item
+						                    $ c_Limit_CPUtime_statement::Simulation_Time_Start ,  	 // Default = 0
+						                    $ c_Limit_CPUtime_statement::Simulation_Time_Stop    	 // Forced global end of simulation (even if TimeSeries would record longer). 
+						                ) ; 
+						                
+                
+				 
+
+				
+			 	$ c_Limit_CPUtime_statement::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__LiveRuns_Interactive	( 
+						$ c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive   
+				) ;
+			 	$ c_Limit_CPUtime_statement::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_MyComputer	( 
+						$ c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer   
+				) ;
+			 	$ c_Limit_CPUtime_statement::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_CloudServer	( 
+						$ c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer   
+				) ;
+
+				
+			
+			
+    */
+
+				
+	 			
+	 			
+	 			
+	 		 // DEBUG:
+	        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+			std::cout 	<< "   Limiting CPUtime of Simulation Simple:"
+			
+			<< "   Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive 	= "  	<< $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive  
+			<< "   Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer 	= "  	<< $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer  
+			<< "   Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer   = "  	<< $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer     
+			
+			<< std::endl; 
+		}
+		} 
+		
+ 		
+ 	;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ b_Compute_Environment_ToWhich_Limit_Applies_KeywordIdentifier
+ 	:	 b_Identifier
+ 	;
+  
+ 
  b_Limit_CPU_time :		b_Number_Unsigned ;
+
+
+
+		
+						   	
  
 ///////////////////////////////// *** implicit *** Simulate_Easy_Start Statement End //////////////////////////////////////////
 
@@ -2809,7 +4675,7 @@ d_InfoBlock
     	}
 	@init
 	{		
-		$d_InfoBlock::InfoBlockReference = "InfoBlockReference27???"; // TODO implement this...
+		$d_InfoBlock::InfoBlockReference = ""; // TODO implement this...   InfoBlockReference27???
 		$d_InfoBlock::InfoBlockType = ""; 
 		$d_InfoBlock::UserName = ""; 
 		$d_InfoBlock::UserIndex = "";
@@ -2817,9 +4683,14 @@ d_InfoBlock
 		$d_InfoBlock::DetailsText = "";
 		$d_InfoBlock::AuthorLine = ""; // TODO: This is potentially many, so need to make an array; maybe store elsewhere...
 
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
-			std::cout << "\n--- Found beginning of:    Section   InfoBlock \n";
-		}	 
+
+		// DEBUG:  
+        	if (  	Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			ELOG( STATE_MID ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+			<< "Log Parser STARTED interpretation of rule: InfoBlock"    
+			;
+		}
+			
 	}
 	@after
 	{		
@@ -2867,7 +4738,7 @@ d_InfoBlock
 					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
 					$d_InfoBlock::UserName = $Label_UserName.text; 
 					//DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
 								std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
 					}	 
 				}
@@ -2878,7 +4749,7 @@ d_InfoBlock
 					$d_InfoBlock::UserIndex = $Label_UserIndex.text; 
 					$d_InfoBlock::UserName = $Label_UserName.text; 
 					//DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Section_Initialization_enum ) ) {
 							std::cout  << "    UserIndex = "  << $d_InfoBlock::UserIndex  << "   UserName = "  << $d_InfoBlock::UserName << std::endl   ;
 					}
 				}
@@ -2922,12 +4793,12 @@ d_InfoBlock
 				
 				
 				// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Section_Summary_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Section_Summary_enum ) ) {
 						std::cout   << "    InfoBlockType = "  	<< $d_InfoBlock::InfoBlockType  
 									<< "   UserIndex = "  		<< $d_InfoBlock::UserIndex  
 									<< "   UserName = "  		<< $d_InfoBlock::UserName 		<< std::endl 
 									<< "    OneLineSummary = "  << $d_InfoBlock::OneLineSummary << std::endl  
-									<< "    DetailsText = "  	<< $d_InfoBlock::DetailsText 	<< std::endl ;  
+									<< "    DetailsText = "  	<< $d_InfoBlock::DetailsText 	<< "\n";  
 					}
 			} 
 		 
@@ -2958,14 +4829,14 @@ b_AuthorLine
 		$b_AuthorLine::Version = ""; 
 		
 		// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Initialization_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Initialization_enum ) ) {
 							std::cout << "\n--- Found beginning of:   Basic Data for     AuthorLine \n";
 					}
 	}	
 	@after
 	{		
 		// DEBUG:
-		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
+		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout 	<< "    Complete Content of:   Basic Data for     AuthorLine"
 							<< "  Type:  " << $b_AuthorLine::AuthorLineType
 							<< "  Researcher:  " << $b_AuthorLine::ResearcherID
@@ -3099,8 +4970,8 @@ b_AuthorLineType
 		) 	ws*
 		{
 		// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
-							std::cout   << "    AuthorLineType = "  << $b_AuthorLine::AuthorLineType << std::endl ;  
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    AuthorLineType = "  << $b_AuthorLine::AuthorLineType << "\n";  
 					}
 		}
    	 ;
@@ -3118,8 +4989,8 @@ b_ResearcherID
 		)  
 		{
 			//DEBUG:   
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
-							std::cout   << "    ResearcherID = "  << $b_AuthorLine::ResearcherID << std::endl ;  
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    ResearcherID = "  << $b_AuthorLine::ResearcherID << "\n";  
 					}
 		}
 
@@ -3135,8 +5006,8 @@ b_Date
 		 
 		{
 			//DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
-							std::cout   << "    Date = "  << $b_AuthorLine::Date << std::endl ;   
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    Date = "  << $b_AuthorLine::Date << "\n";   
 					}
 		}
 	;
@@ -3154,8 +5025,8 @@ b_Version
 		) 
 		{
 			//DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
-							std::cout   << "    Version = "  << $b_AuthorLine::Version << std::endl ;     
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
+							std::cout   << "    Version = "  << $b_AuthorLine::Version << "\n";     
 					}
 			 
 		}
@@ -3195,7 +5066,7 @@ b_UserName
 		$b_UserName::LineNumber 		= 0; 
 		$b_UserName::PositionInLine 	= 0; 
 		// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
 							std::cout << "\n--- Found beginning of:   Basic Data for     UserName \n";
 					}
 	}
@@ -3203,7 +5074,7 @@ b_UserName
 	{	// DEBUG: 
 	
 		// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_3_enum ) ) {
 							std::cout 	<< "    Complete Content of:   Basic Data for     UserName at Line "  
 							<< $b_UserName::LineNumber  << " Position "  
 							<< $b_UserName::PositionInLine << " ==  "
@@ -3226,7 +5097,7 @@ b_UserName
 				$b_UserName::LineNumber 		= $STRING->get_line() ; 
 				$b_UserName::PositionInLine 	= $STRING->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
 					}
 			}	
@@ -3235,7 +5106,7 @@ b_UserName
 				$b_UserName::LineNumber 		= $IDENTIFIER->get_line() ; 
 				$b_UserName::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 						 std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
 					}
 			}	
@@ -3262,14 +5133,14 @@ b_UserIndex
 		$b_UserIndex::LineNumber 		= 0; 
 		$b_UserIndex::PositionInLine 	= 0; 
 		// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout << "\n--- Found beginning of:   Basic Data for     UserIndex \n";
 					}
 		
 	}
 	@after
 	{	// DEBUG: 
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout 	<< "    Complete Content of:   Basic Data for     UserIndex at Line "  << $b_UserIndex::LineNumber  << " Position "  << $b_UserIndex::PositionInLine << " ==  "<< $b_UserIndex::FinalString << std::endl;
 					}
 	
@@ -3279,7 +5150,7 @@ b_UserIndex
 				$b_UserIndex::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 						 std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
 					}
 			}	
@@ -3288,7 +5159,7 @@ b_UserIndex
 				$b_UserIndex::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			 			std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
 					}
 			}	
@@ -3297,7 +5168,7 @@ b_UserIndex
 				$b_UserIndex::LineNumber 		= $USERINDEX_3LEVEL_OR_MORE->get_line() ; 
 				$b_UserIndex::PositionInLine 	= $USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			 				std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
 					}
 			}	
@@ -3311,27 +5182,30 @@ b_Number_Unsigned
     }
 	@init
 	{		
-		$b_Number_Unsigned::FinalString 		= ""; 
+		$b_Number_Unsigned::FinalString 		= "NoNumberHere"; 
 		$b_Number_Unsigned::LineNumber 		= 0; 
 		$b_Number_Unsigned::PositionInLine 	= 0; 
 		// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout << "\n--- Found beginning of:   Basic Data for     Number_Unsigned \n";
 					}
 	}
 	@after
 	{	// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Unsigned at Line "  << $b_Number_Unsigned::LineNumber 
 										<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
 					}
+					
+			if ($b_Number_Unsigned::FinalString 	== "NoNumberHere") {$b_Number_Unsigned::FinalString 		= "";}		
+					
 	}	
 	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  			std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
 					}
 			}	
@@ -3340,7 +5214,7 @@ b_Number_Unsigned
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
 					}
 			}	
@@ -3349,7 +5223,7 @@ b_Number_Unsigned
 				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
 				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
 			// DEBUG
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  				std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
 					}
 			}	
@@ -3366,7 +5240,7 @@ b_String
 	:
 		STRING
 			{ 	// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			 				std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
 					}
 			}	
@@ -3376,7 +5250,7 @@ b_Identifier
 	:	IDENTIFIER     //  TODO '.' leading dot here....
 	   	{
 			// DEBUG:
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 				std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  
 				<<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
 							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
@@ -3394,13 +5268,13 @@ b_Identifier
  	
 	( 
  			b_Identifier 
-				{   if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+				{   if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
  					std::cout  << "    b_ReplaceStatement = "  << $b_Identifier.text   << std::endl   ; } 
  			    } 			
  			|  b_String   
 		 		{ 	
 		 		
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout  << "    b_ReplaceStatement = "   << $b_String.text    << std::endl   ;					
 					}
 		 		
@@ -3421,13 +5295,13 @@ b_Identifier_or_String_or_ReplaceStatement
 		 		// 	{  std::string a = $ b_ReplaceStatement.text    ;  }  //  this assignment also ... leads to CRASH with ugly seg fault in low level fragment.. 
  			|  ( ~K_Replace   ) => b_Identifier   
 		 		 	{  
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 		 		 			std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_Identifier.text << std::endl   ;  
 					}
 		 		 	}  // works
  			|  b_String   
 		 		 	{  
-					if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
+					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 		 		 			std::cout  << "    b_Identifier_or_String_or_ReplaceStatement = "   << $b_String.text << std::endl   ;  
 					}
 		 		 	}   // works 
@@ -3435,12 +5309,26 @@ b_Identifier_or_String_or_ReplaceStatement
 	;
 
 	
+	
+	
+///////////////////////////////////////////////////////
+//
+//	WHITESPACE
+//	
+
+// 	a more flexible statement will be attempted above
+//	in the context of expressions to encourage users
+//	to use more whitespace around symbols (but not
+//	force users right now; this is to keep Evolvix 
+//	formalism options open).
+//	see: eCalc_WhitespaceFlexiEdu
+	
 // Make all Whitespace and comments explicit...; Usually, where WS is allowed, Comments are too, but not always.... 
 // TODO: What about comments in equations??
 
 // do n for new lines and s for spaces...?
 
-
+			
 // TODO: Cleanup: the following is not needed at the moment. 
 w		// whitespace without comments
 	:	(	LINE_ENDING 
@@ -3459,52 +5347,158 @@ ws		// whitespace with comments
 	
 	
 c_DebugStatement
-	:	     	K_Debug		 w*  
-				s_Debug_Unit_Address w*
+	:	     	K_Debug		
+	
+
+			( wsr  
+				( (  'Parser' 	|'parser')  	wso  	)? 
+				( ( 'verbosity' |'Verbosity') 	wso 	)?
+			  s_Debug_Unit_Address 
+			  wso 
+			 )
 	;
 	
-s_Debug_Unit_Address:
+s_Debug_Unit_Address
+	:
+	( 	('Help' | 'help') // give info on verbosity types Debug_Verbosity_Max to the highest possible value allowed here (long = 1e9)
+			{
+			
+			
 
+	// The following debug verbosities can change while a parser works on individual files
+       
+        /*
+        	Debug_Verbosity_Max = 1000000000; 		// max for all executables like parser, transformers, analyzers.   = 1e9 in long int to provide for much flexibility 
+        	Debug_Verbosity_Min = 10; 			// min for all executables like parser, transformers, analyzers.  = 10 or more to reserve digits for special cases
+        
+        	Debug_Parser_Verbosity_Current  = 999; 		// current verbosity is a state variable for the current Evolvix-wide parser that may change while parsing individual files. // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+        	Debug_Parser_Verbosity_Max = 1000000000; 	// max for parser verbosity; must stay in general limits above.   = 1e9 in long int to provide for much flexibility 
+        	Debug_Parser_Verbosity_Min = 10; 		// min for parser verbosity; must stay in general limits above    = 10 or more to reserve digits for special cases
+        	Debug_Parser_Verbosity_Default = 999; 		// Usually best use 999 as default parser verbosity; // Default parser verbosity: say nothing unless this stops the parsing (i.e. syntax is not correct).
+	            
+	     
+	       	// TODO adjust the following as needed.
+	       	Debug_Transformer_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+	       	Debug_Analyzer_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+	       	Debug_Transformer_X_Verbosity_Max 	= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+	       	Debug_Analyzer_X_Verbosity_Max 		= 1000000000; // 1e9 in long int = max for all executables like parser, transformers, analyzers.
+	       
+				        			
+		*/		
+			
+			
+			
+			
+				std::cout  << ""
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           << "|  Debugging for the Parser is switched     ON     and has current Debug Parser Verbosity Level:   " << Debug_Parser_Verbosity_Current << std::endl
+		           << "|  More Verbosity will include details on more individual steps as they are attempted while parsing a file. "  << std::endl  
+		           << "|  Verbosity Levels can vary from min  " << Debug_Parser_Verbosity_Min << "   to max  " 
+		           		<< Debug_Parser_Verbosity_Max << "   where the UsualDefault is  ==> "  << Debug_Parser_Verbosity_Default << " <=="<< std::endl   
+		           << "|  The following types of Debug Messages from the Parser require at least the respective Verbosity given next: "   << std::endl   
+		           << "|  " << Debug_Verbosity_Min << " ... Debug_Verbosity_Min "   << std::endl   
+		           << "|  " << Debug_Parser_Verbosity_Min << " ... Debug_Parser_Verbosity_Min "   << std::endl   
+		           << "|  " << DebugParser__Lexer_Errors_enum << " ... Lexer_Errors "   << std::endl   
+		           << "|  " << DebugParser__Parser_Errors_enum << " ... Parser_Errors "   << std::endl   
+		           << "|  " << DebugParser__DebugStatement_Reporting_enum << " ... Milestone Reporting "   << std::endl   
+		           << "|  " << DebugParser__Category_Initialization_enum << " ... Category_Initialization "   << std::endl   
+		           << "|  " << DebugParser__Category_Initialization_PrintAfter_enum << " ... Category_Initialization_PrintAfter "   << std::endl   
+		           << "|  " << DebugParser__Section_Initialization_enum << " ... Section_Initialization "   << std::endl   
+		           << "|  " << DebugParser__Section_Summary_enum << " ... Section_Summary "   << std::endl   
+		           << "|  " << DebugParser__Field_Initialization_enum << " ... Field_Initialization "   << std::endl   
+		           << "|  " << DebugParser__Field_Summary_enum << " ... Field_Summary "   << std::endl   
+		           << "|  " << DebugParser__EvolvixCalcExpression_Summary_enum << " ... EvolvixCalcExpression_Summary "   << std::endl   
+		           << "|  " << DebugParser__EvolvixCalcExpression_Details_enum << " ... EvolvixCalcExpression_Details "   << std::endl   
+		           << "|  " << DebugParser__DetailData_Initialization_enum << " ... DetailData_Initialization "   << std::endl   
+		           << "|  " << DebugParser__BasicData_Initialization_enum << " ... BasicData_Initialization "   << std::endl   
+		           << "|  " << DebugParser__BasicData_Level_2_enum << " ... BasicData_Level_2 "   << std::endl   
+		           << "|  " << DebugParser__BasicData_Level_3_enum << " ... BasicData_Level_3 "   << std::endl   
+		           << "|  " << DebugParser__BasicData_Level_4_enum << " ... BasicData_Level_4 "   << std::endl   
+		           << "|  " << DebugParser__Lexer_Initialization_enum << " ... Lexer_Initialization "   << std::endl   
+		           << "|  " << DebugParser__WhitespaceAndComments_Tracking_enum << " ... WhitespaceAndComments_Tracking "   << std::endl   
+		           << "|  " << DebugParser__Highest_enum << " ... Highest used in this Parser "   << std::endl   
+		           << "|  " << Debug_Parser_Verbosity_Max << " ... Maximal Parser Verbosity anywhere  "   << std::endl   
+		           << "|  " << Debug_Verbosity_Max << " ... Maximal Verbosity of any Type in any Context"   << std::endl   
+		           << "+---------------- Debug Commands supported for adjusting current arser Verbosity ---------------------" << std::endl   
+		           << "|  Debug Parser Verbosity   Help      ::= Produce the above list of supported Verbosity Levels  " << std::endl     
+		           << "|  Debug Parser Verbosity   On        ::= Switch to maximal Verbosity from now on :  " << Debug_Parser_Verbosity_Min << std::endl     
+		           << "|  Debug Parser Verbosity   Default   ::= Switch to default Verbosity from now on :  " << Debug_Parser_Verbosity_Default << std::endl     
+		           << "|  Debug Parser Verbosity   is 4000   ::= Switch to Verbosity 4000 (see above to interpret this example) "  << std::endl      
+		           << "|  Debug Parser Verbosity   Off       ::= Switch to minimal Verbosity from now on :  " << Debug_Parser_Verbosity_Max << std::endl   
+		           << "+-----------------------------------------------------------------------------------------------------" << std::endl 
+		             ;
+
+
+			}
+		)
+		|
 		( 	(K_On | K_on) // Turn Debugger on in principle by setting Debug_Verbosity_Max to the highest possible value allowed here (long = 1e9)
 			{
-				Debug_Verbosity_Max = 1000000000 ;
+				// Debug_Verbosity_Max = 1000000000 ;
+				Debug_Parser_Verbosity_Current = Debug_Parser_Verbosity_Max ;
 				std::cout  << ""
-					  "+-----------------------------------------------------------------------------------------------------" << std::endl
-		           << "|   Debugging in general is switched     on     !" << std::endl
-		           << "|   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-		           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
-
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           << "|  Parser Debugging is switched     ON     to  MAXIMAL  Verbosity: " << Debug_Parser_Verbosity_Current << " " << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels for tuning. "  << std::endl  
+		           << "|  "  << std::endl  
+		           ;
+		           
 			}
 		)
 		|
 		( 	(K_Off | K_off) 
 			{
-				Debug_Verbosity_Max = 0 ;
-				Debug_Parser_Verbosity = 0; 
+				// Debug_Verbosity_Min = 10  ;
+				Debug_Parser_Verbosity_Current = Debug_Parser_Verbosity_Min ;
 				std::cout  << ""
-					  "******************************************************************************************************" << std::endl
-		           << "*   Debugging in general is switched     off    ! " << std::endl
-		           << "*   ( Keep as silent as possible; Debug_Verbosity_Max = "  << Debug_Verbosity_Max << ", where 999 reports parsing errors.) "<< std::endl   
-		           << "******************************************************************************************************" << std::endl   ;
-
+			   << "|  " << std::endl
+		           << "|  Parser Debugging is switched     OFF     to  MINIMAL  Verbosity  " << Debug_Parser_Verbosity_Current << " " << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels"  << std::endl  
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           <<   std::endl  
+		           ;
+		           
+		           
+			}
+		)
+		|	
+		( 	('Default' | 'default') 
+			{
+				// Debug_Parser_Verbosity_Default = 999 ;
+				Debug_Parser_Verbosity_Current = Debug_Parser_Verbosity_Default ;
+				std::cout  << ""
+			   << "|  " << std::endl
+		           << "|  Parser Debugging is switched     BACK to DEFAULT     Verbosity  " << Debug_Parser_Verbosity_Current << " (usually appropriate)" << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels"  << std::endl  
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           <<   std::endl  
+		           ;
+		           
+		           
 			}
 		)
 		|
-		( 	(K_Verbosity | K_verbosity)  w*  
-			(
+		( 	// (K_Verbosity | K_verbosity)  wsr  
+			 
 			(	
-				(K_max | K_Max | K_Maximum | K_maximum ) w*   ( S_Equal  w* )?  verbosityMax=b_Integer_Unsigned 	w*
+				// (K_max | K_Max | K_Maximum | K_maximum ) w*    ( S_Equal  wsr )?  
+				'is' wsr verbosityCurrentParser=b_Integer_Unsigned 	wso
 				{
-					Debug_Verbosity_Max = std::atol ( ($verbosityMax.text).c_str() ) ;
-					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { Debug_Parser_Verbosity = Debug_Verbosity_Max ; }
+					Debug_Parser_Verbosity_Current = std::atol ( ($verbosityCurrentParser.text).c_str() ) ;
+					if ( Debug_Parser_Verbosity_Current > Debug_Verbosity_Max ) { Debug_Parser_Verbosity_Current = Debug_Verbosity_Max ; }
 					std::cout  << ""
-						  "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl
-			           << "+   Debugging in general is limited to maximal Verbosity     "  << Debug_Verbosity_Max << "     !" << std::endl
-			           << "+   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-			           << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl   ;
-	
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+		           << "|  Parser Debugging is now	   LIMITED   to  Current Verbosity " << Debug_Parser_Verbosity_Current << "" << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels"  << std::endl  
+			   << "+-----------------------------------------------------------------------------------------------------" << std::endl
+			   ;
+			   
 				}
-			) 
+			)
+		)
+		;	
+			
+	/*		 
 			|
 			(
 				( S_Equal  w* )?  verbosityGeneral=b_Integer_Unsigned 	w*
@@ -3514,11 +5508,11 @@ s_Debug_Unit_Address:
 						Debug_Verbosity_Max = Debug_Parser_Verbosity ; 
 					}
 					std::cout  << ""
-						  "///////////////////////////////////////////////////////////////////////////////////////////////////////" << std::endl
-			           << "//   Debugging in general for all units is set to Verbosity     "  << Debug_Parser_Verbosity << "     !" << std::endl
-			           << "//   ( You can request stepwise progress reports up to Debug_Verbosity_Max = "  << Debug_Verbosity_Max << " ) "<< std::endl   
-			           << "///////////////////////////////////////////////////////////////////////////////////////////////////////" << std::endl   ;
-	
+			   << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl
+		           << "|  Debugging in general is now       LIMITED    to     Verbosity Level   " << Debug_Verbosity_Max << " " << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels"  << std::endl  
+			   << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl 
+			   ; 
 				}
 			)
 			)
@@ -3531,8 +5525,8 @@ s_Debug_Unit_Address:
 			    ( K_Report w* | K_report w* )? 
 				message=b_String? w*
 				(	( K_To | K_to ) w*  
-					( ( K_Console 					{ std::cout  << "\nReporting to Target K_Console ... still needs to be implemented!"   << std::endl  ;} )
-					| ( K_File w* (filepath=b_String)? { std::cout  << "\nReporting to Target K_File "<< $filepath.text << "... still needs to be implemented!"   << std::endl  ; } )
+					( ( K_Console 				{ std::cout  << "\nReporting to Target K_Console ... still needs to be implemented!"   << std::endl  ;} )
+					| ( K_File w* (filepath=b_String)? 	{ std::cout  << "\nReporting to Target K_File "<< $filepath.text << "... still needs to be implemented!"   << std::endl  ; } )
 					| ( K_Local w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Local K_ErrorLog ... still needs to be implemented!"   << std::endl  ; } )
 					| ( K_Remote w* K_ErrorLog  		{ std::cout  << "\nReporting to Target K_Remote K_ErrorLog ... still needs to be implemented!"  << std::endl   ; } )
 					) w*
@@ -3546,33 +5540,34 @@ s_Debug_Unit_Address:
 				if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DebugStatement_Reporting_enum ) ) {				
 					//DEBUG
 					std::cout  << ""
-						  "+-----------------------------------------------------------------------------------------------------" << std::endl
-			           << "|   Debugging Parser Problems      " << $message.text << std::endl
-			           << "|   by requesting stepwise progress reports up to Debug_Parser_Verbosity = "  << Debug_Parser_Verbosity ;
-			        if ( Debug_Verbosity_Max < 1000000000 ) {   std::cout  <<  "  (max = "  << Debug_Verbosity_Max << ") " ; }
-			        std::cout << std::endl   
-			           << "+-----------------------------------------------------------------------------------------------------" << std::endl   ;
-				}
+			   << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl
+			   << "|   Debugging Parser Problems      " << $message.text << std::endl
+		           << "|  Debugging in general is now       LIMITED    to     Verbosity Level   " << Debug_Verbosity_Max << " " << std::endl
+		           << "|  Add \"Debug help\" to your Quest code to get a list of DebugMessageTypes and their Verbosity Levels"  << std::endl  
+			   << "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++" << std::endl 
+			   ; 
+			  }
 
 			}
 		)
 		|
 		( 	(K_Transformer)
 			{
-				std::cout  << "\Debugging for K_Transformer ... still needs to be implemented!"  << std::endl ;
+				std::cout  << "\Debugging for K_Transformer ... still needs to be implemented!"  << "\n";
 			}
 		)
 		|
 		( 	(K_Analyzer)
 			{
-				std::cout  << "\Debugging for K_Analyzer ... still needs to be implemented!"  << std::endl ;
+				std::cout  << "\Debugging for K_Analyzer ... still needs to be implemented!"  << "\n";
 			}
 		)
+		
+		;
+*/
 
-	;		
-		
-		
- 
+	 
+	 
 	 
 
 	/*
@@ -3647,10 +5642,17 @@ K_INFOTYPE
  
 
 IDENTIFIER  
-	:	 (LETTER ) ( LETTER | DIGIT |'_')*   ( LETTER | DIGIT )
+		// can match multiple alternatives (ends both ways...):  (LETTER ) ( LETTER | DIGIT |'_')*   ( LETTER | DIGIT )?
+	:	(LETTER ) 
+		(
+			(	( LETTER | DIGIT |'_')+   ( LETTER | DIGIT ) 
+			) 
+			| 
+			(	( LETTER | DIGIT ) 
+			)
+		)?
+		
     ;
-
-
 
 
 
@@ -3698,7 +5700,7 @@ fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
 fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
 
 
-DOT_OPERATOR	:	 DOT ;
+PUNCTUATION_SYMBOL__DOT	:	 DOT ;
 
 
 /*
@@ -3805,11 +5807,11 @@ COMMENT_SINGLE_LINE_START_SMALL   		:	'l'   ;   // make this easy to use = frequ
 
 
  // some nesting issues make this happen....
- // fragment
+  // fragment
  // COMMENT_MULTI_LINE_NESTED_START_Important    	:	'!++'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
 													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
  // fragment
- // COMMENT_MULTI_LINE_NESTED_END_Important    	:	'++!'   ;   
+  // COMMENT_MULTI_LINE_NESTED_END_Important    	:	'++!'   ;   
 
 
 fragment
@@ -3875,7 +5877,7 @@ STRING_DOUBLE_QUOTED
     
 STRING_TRIPLE_QUOTED 
     options { k = 4;    } :
-    	'\'\'\'' ( ESC_SEQ | ~( '\\'  ) )*  '\'\'\'' 
+        	'\'\'\'' ( ESC_SEQ | ~( '\\'  ) )*  '\'\'\'' 
     ;    
     
   */  

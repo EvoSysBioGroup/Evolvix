@@ -41,6 +41,7 @@ class Item_Is_Section_Fields;
 class Item_Has_Section_Fields;
 class Item_Does_Section_Fields;
 class InfoBlock_Source;
+class InfoBlock_Type;
 class Field_Identity_of_Item;
 class Field_Identity_of_Item____in_a_Super_Fast_Compact_Representation_of_Identity_____to_be_Developed_in_the_future_if_ever_needed;
 
@@ -204,6 +205,18 @@ class Item_Is_Section_Fields : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 100;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
   inline bool has_info() const;
   inline void clear_info();
@@ -233,6 +246,7 @@ class Item_Is_Section_Fields : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info_;
   ::Evolvix::Internal_Rep::Protobuf::Field_Identity_of_Item* identity_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
@@ -297,6 +311,18 @@ class Item_Has_Section_Fields : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 100;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
   inline bool has_info() const;
   inline void clear_info();
@@ -315,6 +341,7 @@ class Item_Has_Section_Fields : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
@@ -378,6 +405,18 @@ class Item_Does_Section_Fields : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 100;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
   inline bool has_info() const;
   inline void clear_info();
@@ -396,6 +435,7 @@ class Item_Does_Section_Fields : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
@@ -487,6 +527,213 @@ class InfoBlock_Source : public ::google::protobuf::Message {
 
   void InitAsDefaultInstance();
   static InfoBlock_Source* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class InfoBlock_Type : public ::google::protobuf::Message {
+ public:
+  InfoBlock_Type();
+  virtual ~InfoBlock_Type();
+
+  InfoBlock_Type(const InfoBlock_Type& from);
+
+  inline InfoBlock_Type& operator=(const InfoBlock_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const InfoBlock_Type& default_instance();
+
+  void Swap(InfoBlock_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  InfoBlock_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const InfoBlock_Type& from);
+  void MergeFrom(const InfoBlock_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string SourceFile = 1;
+  inline bool has_sourcefile() const;
+  inline void clear_sourcefile();
+  static const int kSourceFileFieldNumber = 1;
+  inline const ::std::string& sourcefile() const;
+  inline void set_sourcefile(const ::std::string& value);
+  inline void set_sourcefile(const char* value);
+  inline void set_sourcefile(const char* value, size_t size);
+  inline ::std::string* mutable_sourcefile();
+  inline ::std::string* release_sourcefile();
+  inline void set_allocated_sourcefile(::std::string* sourcefile);
+
+  // optional string InfoBlock_Uniquified_Autogenerated_MemoryID = 10;
+  inline bool has_infoblock_uniquified_autogenerated_memoryid() const;
+  inline void clear_infoblock_uniquified_autogenerated_memoryid();
+  static const int kInfoBlockUniquifiedAutogeneratedMemoryIDFieldNumber = 10;
+  inline const ::std::string& infoblock_uniquified_autogenerated_memoryid() const;
+  inline void set_infoblock_uniquified_autogenerated_memoryid(const ::std::string& value);
+  inline void set_infoblock_uniquified_autogenerated_memoryid(const char* value);
+  inline void set_infoblock_uniquified_autogenerated_memoryid(const char* value, size_t size);
+  inline ::std::string* mutable_infoblock_uniquified_autogenerated_memoryid();
+  inline ::std::string* release_infoblock_uniquified_autogenerated_memoryid();
+  inline void set_allocated_infoblock_uniquified_autogenerated_memoryid(::std::string* infoblock_uniquified_autogenerated_memoryid);
+
+  // repeated string InfoBlock_Name = 11;
+  inline int infoblock_name_size() const;
+  inline void clear_infoblock_name();
+  static const int kInfoBlockNameFieldNumber = 11;
+  inline const ::std::string& infoblock_name(int index) const;
+  inline ::std::string* mutable_infoblock_name(int index);
+  inline void set_infoblock_name(int index, const ::std::string& value);
+  inline void set_infoblock_name(int index, const char* value);
+  inline void set_infoblock_name(int index, const char* value, size_t size);
+  inline ::std::string* add_infoblock_name();
+  inline void add_infoblock_name(const ::std::string& value);
+  inline void add_infoblock_name(const char* value);
+  inline void add_infoblock_name(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& infoblock_name() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_infoblock_name();
+
+  // repeated string InfoBlock_Type = 12;
+  inline int infoblock_type_size() const;
+  inline void clear_infoblock_type();
+  static const int kInfoBlockTypeFieldNumber = 12;
+  inline const ::std::string& infoblock_type(int index) const;
+  inline ::std::string* mutable_infoblock_type(int index);
+  inline void set_infoblock_type(int index, const ::std::string& value);
+  inline void set_infoblock_type(int index, const char* value);
+  inline void set_infoblock_type(int index, const char* value, size_t size);
+  inline ::std::string* add_infoblock_type();
+  inline void add_infoblock_type(const ::std::string& value);
+  inline void add_infoblock_type(const char* value);
+  inline void add_infoblock_type(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& infoblock_type() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_infoblock_type();
+
+  // optional uint64 NestedHeading_Level_Count = 13;
+  inline bool has_nestedheading_level_count() const;
+  inline void clear_nestedheading_level_count();
+  static const int kNestedHeadingLevelCountFieldNumber = 13;
+  inline ::google::protobuf::uint64 nestedheading_level_count() const;
+  inline void set_nestedheading_level_count(::google::protobuf::uint64 value);
+
+  // repeated string Informal_Related_ItemLinks_List = 14;
+  inline int informal_related_itemlinks_list_size() const;
+  inline void clear_informal_related_itemlinks_list();
+  static const int kInformalRelatedItemLinksListFieldNumber = 14;
+  inline const ::std::string& informal_related_itemlinks_list(int index) const;
+  inline ::std::string* mutable_informal_related_itemlinks_list(int index);
+  inline void set_informal_related_itemlinks_list(int index, const ::std::string& value);
+  inline void set_informal_related_itemlinks_list(int index, const char* value);
+  inline void set_informal_related_itemlinks_list(int index, const char* value, size_t size);
+  inline ::std::string* add_informal_related_itemlinks_list();
+  inline void add_informal_related_itemlinks_list(const ::std::string& value);
+  inline void add_informal_related_itemlinks_list(const char* value);
+  inline void add_informal_related_itemlinks_list(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& informal_related_itemlinks_list() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_informal_related_itemlinks_list();
+
+  // optional string SummaryLine = 15;
+  inline bool has_summaryline() const;
+  inline void clear_summaryline();
+  static const int kSummaryLineFieldNumber = 15;
+  inline const ::std::string& summaryline() const;
+  inline void set_summaryline(const ::std::string& value);
+  inline void set_summaryline(const char* value);
+  inline void set_summaryline(const char* value, size_t size);
+  inline ::std::string* mutable_summaryline();
+  inline ::std::string* release_summaryline();
+  inline void set_allocated_summaryline(::std::string* summaryline);
+
+  // optional string DetailsText = 16;
+  inline bool has_detailstext() const;
+  inline void clear_detailstext();
+  static const int kDetailsTextFieldNumber = 16;
+  inline const ::std::string& detailstext() const;
+  inline void set_detailstext(const ::std::string& value);
+  inline void set_detailstext(const char* value);
+  inline void set_detailstext(const char* value, size_t size);
+  inline ::std::string* mutable_detailstext();
+  inline ::std::string* release_detailstext();
+  inline void set_allocated_detailstext(::std::string* detailstext);
+
+  // repeated string Provenance_History_Line = 17;
+  inline int provenance_history_line_size() const;
+  inline void clear_provenance_history_line();
+  static const int kProvenanceHistoryLineFieldNumber = 17;
+  inline const ::std::string& provenance_history_line(int index) const;
+  inline ::std::string* mutable_provenance_history_line(int index);
+  inline void set_provenance_history_line(int index, const ::std::string& value);
+  inline void set_provenance_history_line(int index, const char* value);
+  inline void set_provenance_history_line(int index, const char* value, size_t size);
+  inline ::std::string* add_provenance_history_line();
+  inline void add_provenance_history_line(const ::std::string& value);
+  inline void add_provenance_history_line(const char* value);
+  inline void add_provenance_history_line(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& provenance_history_line() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_provenance_history_line();
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type)
+ private:
+  inline void set_has_sourcefile();
+  inline void clear_has_sourcefile();
+  inline void set_has_infoblock_uniquified_autogenerated_memoryid();
+  inline void clear_has_infoblock_uniquified_autogenerated_memoryid();
+  inline void set_has_nestedheading_level_count();
+  inline void clear_has_nestedheading_level_count();
+  inline void set_has_summaryline();
+  inline void clear_has_summaryline();
+  inline void set_has_detailstext();
+  inline void clear_has_detailstext();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::std::string* sourcefile_;
+  ::std::string* infoblock_uniquified_autogenerated_memoryid_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> infoblock_name_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> infoblock_type_;
+  ::google::protobuf::uint64 nestedheading_level_count_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> informal_related_itemlinks_list_;
+  ::std::string* summaryline_;
+  ::std::string* detailstext_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> provenance_history_line_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fGeneral_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fGeneral_2eproto();
+
+  void InitAsDefaultInstance();
+  static InfoBlock_Type* default_instance_;
 };
 // -------------------------------------------------------------------
 
@@ -954,15 +1201,45 @@ inline void Item_Sections::set_allocated_does(::Evolvix::Internal_Rep::Protobuf:
 
 // Item_Is_Section_Fields
 
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+inline int Item_Is_Section_Fields::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Item_Is_Section_Fields::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Item_Is_Section_Fields::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Item_Is_Section_Fields.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Is_Section_Fields::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Item_Is_Section_Fields.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Is_Section_Fields::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Item_Is_Section_Fields.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Item_Is_Section_Fields::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Item_Is_Section_Fields.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Item_Is_Section_Fields::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Item_Is_Section_Fields.InfoBlock)
+  return &infoblock_;
+}
+
 // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
 inline bool Item_Is_Section_Fields::has_info() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
+  return (_has_bits_[0] & 0x00000002u) != 0;
 }
 inline void Item_Is_Section_Fields::set_has_info() {
-  _has_bits_[0] |= 0x00000001u;
+  _has_bits_[0] |= 0x00000002u;
 }
 inline void Item_Is_Section_Fields::clear_has_info() {
-  _has_bits_[0] &= ~0x00000001u;
+  _has_bits_[0] &= ~0x00000002u;
 }
 inline void Item_Is_Section_Fields::clear_info() {
   if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
@@ -997,13 +1274,13 @@ inline void Item_Is_Section_Fields::set_allocated_info(::Evolvix::Internal_Rep::
 
 // optional .Evolvix.Internal_Rep.Protobuf.Field_Identity_of_Item Identity = 2;
 inline bool Item_Is_Section_Fields::has_identity() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000004u) != 0;
 }
 inline void Item_Is_Section_Fields::set_has_identity() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000004u;
 }
 inline void Item_Is_Section_Fields::clear_has_identity() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Item_Is_Section_Fields::clear_identity() {
   if (identity_ != NULL) identity_->::Evolvix::Internal_Rep::Protobuf::Field_Identity_of_Item::Clear();
@@ -1040,15 +1317,45 @@ inline void Item_Is_Section_Fields::set_allocated_identity(::Evolvix::Internal_R
 
 // Item_Has_Section_Fields
 
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+inline int Item_Has_Section_Fields::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Item_Has_Section_Fields::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Item_Has_Section_Fields::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Item_Has_Section_Fields.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Has_Section_Fields::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Item_Has_Section_Fields.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Has_Section_Fields::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Item_Has_Section_Fields.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Item_Has_Section_Fields::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Item_Has_Section_Fields.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Item_Has_Section_Fields::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Item_Has_Section_Fields.InfoBlock)
+  return &infoblock_;
+}
+
 // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
 inline bool Item_Has_Section_Fields::has_info() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
+  return (_has_bits_[0] & 0x00000002u) != 0;
 }
 inline void Item_Has_Section_Fields::set_has_info() {
-  _has_bits_[0] |= 0x00000001u;
+  _has_bits_[0] |= 0x00000002u;
 }
 inline void Item_Has_Section_Fields::clear_has_info() {
-  _has_bits_[0] &= ~0x00000001u;
+  _has_bits_[0] &= ~0x00000002u;
 }
 inline void Item_Has_Section_Fields::clear_info() {
   if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
@@ -1085,15 +1392,45 @@ inline void Item_Has_Section_Fields::set_allocated_info(::Evolvix::Internal_Rep:
 
 // Item_Does_Section_Fields
 
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+inline int Item_Does_Section_Fields::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Item_Does_Section_Fields::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Item_Does_Section_Fields::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Item_Does_Section_Fields.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Does_Section_Fields::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Item_Does_Section_Fields.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Item_Does_Section_Fields::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Item_Does_Section_Fields.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Item_Does_Section_Fields::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Item_Does_Section_Fields.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Item_Does_Section_Fields::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Item_Does_Section_Fields.InfoBlock)
+  return &infoblock_;
+}
+
 // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 1;
 inline bool Item_Does_Section_Fields::has_info() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
+  return (_has_bits_[0] & 0x00000002u) != 0;
 }
 inline void Item_Does_Section_Fields::set_has_info() {
-  _has_bits_[0] |= 0x00000001u;
+  _has_bits_[0] |= 0x00000002u;
 }
 inline void Item_Does_Section_Fields::clear_has_info() {
-  _has_bits_[0] &= ~0x00000001u;
+  _has_bits_[0] &= ~0x00000002u;
 }
 inline void Item_Does_Section_Fields::clear_info() {
   if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
@@ -1204,6 +1541,554 @@ inline void InfoBlock_Source::set_allocated_ramblingcomment_to_be_renamed(::std:
     ramblingcomment_to_be_renamed_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   }
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.InfoBlock_Source.RamblingComment_to_be_renamed)
+}
+
+// -------------------------------------------------------------------
+
+// InfoBlock_Type
+
+// optional string SourceFile = 1;
+inline bool InfoBlock_Type::has_sourcefile() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void InfoBlock_Type::set_has_sourcefile() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void InfoBlock_Type::clear_has_sourcefile() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void InfoBlock_Type::clear_sourcefile() {
+  if (sourcefile_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    sourcefile_->clear();
+  }
+  clear_has_sourcefile();
+}
+inline const ::std::string& InfoBlock_Type::sourcefile() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+  return *sourcefile_;
+}
+inline void InfoBlock_Type::set_sourcefile(const ::std::string& value) {
+  set_has_sourcefile();
+  if (sourcefile_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    sourcefile_ = new ::std::string;
+  }
+  sourcefile_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+}
+inline void InfoBlock_Type::set_sourcefile(const char* value) {
+  set_has_sourcefile();
+  if (sourcefile_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    sourcefile_ = new ::std::string;
+  }
+  sourcefile_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+}
+inline void InfoBlock_Type::set_sourcefile(const char* value, size_t size) {
+  set_has_sourcefile();
+  if (sourcefile_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    sourcefile_ = new ::std::string;
+  }
+  sourcefile_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+}
+inline ::std::string* InfoBlock_Type::mutable_sourcefile() {
+  set_has_sourcefile();
+  if (sourcefile_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    sourcefile_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+  return sourcefile_;
+}
+inline ::std::string* InfoBlock_Type::release_sourcefile() {
+  clear_has_sourcefile();
+  if (sourcefile_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = sourcefile_;
+    sourcefile_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void InfoBlock_Type::set_allocated_sourcefile(::std::string* sourcefile) {
+  if (sourcefile_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete sourcefile_;
+  }
+  if (sourcefile) {
+    set_has_sourcefile();
+    sourcefile_ = sourcefile;
+  } else {
+    clear_has_sourcefile();
+    sourcefile_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SourceFile)
+}
+
+// optional string InfoBlock_Uniquified_Autogenerated_MemoryID = 10;
+inline bool InfoBlock_Type::has_infoblock_uniquified_autogenerated_memoryid() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void InfoBlock_Type::set_has_infoblock_uniquified_autogenerated_memoryid() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void InfoBlock_Type::clear_has_infoblock_uniquified_autogenerated_memoryid() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void InfoBlock_Type::clear_infoblock_uniquified_autogenerated_memoryid() {
+  if (infoblock_uniquified_autogenerated_memoryid_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    infoblock_uniquified_autogenerated_memoryid_->clear();
+  }
+  clear_has_infoblock_uniquified_autogenerated_memoryid();
+}
+inline const ::std::string& InfoBlock_Type::infoblock_uniquified_autogenerated_memoryid() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+  return *infoblock_uniquified_autogenerated_memoryid_;
+}
+inline void InfoBlock_Type::set_infoblock_uniquified_autogenerated_memoryid(const ::std::string& value) {
+  set_has_infoblock_uniquified_autogenerated_memoryid();
+  if (infoblock_uniquified_autogenerated_memoryid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    infoblock_uniquified_autogenerated_memoryid_ = new ::std::string;
+  }
+  infoblock_uniquified_autogenerated_memoryid_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+}
+inline void InfoBlock_Type::set_infoblock_uniquified_autogenerated_memoryid(const char* value) {
+  set_has_infoblock_uniquified_autogenerated_memoryid();
+  if (infoblock_uniquified_autogenerated_memoryid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    infoblock_uniquified_autogenerated_memoryid_ = new ::std::string;
+  }
+  infoblock_uniquified_autogenerated_memoryid_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+}
+inline void InfoBlock_Type::set_infoblock_uniquified_autogenerated_memoryid(const char* value, size_t size) {
+  set_has_infoblock_uniquified_autogenerated_memoryid();
+  if (infoblock_uniquified_autogenerated_memoryid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    infoblock_uniquified_autogenerated_memoryid_ = new ::std::string;
+  }
+  infoblock_uniquified_autogenerated_memoryid_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+}
+inline ::std::string* InfoBlock_Type::mutable_infoblock_uniquified_autogenerated_memoryid() {
+  set_has_infoblock_uniquified_autogenerated_memoryid();
+  if (infoblock_uniquified_autogenerated_memoryid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    infoblock_uniquified_autogenerated_memoryid_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+  return infoblock_uniquified_autogenerated_memoryid_;
+}
+inline ::std::string* InfoBlock_Type::release_infoblock_uniquified_autogenerated_memoryid() {
+  clear_has_infoblock_uniquified_autogenerated_memoryid();
+  if (infoblock_uniquified_autogenerated_memoryid_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = infoblock_uniquified_autogenerated_memoryid_;
+    infoblock_uniquified_autogenerated_memoryid_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void InfoBlock_Type::set_allocated_infoblock_uniquified_autogenerated_memoryid(::std::string* infoblock_uniquified_autogenerated_memoryid) {
+  if (infoblock_uniquified_autogenerated_memoryid_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete infoblock_uniquified_autogenerated_memoryid_;
+  }
+  if (infoblock_uniquified_autogenerated_memoryid) {
+    set_has_infoblock_uniquified_autogenerated_memoryid();
+    infoblock_uniquified_autogenerated_memoryid_ = infoblock_uniquified_autogenerated_memoryid;
+  } else {
+    clear_has_infoblock_uniquified_autogenerated_memoryid();
+    infoblock_uniquified_autogenerated_memoryid_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Uniquified_Autogenerated_MemoryID)
+}
+
+// repeated string InfoBlock_Name = 11;
+inline int InfoBlock_Type::infoblock_name_size() const {
+  return infoblock_name_.size();
+}
+inline void InfoBlock_Type::clear_infoblock_name() {
+  infoblock_name_.Clear();
+}
+inline const ::std::string& InfoBlock_Type::infoblock_name(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+  return infoblock_name_.Get(index);
+}
+inline ::std::string* InfoBlock_Type::mutable_infoblock_name(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+  return infoblock_name_.Mutable(index);
+}
+inline void InfoBlock_Type::set_infoblock_name(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+  infoblock_name_.Mutable(index)->assign(value);
+}
+inline void InfoBlock_Type::set_infoblock_name(int index, const char* value) {
+  infoblock_name_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+}
+inline void InfoBlock_Type::set_infoblock_name(int index, const char* value, size_t size) {
+  infoblock_name_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+}
+inline ::std::string* InfoBlock_Type::add_infoblock_name() {
+  return infoblock_name_.Add();
+}
+inline void InfoBlock_Type::add_infoblock_name(const ::std::string& value) {
+  infoblock_name_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+}
+inline void InfoBlock_Type::add_infoblock_name(const char* value) {
+  infoblock_name_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+}
+inline void InfoBlock_Type::add_infoblock_name(const char* value, size_t size) {
+  infoblock_name_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+InfoBlock_Type::infoblock_name() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+  return infoblock_name_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+InfoBlock_Type::mutable_infoblock_name() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Name)
+  return &infoblock_name_;
+}
+
+// repeated string InfoBlock_Type = 12;
+inline int InfoBlock_Type::infoblock_type_size() const {
+  return infoblock_type_.size();
+}
+inline void InfoBlock_Type::clear_infoblock_type() {
+  infoblock_type_.Clear();
+}
+inline const ::std::string& InfoBlock_Type::infoblock_type(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+  return infoblock_type_.Get(index);
+}
+inline ::std::string* InfoBlock_Type::mutable_infoblock_type(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+  return infoblock_type_.Mutable(index);
+}
+inline void InfoBlock_Type::set_infoblock_type(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+  infoblock_type_.Mutable(index)->assign(value);
+}
+inline void InfoBlock_Type::set_infoblock_type(int index, const char* value) {
+  infoblock_type_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+}
+inline void InfoBlock_Type::set_infoblock_type(int index, const char* value, size_t size) {
+  infoblock_type_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+}
+inline ::std::string* InfoBlock_Type::add_infoblock_type() {
+  return infoblock_type_.Add();
+}
+inline void InfoBlock_Type::add_infoblock_type(const ::std::string& value) {
+  infoblock_type_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+}
+inline void InfoBlock_Type::add_infoblock_type(const char* value) {
+  infoblock_type_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+}
+inline void InfoBlock_Type::add_infoblock_type(const char* value, size_t size) {
+  infoblock_type_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+InfoBlock_Type::infoblock_type() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+  return infoblock_type_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+InfoBlock_Type::mutable_infoblock_type() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.InfoBlock_Type)
+  return &infoblock_type_;
+}
+
+// optional uint64 NestedHeading_Level_Count = 13;
+inline bool InfoBlock_Type::has_nestedheading_level_count() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void InfoBlock_Type::set_has_nestedheading_level_count() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void InfoBlock_Type::clear_has_nestedheading_level_count() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void InfoBlock_Type::clear_nestedheading_level_count() {
+  nestedheading_level_count_ = GOOGLE_ULONGLONG(0);
+  clear_has_nestedheading_level_count();
+}
+inline ::google::protobuf::uint64 InfoBlock_Type::nestedheading_level_count() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.NestedHeading_Level_Count)
+  return nestedheading_level_count_;
+}
+inline void InfoBlock_Type::set_nestedheading_level_count(::google::protobuf::uint64 value) {
+  set_has_nestedheading_level_count();
+  nestedheading_level_count_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.NestedHeading_Level_Count)
+}
+
+// repeated string Informal_Related_ItemLinks_List = 14;
+inline int InfoBlock_Type::informal_related_itemlinks_list_size() const {
+  return informal_related_itemlinks_list_.size();
+}
+inline void InfoBlock_Type::clear_informal_related_itemlinks_list() {
+  informal_related_itemlinks_list_.Clear();
+}
+inline const ::std::string& InfoBlock_Type::informal_related_itemlinks_list(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+  return informal_related_itemlinks_list_.Get(index);
+}
+inline ::std::string* InfoBlock_Type::mutable_informal_related_itemlinks_list(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+  return informal_related_itemlinks_list_.Mutable(index);
+}
+inline void InfoBlock_Type::set_informal_related_itemlinks_list(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+  informal_related_itemlinks_list_.Mutable(index)->assign(value);
+}
+inline void InfoBlock_Type::set_informal_related_itemlinks_list(int index, const char* value) {
+  informal_related_itemlinks_list_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+}
+inline void InfoBlock_Type::set_informal_related_itemlinks_list(int index, const char* value, size_t size) {
+  informal_related_itemlinks_list_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+}
+inline ::std::string* InfoBlock_Type::add_informal_related_itemlinks_list() {
+  return informal_related_itemlinks_list_.Add();
+}
+inline void InfoBlock_Type::add_informal_related_itemlinks_list(const ::std::string& value) {
+  informal_related_itemlinks_list_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+}
+inline void InfoBlock_Type::add_informal_related_itemlinks_list(const char* value) {
+  informal_related_itemlinks_list_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+}
+inline void InfoBlock_Type::add_informal_related_itemlinks_list(const char* value, size_t size) {
+  informal_related_itemlinks_list_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+InfoBlock_Type::informal_related_itemlinks_list() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+  return informal_related_itemlinks_list_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+InfoBlock_Type::mutable_informal_related_itemlinks_list() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Informal_Related_ItemLinks_List)
+  return &informal_related_itemlinks_list_;
+}
+
+// optional string SummaryLine = 15;
+inline bool InfoBlock_Type::has_summaryline() const {
+  return (_has_bits_[0] & 0x00000040u) != 0;
+}
+inline void InfoBlock_Type::set_has_summaryline() {
+  _has_bits_[0] |= 0x00000040u;
+}
+inline void InfoBlock_Type::clear_has_summaryline() {
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline void InfoBlock_Type::clear_summaryline() {
+  if (summaryline_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    summaryline_->clear();
+  }
+  clear_has_summaryline();
+}
+inline const ::std::string& InfoBlock_Type::summaryline() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+  return *summaryline_;
+}
+inline void InfoBlock_Type::set_summaryline(const ::std::string& value) {
+  set_has_summaryline();
+  if (summaryline_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    summaryline_ = new ::std::string;
+  }
+  summaryline_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+}
+inline void InfoBlock_Type::set_summaryline(const char* value) {
+  set_has_summaryline();
+  if (summaryline_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    summaryline_ = new ::std::string;
+  }
+  summaryline_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+}
+inline void InfoBlock_Type::set_summaryline(const char* value, size_t size) {
+  set_has_summaryline();
+  if (summaryline_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    summaryline_ = new ::std::string;
+  }
+  summaryline_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+}
+inline ::std::string* InfoBlock_Type::mutable_summaryline() {
+  set_has_summaryline();
+  if (summaryline_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    summaryline_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+  return summaryline_;
+}
+inline ::std::string* InfoBlock_Type::release_summaryline() {
+  clear_has_summaryline();
+  if (summaryline_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = summaryline_;
+    summaryline_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void InfoBlock_Type::set_allocated_summaryline(::std::string* summaryline) {
+  if (summaryline_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete summaryline_;
+  }
+  if (summaryline) {
+    set_has_summaryline();
+    summaryline_ = summaryline;
+  } else {
+    clear_has_summaryline();
+    summaryline_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.SummaryLine)
+}
+
+// optional string DetailsText = 16;
+inline bool InfoBlock_Type::has_detailstext() const {
+  return (_has_bits_[0] & 0x00000080u) != 0;
+}
+inline void InfoBlock_Type::set_has_detailstext() {
+  _has_bits_[0] |= 0x00000080u;
+}
+inline void InfoBlock_Type::clear_has_detailstext() {
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline void InfoBlock_Type::clear_detailstext() {
+  if (detailstext_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    detailstext_->clear();
+  }
+  clear_has_detailstext();
+}
+inline const ::std::string& InfoBlock_Type::detailstext() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+  return *detailstext_;
+}
+inline void InfoBlock_Type::set_detailstext(const ::std::string& value) {
+  set_has_detailstext();
+  if (detailstext_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    detailstext_ = new ::std::string;
+  }
+  detailstext_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+}
+inline void InfoBlock_Type::set_detailstext(const char* value) {
+  set_has_detailstext();
+  if (detailstext_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    detailstext_ = new ::std::string;
+  }
+  detailstext_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+}
+inline void InfoBlock_Type::set_detailstext(const char* value, size_t size) {
+  set_has_detailstext();
+  if (detailstext_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    detailstext_ = new ::std::string;
+  }
+  detailstext_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+}
+inline ::std::string* InfoBlock_Type::mutable_detailstext() {
+  set_has_detailstext();
+  if (detailstext_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    detailstext_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+  return detailstext_;
+}
+inline ::std::string* InfoBlock_Type::release_detailstext() {
+  clear_has_detailstext();
+  if (detailstext_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = detailstext_;
+    detailstext_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void InfoBlock_Type::set_allocated_detailstext(::std::string* detailstext) {
+  if (detailstext_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete detailstext_;
+  }
+  if (detailstext) {
+    set_has_detailstext();
+    detailstext_ = detailstext;
+  } else {
+    clear_has_detailstext();
+    detailstext_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.DetailsText)
+}
+
+// repeated string Provenance_History_Line = 17;
+inline int InfoBlock_Type::provenance_history_line_size() const {
+  return provenance_history_line_.size();
+}
+inline void InfoBlock_Type::clear_provenance_history_line() {
+  provenance_history_line_.Clear();
+}
+inline const ::std::string& InfoBlock_Type::provenance_history_line(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+  return provenance_history_line_.Get(index);
+}
+inline ::std::string* InfoBlock_Type::mutable_provenance_history_line(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+  return provenance_history_line_.Mutable(index);
+}
+inline void InfoBlock_Type::set_provenance_history_line(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+  provenance_history_line_.Mutable(index)->assign(value);
+}
+inline void InfoBlock_Type::set_provenance_history_line(int index, const char* value) {
+  provenance_history_line_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+}
+inline void InfoBlock_Type::set_provenance_history_line(int index, const char* value, size_t size) {
+  provenance_history_line_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+}
+inline ::std::string* InfoBlock_Type::add_provenance_history_line() {
+  return provenance_history_line_.Add();
+}
+inline void InfoBlock_Type::add_provenance_history_line(const ::std::string& value) {
+  provenance_history_line_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+}
+inline void InfoBlock_Type::add_provenance_history_line(const char* value) {
+  provenance_history_line_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+}
+inline void InfoBlock_Type::add_provenance_history_line(const char* value, size_t size) {
+  provenance_history_line_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+InfoBlock_Type::provenance_history_line() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+  return provenance_history_line_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+InfoBlock_Type::mutable_provenance_history_line() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.InfoBlock_Type.Provenance_History_Line)
+  return &provenance_history_line_;
 }
 
 // -------------------------------------------------------------------

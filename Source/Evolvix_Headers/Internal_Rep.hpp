@@ -224,29 +224,149 @@ public:
 			
 			}
     
-			void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit	( 
-				// 	int Sim_ID_vpar , 
-					std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
-			) {
-			
-				Computing_Time_Maxmum_in_Sec = 
-					boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
-			
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_computing_time_maxmum_expression_in_sec(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
-				QuestRun_ptr->
-					mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
-					mutable_specific()->
-					mutable_does()->
-					set_computing_time_maxmum_in_sec(  Computing_Time_Maxmum_in_Sec );
+    
+    
+    
+/*
+                        void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__LiveRuns_Interactive	( 
+                            // 	int Sim_ID_vpar , 
+                                std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
+                        ) {
+            
+                            Computing_Time_Maxmum_in_Sec = 
+                                boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
+            
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_txtasparsed_in_sec_liveruns_interactive(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_convertedforuse_in_sec_liveruns_interactive(  Computing_Time_Maxmum_in_Sec );
  
-			}
+                        }
+
+                        void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_MyComputer	( 
+                            // 	int Sim_ID_vpar , 
+                                std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
+                        ) {
+            
+                            Computing_Time_Maxmum_in_Sec = 
+                                boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
+            
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_txtasparsed_in_sec_batchruns_mycomputer(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_convertedforuse_in_sec_batchruns_mycomputer(  Computing_Time_Maxmum_in_Sec );
+ 
+                        }
+    
+                        void Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_CloudServer	( 
+                            // 	int Sim_ID_vpar , 
+                                std::string Computing_Time_Maxmum_Expression_in_Sec_vpar 
+                        ) {
+            
+                            Computing_Time_Maxmum_in_Sec = 
+                                boost::lexical_cast<double>(	Computing_Time_Maxmum_Expression_in_Sec_vpar	);
+            
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_txtasparsed_in_sec_batchruns_cloudserver(  Computing_Time_Maxmum_Expression_in_Sec_vpar );
+                            QuestRun_ptr->
+                                mutable_simulation(  Simulation_ID )->  // (int) Sim_ID_vpar)->(int) Sim_ID_vpar)->
+                                mutable_specific()->
+                                mutable_does()->
+                                set_limit_cpu_time_max_convertedforuse_in_sec_batchruns_cloudserver(  Computing_Time_Maxmum_in_Sec );
+ 
+                        }
+    
+*/
+
+                                /* 
+
+                                 Do functions for the Bytes tooo.   .... 
+        
+                                    optional		string			limit_persistentstorage_max_txtasparsed_in_bytes_liveruns_interactive			   = 17 [ default = "1e6"  ];    // 2017 addition     
+                                    optional		string			limit_persistentstorage_max_txtasparsed_in_bytes_batchruns_mycomputer			   = 18 [ default = "10e6"  ];    // 2017 addition     
+                                    optional		string			limit_persistentstorage_max_txtasparsed_in_bytes_batchruns_cloudserver			   = 19 [ default =  "10e6"  ];    // 2017 addition     
+    
+        
+                                    optional		double			limit_persistentstorage_max_convertedforuse_in_bytes_liveruns_interactive			   = 20 [ default = 1e6 ];    // 2017 addition     
+                                    optional		double			limit_persistentstorage_max_convertedforuse_in_bytes_batchruns_mycomputer			   = 21 [ default = 10e6 ];    // 2017 addition     
+                                    optional		double			limit_persistentstorage_max_convertedforuse_in_bytes_batchruns_cloudserver			   = 22 [ default = 10e6  ];    // 2017 addition     
+    
+                                    optional        int64                  debugverbosity_current                  = 50  [ default = 1000];   // 2017 addition
+
+    
+ 
+                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_LiveRuns_Interactive			   = 17 [ default = "1e6"  ];    // 2017 addition     
+                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_MyComputer			   = 18 [ default = "10e6"  ];    // 2017 addition     
+                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_CloudServer			   = 19 [ default =  "10e6"  ];    // 2017 addition     
+    
+        
+                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_LiveRuns_Interactive			   = 20 [ default = 1e6 ];    // 2017 addition     
+                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_MyComputer			   = 21 [ default = 10e6 ];    // 2017 addition     
+                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_CloudServer			   = 22 [ default = 10e6  ];    // 2017 addition     
     
 
 
+
+
+
+
+
+                                Catch up TODO EIR update:
+
+
+                                message  TimeSeries_Does_Section_Fields {  
+                                    optional Field_TimeSeries_Amount_Details         Amount_Details         = 1;    //  
+                                    optional   int64        TimeSeries_ObservationRecordings2disk_MaxCount   = 7 [ default = 1000000 ];  // 1e6 should be good for now... Calculate from Simulation HD storage limits...
+                                    optional   int64        TimeSeries_ObservationRecordings2disk_UsedCount   = 8 [ default = 0 ];  //  Calculate from counting every time a new result is written out...
+    
+    
+    
+                                }
+
+ 
+                                message Simulation_Is_Section_Fields {  
+                                    // redesign these later
+                                    optional string                                     Simulation_Type                 = 1;    //
+                                    optional string                                     Simulation_Definition_Error     = 2;    //  
+    
+                                    // Fields to stay
+                                    optional Field_Simulation_Details_SSA_SDM           Details_SSA_SDM                 = 3;    //  
+                                    optional Field_Simulation_Details_DAE_IDAS_dense    Details_DAE_IDAS_dense          = 4;    //  
+                                }
+                                message Simulation_Does_Section_Fields {  
+                                    optional Number_Source          Time_Duration_Maxmum_Source     = 1;    //
+                                    optional double                 Time_Duration_Maxmum            = 2;    //  
+    
+                                    optional Number_Source          Time_Start_Source               = 3;    //  
+                                    optional double                 Time_Start                      = 4;    //
+    
+                                    optional Number_Source          Time_Stop_Source                = 5;    //  
+                                    optional double                 Time_Stop                       = 6;    //  
+    
+                                    optional int64                  Number_Of_Runs                  = 7;
+                                    optional string                 Method_of_Simulation                            = 8;    // 2014 addition
+                                    optional string                 Simulation_Type_Stochastic_Deterministic        = 9;    // 2014 addition    ???
+                                    optional string                 Simulation_Type_Precise_Approximation          = 10;    // 2014 addition    ????? 
+    
+     
+
+
+                                */ 
 
 };  // end def class Simulation  
 

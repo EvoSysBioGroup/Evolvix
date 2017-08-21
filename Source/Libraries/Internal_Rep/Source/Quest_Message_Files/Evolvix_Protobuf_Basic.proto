@@ -81,71 +81,141 @@ message Item_ID_Core {
 }
 
 
+
+
+
+
+//////////////////////////  BEST Names Basic Units 2017-08 by Lion  ////////////////////////////
+//////////////////////////  BEST Names Basic Units 2017-08 by Lion  ////////////////////////////
+
+
+
+
+// usage:   e.g.    Part->Name->Brief->Preferred            Part->Name->Explicit->Other_MachinePersona(x)->Synonym(3)
+
+message BEST_Name_Type {
+    
+    optional uint64         Local_ID            = 1 ;  // Local index Integer in its local network
+    optional uint64         Memory_ID           = 2 ;  // MemoryFull_ID     Complete = absolute path  in its Memory Context
+    optional string         Global_ID           = 3 ;  // Globally uniquified name with sufficient Hash to back the claim.
+
+    // see above for details: use in transition to best names system....
+    optional string         QuestRunMemo_ID        = 4 ;    //[default = "" ] ;  //  Default "" if not yet known.  Any human memorable name that is unique per Quest (clashes resolved); 
+    optional uint64         QuestRunFinal_ID       = 5 ;    //[default = 0  ] ;  //  May be a simple or other counter that is unique per Quest (clashes between files resolved); QuestRunFinal_ID = 0 is absent = invalid.
+    optional uint64         FileContentElement_ID  = 6 ;    //[default = 0  ] ;  //  May be a simple or other counter that is unique per file, no guarantee about clashes between files (was Current_ID )
+
+    optional string         MemoryFlexiIndexFragment         = 7 ;  // Fragment = FlexiIndex as expressed relative to its home (using stable uniquified FlexiIndexNumbers)
+    optional string         MemoryFlexiIndexComplete         = 8 ;  // Complete = absolute path = FlexiIndex as expressed relative to its home (using stable uniquified FlexiIndexNumbers)
+    optional string         MemoryPathFragment               = 9 ;  // Fragment = relative path in relation to the home folder of the item
+    optional string         MemoryPathComplete               = 10;  // Complete = absolute path in a broader TabFS Memory 
+
+
+    
+    optional BEST_Name_Basic_Synonym_List      Brief                   = 11 ;    //  
+    optional BEST_Name_Basic_Synonym_List      Explicit                = 12 ;    //  
+    optional BEST_Name_Basic_Synonym_List      Summarizing             = 13 ;    //  
+    optional BEST_Name_Basic_Synonym_List      Technical               = 14 ;   //  
+    
+    repeated BEST_Name_Basic_Synonym_List      Other_Format            = 15 ;   //     Default = PlainText 7bit UTF-8 ASCII  
+    repeated BEST_Name_Basic_Synonym_List      Other_Dialect           = 16 ;   //     Default = the 4 standard BEST Names above, all else get defined in here as special lists
+    repeated BEST_Name_Basic_Synonym_List      Other_MachinePersona    = 17 ;   //     Default = Standard English Internationaized and optimized for Core Evolvix
+
+}
+
+
+message BEST_Name_Basic_Synonym_List  {
+    optional string         Preferred                      = 1 ;    // [default = "" ] ;    //   Name_
+    repeated string         Synonym                        = 2 ;    // [default = "" ] ;    //   Name_
+    optional string         Format                         = 3 ;    // [default = "PlainText" ] ;   //   _Name
+    optional string         Dialect                        = 4 ;    // [default = "Explicit"  ] ;   //   _Name
+    optional string         MachinePersona                 = 5 ;    // [default = "ECoreEnglish" ]; //   _Name  reserve "E" = EvolvixCoreEnglish recommended and optimized core implementation
+}
+
+message BEST_Name_Synonym_List_Brief {
+    optional string         Preferred                      = 1 ;    // [default = "" ] ;    //   Name_
+    repeated string         Synonym                        = 2 ;    // [default = "" ] ;    //   Name_
+}
+
+
+
+
+//////////////////////////  BEST Names Basic Units 2017-08 by Lion  ////////////////////////////
+//////////////////////////  BEST Names Basic Units 2017-08 by Lion  ////////////////////////////
+
+
+
+
+
+
 //////////////////////////  Enumerations of basic quantities  ////////////////////////////
 
-    enum ItemCategory_Enum {             // Hardcoded complete list of all built-in Categories
-            Category_DNE     =  0 ;       // This is the default condition
-            Category_Invalid =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
-            Category_Unknown =  2 ;       // Some ambiguity is present about the type
-		    Model            =  3 ;
-    		Query            =  4 ;
-    		Task             =  5 ;
-    		Action           =  6 ;
-    		Part             =  7 ;
-    		Rate             =  8 ;
-    		TimeSeries       =  9 ;
-    		Simulation       = 10 ;
-            Variable         = 11 ;
-    }
-
-
-    enum SectionType_Enum {              // Hardcoded complete list of all built-in Categories
-            Section_DNE      =  0 ;       // This is the default condition
-            Section_Invalid  =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
-            Section_Unknown  =  2 ;       // Some ambiguity is present about the type
-		    Is               =  3 ;
-    		Has              =  4 ;
-    		Does             =  5 ;
-    		Initialization   =  6 ;
-    		Time             =  7 ;
-    		Termination      =  8 ;
-    		Data             =  9 ;
-    		Knows            = 10 ;
-    		Hides            = 11 ;
-    		Space            = 12 ;
-    		Simplified       = 13 ;
-    		Tests            = 14 ;
-    }
-    
-    enum FieldCategory_Enum {            // Hardcoded complete list of all built-in Categories
-            Field_DNE        =  0 ;       // This is the default condition
-            Invalid          =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
-            Unknown          =  2 ;       // Some ambiguity is present about the type
-            Identity         =  3 ;
-            Info             =  4 ;
-    
-            Bool             =  5 ;
-            Enum             =  6 ;
-            Int32            =  7 ;
-            Int64            =  8 ;
-            Float64          =  9 ;
-            String           = 10 ;
-            Identifier       = 11 ;
-    
-            Algorithm        = 12  ;
-            Function         = 13  ;
-            Expression       = 14  ;
-            Equation         = 15  ;
-            Connector        = 16  ;
+   // Not sure if these are used!!!
         
-            FileReference               = 17  ;
-            ItemCopyDefinedHere         = 18  ;
-            ItemCopyDefinedElsewhere    = 19  ;
-            ItemReference               = 20  ;
+        
+
+                    enum ItemCategory_Enum {             // Hardcoded complete list of all built-in Categories
+                            Category_DNE     =  0 ;       // This is the default condition
+                            Category_Invalid =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+                            Category_Unknown =  2 ;       // Some ambiguity is present about the type
+                            Model            =  3 ;
+                            Query            =  4 ;
+                            Task             =  5 ;
+                            Action           =  6 ;
+                            Part             =  7 ;
+                            Rate             =  8 ;
+                            TimeSeries       =  9 ;
+                            Simulation       = 10 ;
+                            Variable         = 11 ;
+                    }
+
+
+                    enum SectionType_Enum {              // Hardcoded complete list of all built-in Categories
+                            Section_DNE      =  0 ;       // This is the default condition
+                            Section_Invalid  =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+                            Section_Unknown  =  2 ;       // Some ambiguity is present about the type
+                            Is               =  3 ;
+                            Has              =  4 ;
+                            Does             =  5 ;
+                            Initialization   =  6 ;
+                            Time             =  7 ;
+                            Termination      =  8 ;
+                            Data             =  9 ;
+                            Knows            = 10 ;
+                            Hides            = 11 ;
+                            Space            = 12 ;
+                            Simplified       = 13 ;
+                            Tests            = 14 ;
+                    }
     
-            PartTransformation          = 21  ;		// Basic building block of Actions…
-            Population                  = 22  ;		// Only in Part_Is_…
-    }
+                    enum FieldCategory_Enum {            // Hardcoded complete list of all built-in Categories
+                            Field_DNE        =  0 ;       // This is the default condition
+                            Invalid          =  1 ;       // A value has been produced that is not valid for this enum (may indicate version incompatibility
+                            Unknown          =  2 ;       // Some ambiguity is present about the type
+                            Identity         =  3 ;
+                            Info             =  4 ;
+    
+                            Bool             =  5 ;
+                            Enum             =  6 ;
+                            Int32            =  7 ;
+                            Int64            =  8 ;
+                            Float64          =  9 ;
+                            String           = 10 ;
+                            Identifier       = 11 ;
+    
+                            Algorithm        = 12  ;
+                            Function         = 13  ;
+                            Expression       = 14  ;
+                            Equation         = 15  ;
+                            Connector        = 16  ;
+        
+                            FileReference               = 17  ;
+                            ItemCopyDefinedHere         = 18  ;
+                            ItemCopyDefinedElsewhere    = 19  ;
+                            ItemReference               = 20  ;
+    
+                            PartTransformation          = 21  ;		// Basic building block of Actions…
+                            Population                  = 22  ;		// Only in Part_Is_…
+                    }
 
 
     enum Error_ComputationMethod_Enum {

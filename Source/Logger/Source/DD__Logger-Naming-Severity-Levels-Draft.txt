@@ -4,6 +4,7 @@
  ----------------------------------------------------------------------
  
  Lion 2017-07-29 (with input from Cecilia)
+      shared with Yazeed 2017-08-10 for coding in Node
  
  Decision: lets go with "Severity" over Verbosity for now, 
  as we focus on problems vs mere updates.
@@ -29,6 +30,7 @@
 ///                 decreasing verbosity  (= less messages)
 ///             
 #define SEVERITY_ALL            Evolvix::Severity::SeverityAll
+
 #define STATE_ALL               Evolvix::Severity::StateAll
 #define STATE_MID               Evolvix::Severity::StateMid
 #define STATE_KEY               Evolvix::Severity::StateKey

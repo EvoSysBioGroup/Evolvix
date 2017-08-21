@@ -43,6 +43,7 @@ class Model_Category;
 class Query_Category;
 class Task_Category;
 class Part_Category;
+class Compartment_Type;
 class Action_Category;
 class Rate_Category;
 class TimeSeries_Category;
@@ -119,14 +120,38 @@ class Quest : public ::google::protobuf::Message {
   inline const ::google::protobuf::RepeatedPtrField< ::std::string>& sourcefile() const;
   inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_sourcefile();
 
-  // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
-  inline bool has_info() const;
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 100;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+  inline int info_size() const;
   inline void clear_info();
   static const int kInfoFieldNumber = 2;
-  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source& info() const;
-  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* mutable_info();
-  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* release_info();
-  inline void set_allocated_info(::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info);
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source& info(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* mutable_info(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* add_info();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source >&
+      info() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source >*
+      mutable_info();
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 30;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
 
   // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
   inline int model_size() const;
@@ -212,10 +237,19 @@ class Quest : public ::google::protobuf::Message {
   inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::TimeSeries_Category >*
       mutable_timeseries();
 
-  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
+  inline bool has_compute_resource_manager() const;
+  inline void clear_compute_resource_manager();
+  static const int kComputeResourceManagerFieldNumber = 10;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type& compute_resource_manager() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* mutable_compute_resource_manager();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* release_compute_resource_manager();
+  inline void set_allocated_compute_resource_manager(::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
   inline int simulation_size() const;
   inline void clear_simulation();
-  static const int kSimulationFieldNumber = 10;
+  static const int kSimulationFieldNumber = 11;
   inline const ::Evolvix::Internal_Rep::Protobuf::Simulation_Category& simulation(int index) const;
   inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* mutable_simulation(int index);
   inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* add_simulation();
@@ -224,17 +258,45 @@ class Quest : public ::google::protobuf::Message {
   inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
       mutable_simulation();
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+  inline int simulation_deterministic_approximation_size() const;
+  inline void clear_simulation_deterministic_approximation();
+  static const int kSimulationDeterministicApproximationFieldNumber = 21;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Simulation_Category& simulation_deterministic_approximation(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* mutable_simulation_deterministic_approximation(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* add_simulation_deterministic_approximation();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >&
+      simulation_deterministic_approximation() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
+      mutable_simulation_deterministic_approximation();
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+  inline int simulation_stochastic_repeat_size() const;
+  inline void clear_simulation_stochastic_repeat();
+  static const int kSimulationStochasticRepeatFieldNumber = 22;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Simulation_Category& simulation_stochastic_repeat(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* mutable_simulation_stochastic_repeat(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* add_simulation_stochastic_repeat();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >&
+      simulation_stochastic_repeat() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
+      mutable_simulation_stochastic_repeat();
+
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Quest)
  private:
-  inline void set_has_info();
-  inline void clear_has_info();
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
+  inline void set_has_compute_resource_manager();
+  inline void clear_has_compute_resource_manager();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
   ::google::protobuf::RepeatedPtrField< ::std::string> sourcefile_;
-  ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source > info_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Model_Category > model_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Query_Category > query_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Task_Category > task_;
@@ -242,7 +304,10 @@ class Quest : public ::google::protobuf::Message {
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Action_Category > action_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Rate_Category > rate_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::TimeSeries_Category > timeseries_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager_;
   ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category > simulation_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category > simulation_deterministic_approximation_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category > simulation_stochastic_repeat_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -305,6 +370,27 @@ class Model_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -325,6 +411,8 @@ class Model_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Model_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -334,6 +422,8 @@ class Model_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Model_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -398,6 +488,27 @@ class Query_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -418,6 +529,8 @@ class Query_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Query_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -427,6 +540,8 @@ class Query_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Query_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -491,6 +606,27 @@ class Task_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -511,6 +647,8 @@ class Task_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Task_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -520,6 +658,8 @@ class Task_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Task_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -584,6 +724,27 @@ class Part_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -604,6 +765,8 @@ class Part_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Part_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -613,6 +776,8 @@ class Part_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Part_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -621,6 +786,124 @@ class Part_Category : public ::google::protobuf::Message {
 
   void InitAsDefaultInstance();
   static Part_Category* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Compartment_Type : public ::google::protobuf::Message {
+ public:
+  Compartment_Type();
+  virtual ~Compartment_Type();
+
+  Compartment_Type(const Compartment_Type& from);
+
+  inline Compartment_Type& operator=(const Compartment_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Compartment_Type& default_instance();
+
+  void Swap(Compartment_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  Compartment_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Compartment_Type& from);
+  void MergeFrom(const Compartment_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+  inline bool has_general() const;
+  inline void clear_general();
+  static const int kGeneralFieldNumber = 1;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Item_Sections& general() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Item_Sections* mutable_general();
+  inline ::Evolvix::Internal_Rep::Protobuf::Item_Sections* release_general();
+  inline void set_allocated_general(::Evolvix::Internal_Rep::Protobuf::Item_Sections* general);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+  inline bool has_specific() const;
+  inline void clear_specific();
+  static const int kSpecificFieldNumber = 2;
+  inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& specific() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* mutable_specific();
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* release_specific();
+  inline void set_allocated_specific(::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* specific);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+ private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
+  inline void set_has_general();
+  inline void clear_has_general();
+  inline void set_has_specific();
+  inline void clear_has_specific();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
+  ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
+  ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* specific_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fFull_2eproto();
+
+  void InitAsDefaultInstance();
+  static Compartment_Type* default_instance_;
 };
 // -------------------------------------------------------------------
 
@@ -677,6 +960,27 @@ class Action_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -697,6 +1001,8 @@ class Action_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Action_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -706,6 +1012,8 @@ class Action_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Action_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -770,6 +1078,27 @@ class Rate_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -790,6 +1119,8 @@ class Rate_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Rate_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -799,6 +1130,8 @@ class Rate_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Rate_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -863,6 +1196,27 @@ class TimeSeries_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -883,6 +1237,8 @@ class TimeSeries_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -892,6 +1248,8 @@ class TimeSeries_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::TimeSeries_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -956,6 +1314,27 @@ class Simulation_Category : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  inline bool has_best_name() const;
+  inline void clear_best_name();
+  static const int kBESTNameFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& best_name() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* mutable_best_name();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* release_best_name();
+  inline void set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  inline int infoblock_size() const;
+  inline void clear_infoblock();
+  static const int kInfoBlockFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& infoblock(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* mutable_infoblock(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* add_infoblock();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+      infoblock() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+      mutable_infoblock();
+
   // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
   inline bool has_general() const;
   inline void clear_general();
@@ -976,6 +1355,8 @@ class Simulation_Category : public ::google::protobuf::Message {
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Simulation_Category)
  private:
+  inline void set_has_best_name();
+  inline void clear_has_best_name();
   inline void set_has_general();
   inline void clear_has_general();
   inline void set_has_specific();
@@ -985,6 +1366,8 @@ class Simulation_Category : public ::google::protobuf::Message {
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type > infoblock_;
   ::Evolvix::Internal_Rep::Protobuf::Item_Sections* general_;
   ::Evolvix::Internal_Rep::Protobuf::Simulation_Sections* specific_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
@@ -1055,45 +1438,105 @@ Quest::mutable_sourcefile() {
   return &sourcefile_;
 }
 
-// optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
-inline bool Quest::has_info() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+inline int Quest::infoblock_size() const {
+  return infoblock_.size();
 }
-inline void Quest::set_has_info() {
-  _has_bits_[0] |= 0x00000002u;
+inline void Quest::clear_infoblock() {
+  infoblock_.Clear();
 }
-inline void Quest::clear_has_info() {
-  _has_bits_[0] &= ~0x00000002u;
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Quest::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Quest::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Quest::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Quest.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Quest::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Quest.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Quest::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Quest.InfoBlock)
+  return &infoblock_;
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+inline int Quest::info_size() const {
+  return info_.size();
 }
 inline void Quest::clear_info() {
-  if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
-  clear_has_info();
+  info_.Clear();
 }
-inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source& Quest::info() const {
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source& Quest::info(int index) const {
   // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.Info)
-  return info_ != NULL ? *info_ : *default_instance_->info_;
+  return info_.Get(index);
 }
-inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* Quest::mutable_info() {
-  set_has_info();
-  if (info_ == NULL) info_ = new ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source;
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* Quest::mutable_info(int index) {
   // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.Info)
+  return info_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* Quest::add_info() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Quest.Info)
+  return info_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source >&
+Quest::info() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Quest.Info)
   return info_;
 }
-inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* Quest::release_info() {
-  clear_has_info();
-  ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* temp = info_;
-  info_ = NULL;
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source >*
+Quest::mutable_info() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Quest.Info)
+  return &info_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+inline bool Quest::has_best_name() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Quest::set_has_best_name() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Quest::clear_has_best_name() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Quest::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Quest::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Quest::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Quest::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
   return temp;
 }
-inline void Quest::set_allocated_info(::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source* info) {
-  delete info_;
-  info_ = info;
-  if (info) {
-    set_has_info();
+inline void Quest::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
   } else {
-    clear_has_info();
+    clear_has_best_name();
   }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Quest.Info)
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Quest.BEST_Name)
 }
 
 // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
@@ -1306,7 +1749,48 @@ Quest::mutable_timeseries() {
   return &timeseries_;
 }
 
-// repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
+inline bool Quest::has_compute_resource_manager() const {
+  return (_has_bits_[0] & 0x00000800u) != 0;
+}
+inline void Quest::set_has_compute_resource_manager() {
+  _has_bits_[0] |= 0x00000800u;
+}
+inline void Quest::clear_has_compute_resource_manager() {
+  _has_bits_[0] &= ~0x00000800u;
+}
+inline void Quest::clear_compute_resource_manager() {
+  if (compute_resource_manager_ != NULL) compute_resource_manager_->::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type::Clear();
+  clear_has_compute_resource_manager();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type& Quest::compute_resource_manager() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.Compute_Resource_Manager)
+  return compute_resource_manager_ != NULL ? *compute_resource_manager_ : *default_instance_->compute_resource_manager_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* Quest::mutable_compute_resource_manager() {
+  set_has_compute_resource_manager();
+  if (compute_resource_manager_ == NULL) compute_resource_manager_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.Compute_Resource_Manager)
+  return compute_resource_manager_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* Quest::release_compute_resource_manager() {
+  clear_has_compute_resource_manager();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* temp = compute_resource_manager_;
+  compute_resource_manager_ = NULL;
+  return temp;
+}
+inline void Quest::set_allocated_compute_resource_manager(::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager) {
+  delete compute_resource_manager_;
+  compute_resource_manager_ = compute_resource_manager;
+  if (compute_resource_manager) {
+    set_has_compute_resource_manager();
+  } else {
+    clear_has_compute_resource_manager();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Quest.Compute_Resource_Manager)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
 inline int Quest::simulation_size() const {
   return simulation_.size();
 }
@@ -1336,19 +1820,150 @@ Quest::mutable_simulation() {
   return &simulation_;
 }
 
+// repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+inline int Quest::simulation_deterministic_approximation_size() const {
+  return simulation_deterministic_approximation_.size();
+}
+inline void Quest::clear_simulation_deterministic_approximation() {
+  simulation_deterministic_approximation_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Simulation_Category& Quest::simulation_deterministic_approximation(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Deterministic_Approximation)
+  return simulation_deterministic_approximation_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* Quest::mutable_simulation_deterministic_approximation(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Deterministic_Approximation)
+  return simulation_deterministic_approximation_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* Quest::add_simulation_deterministic_approximation() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Deterministic_Approximation)
+  return simulation_deterministic_approximation_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >&
+Quest::simulation_deterministic_approximation() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Deterministic_Approximation)
+  return simulation_deterministic_approximation_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
+Quest::mutable_simulation_deterministic_approximation() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Deterministic_Approximation)
+  return &simulation_deterministic_approximation_;
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+inline int Quest::simulation_stochastic_repeat_size() const {
+  return simulation_stochastic_repeat_.size();
+}
+inline void Quest::clear_simulation_stochastic_repeat() {
+  simulation_stochastic_repeat_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Simulation_Category& Quest::simulation_stochastic_repeat(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Stochastic_Repeat)
+  return simulation_stochastic_repeat_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* Quest::mutable_simulation_stochastic_repeat(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Stochastic_Repeat)
+  return simulation_stochastic_repeat_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Simulation_Category* Quest::add_simulation_stochastic_repeat() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Stochastic_Repeat)
+  return simulation_stochastic_repeat_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >&
+Quest::simulation_stochastic_repeat() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Stochastic_Repeat)
+  return simulation_stochastic_repeat_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::Simulation_Category >*
+Quest::mutable_simulation_stochastic_repeat() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Quest.Simulation_Stochastic_Repeat)
+  return &simulation_stochastic_repeat_;
+}
+
 // -------------------------------------------------------------------
 
 // Model_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Model_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Model_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Model_Category::set_has_general() {
+inline void Model_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Model_Category::clear_has_general() {
+inline void Model_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Model_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Model_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Model_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Model_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Model_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Model_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Model_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Model_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Model_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Model_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Model_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Model_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Model_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Model_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Model_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Model_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Model_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Model_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Model_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Model_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1383,13 +1998,13 @@ inline void Model_Category::set_allocated_general(::Evolvix::Internal_Rep::Proto
 
 // optional .Evolvix.Internal_Rep.Protobuf.Model_Sections Specific = 2;
 inline bool Model_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Model_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Model_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Model_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Model_Sections::Clear();
@@ -1426,15 +2041,86 @@ inline void Model_Category::set_allocated_specific(::Evolvix::Internal_Rep::Prot
 
 // Query_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Query_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Query_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Query_Category::set_has_general() {
+inline void Query_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Query_Category::clear_has_general() {
+inline void Query_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Query_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Query_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Query_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Query_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Query_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Query_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Query_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Query_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Query_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Query_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Query_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Query_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Query_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Query_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Query_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Query_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Query_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Query_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Query_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Query_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Query_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Query_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Query_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Query_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1469,13 +2155,13 @@ inline void Query_Category::set_allocated_general(::Evolvix::Internal_Rep::Proto
 
 // optional .Evolvix.Internal_Rep.Protobuf.Query_Sections Specific = 2;
 inline bool Query_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Query_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Query_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Query_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Query_Sections::Clear();
@@ -1512,15 +2198,86 @@ inline void Query_Category::set_allocated_specific(::Evolvix::Internal_Rep::Prot
 
 // Task_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Task_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Task_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Task_Category::set_has_general() {
+inline void Task_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Task_Category::clear_has_general() {
+inline void Task_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Task_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Task_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Task_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Task_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Task_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Task_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Task_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Task_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Task_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Task_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Task_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Task_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Task_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Task_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Task_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Task_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Task_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Task_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Task_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Task_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1555,13 +2312,13 @@ inline void Task_Category::set_allocated_general(::Evolvix::Internal_Rep::Protob
 
 // optional .Evolvix.Internal_Rep.Protobuf.Task_Sections Specific = 2;
 inline bool Task_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Task_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Task_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Task_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Task_Sections::Clear();
@@ -1598,15 +2355,86 @@ inline void Task_Category::set_allocated_specific(::Evolvix::Internal_Rep::Proto
 
 // Part_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Part_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Part_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Part_Category::set_has_general() {
+inline void Part_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Part_Category::clear_has_general() {
+inline void Part_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Part_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Part_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Part_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Part_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Part_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Part_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Part_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Part_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Part_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Part_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Part_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Part_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Part_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Part_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Part_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Part_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Part_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Part_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Part_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Part_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Part_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Part_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Part_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Part_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1641,13 +2469,13 @@ inline void Part_Category::set_allocated_general(::Evolvix::Internal_Rep::Protob
 
 // optional .Evolvix.Internal_Rep.Protobuf.Part_Sections Specific = 2;
 inline bool Part_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Part_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Part_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Part_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Part_Sections::Clear();
@@ -1682,17 +2510,245 @@ inline void Part_Category::set_allocated_specific(::Evolvix::Internal_Rep::Proto
 
 // -------------------------------------------------------------------
 
+// Compartment_Type
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Compartment_Type::has_best_name() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Compartment_Type::set_has_best_name() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Compartment_Type::clear_has_best_name() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Compartment_Type::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Compartment_Type::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compartment_Type.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Compartment_Type::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compartment_Type.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Compartment_Type::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Compartment_Type::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compartment_Type.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Compartment_Type::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Compartment_Type::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Compartment_Type::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compartment_Type.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Compartment_Type::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compartment_Type.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Compartment_Type::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Compartment_Type.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Compartment_Type::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Compartment_Type.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Compartment_Type::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Compartment_Type.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Compartment_Type::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Compartment_Type::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Compartment_Type::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void Compartment_Type::clear_general() {
+  if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
+  clear_has_general();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Item_Sections& Compartment_Type::general() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compartment_Type.General)
+  return general_ != NULL ? *general_ : *default_instance_->general_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Item_Sections* Compartment_Type::mutable_general() {
+  set_has_general();
+  if (general_ == NULL) general_ = new ::Evolvix::Internal_Rep::Protobuf::Item_Sections;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compartment_Type.General)
+  return general_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Item_Sections* Compartment_Type::release_general() {
+  clear_has_general();
+  ::Evolvix::Internal_Rep::Protobuf::Item_Sections* temp = general_;
+  general_ = NULL;
+  return temp;
+}
+inline void Compartment_Type::set_allocated_general(::Evolvix::Internal_Rep::Protobuf::Item_Sections* general) {
+  delete general_;
+  general_ = general;
+  if (general) {
+    set_has_general();
+  } else {
+    clear_has_general();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compartment_Type.General)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+inline bool Compartment_Type::has_specific() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Compartment_Type::set_has_specific() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Compartment_Type::clear_has_specific() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Compartment_Type::clear_specific() {
+  if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment::Clear();
+  clear_has_specific();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& Compartment_Type::specific() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compartment_Type.Specific)
+  return specific_ != NULL ? *specific_ : *default_instance_->specific_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* Compartment_Type::mutable_specific() {
+  set_has_specific();
+  if (specific_ == NULL) specific_ = new ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compartment_Type.Specific)
+  return specific_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* Compartment_Type::release_specific() {
+  clear_has_specific();
+  ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* temp = specific_;
+  specific_ = NULL;
+  return temp;
+}
+inline void Compartment_Type::set_allocated_specific(::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* specific) {
+  delete specific_;
+  specific_ = specific;
+  if (specific) {
+    set_has_specific();
+  } else {
+    clear_has_specific();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compartment_Type.Specific)
+}
+
+// -------------------------------------------------------------------
+
 // Action_Category
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Action_Category::has_best_name() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Action_Category::set_has_best_name() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Action_Category::clear_has_best_name() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Action_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Action_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Action_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Action_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Action_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Action_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Action_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Action_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Action_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Action_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Action_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Action_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Action_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Action_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Action_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Action_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Action_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Action_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Action_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Action_Category.InfoBlock)
+  return &infoblock_;
+}
 
 // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
 inline bool Action_Category::has_general() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
+  return (_has_bits_[0] & 0x00000004u) != 0;
 }
 inline void Action_Category::set_has_general() {
-  _has_bits_[0] |= 0x00000001u;
+  _has_bits_[0] |= 0x00000004u;
 }
 inline void Action_Category::clear_has_general() {
-  _has_bits_[0] &= ~0x00000001u;
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Action_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1727,13 +2783,13 @@ inline void Action_Category::set_allocated_general(::Evolvix::Internal_Rep::Prot
 
 // optional .Evolvix.Internal_Rep.Protobuf.Action_Sections Specific = 2;
 inline bool Action_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Action_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Action_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Action_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Action_Sections::Clear();
@@ -1770,15 +2826,86 @@ inline void Action_Category::set_allocated_specific(::Evolvix::Internal_Rep::Pro
 
 // Rate_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Rate_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Rate_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Rate_Category::set_has_general() {
+inline void Rate_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Rate_Category::clear_has_general() {
+inline void Rate_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Rate_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Rate_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Rate_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Rate_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Rate_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Rate_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Rate_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Rate_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Rate_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Rate_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Rate_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Rate_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Rate_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Rate_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Rate_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Rate_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Rate_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Rate_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Rate_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Rate_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Rate_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Rate_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Rate_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Rate_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1813,13 +2940,13 @@ inline void Rate_Category::set_allocated_general(::Evolvix::Internal_Rep::Protob
 
 // optional .Evolvix.Internal_Rep.Protobuf.Rate_Sections Specific = 2;
 inline bool Rate_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Rate_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Rate_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Rate_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Rate_Sections::Clear();
@@ -1856,15 +2983,86 @@ inline void Rate_Category::set_allocated_specific(::Evolvix::Internal_Rep::Proto
 
 // TimeSeries_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool TimeSeries_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool TimeSeries_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void TimeSeries_Category::set_has_general() {
+inline void TimeSeries_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void TimeSeries_Category::clear_has_general() {
+inline void TimeSeries_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void TimeSeries_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& TimeSeries_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* TimeSeries_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* TimeSeries_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void TimeSeries_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int TimeSeries_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void TimeSeries_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& TimeSeries_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* TimeSeries_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* TimeSeries_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+TimeSeries_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+TimeSeries_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.TimeSeries_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool TimeSeries_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void TimeSeries_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void TimeSeries_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void TimeSeries_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1899,13 +3097,13 @@ inline void TimeSeries_Category::set_allocated_general(::Evolvix::Internal_Rep::
 
 // optional .Evolvix.Internal_Rep.Protobuf.TimeSeries_Sections Specific = 2;
 inline bool TimeSeries_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void TimeSeries_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void TimeSeries_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void TimeSeries_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::TimeSeries_Sections::Clear();
@@ -1942,15 +3140,86 @@ inline void TimeSeries_Category::set_allocated_specific(::Evolvix::Internal_Rep:
 
 // Simulation_Category
 
-// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
-inline bool Simulation_Category::has_general() const {
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+inline bool Simulation_Category::has_best_name() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Simulation_Category::set_has_general() {
+inline void Simulation_Category::set_has_best_name() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Simulation_Category::clear_has_general() {
+inline void Simulation_Category::clear_has_best_name() {
   _has_bits_[0] &= ~0x00000001u;
+}
+inline void Simulation_Category::clear_best_name() {
+  if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  clear_has_best_name();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type& Simulation_Category::best_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Category.BEST_Name)
+  return best_name_ != NULL ? *best_name_ : *default_instance_->best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Simulation_Category::mutable_best_name() {
+  set_has_best_name();
+  if (best_name_ == NULL) best_name_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Simulation_Category.BEST_Name)
+  return best_name_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* Simulation_Category::release_best_name() {
+  clear_has_best_name();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* temp = best_name_;
+  best_name_ = NULL;
+  return temp;
+}
+inline void Simulation_Category::set_allocated_best_name(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type* best_name) {
+  delete best_name_;
+  best_name_ = best_name;
+  if (best_name) {
+    set_has_best_name();
+  } else {
+    clear_has_best_name();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Simulation_Category.BEST_Name)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+inline int Simulation_Category::infoblock_size() const {
+  return infoblock_.size();
+}
+inline void Simulation_Category::clear_infoblock() {
+  infoblock_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type& Simulation_Category::infoblock(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Category.InfoBlock)
+  return infoblock_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Simulation_Category::mutable_infoblock(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Simulation_Category.InfoBlock)
+  return infoblock_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type* Simulation_Category::add_infoblock() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Simulation_Category.InfoBlock)
+  return infoblock_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >&
+Simulation_Category::infoblock() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Simulation_Category.InfoBlock)
+  return infoblock_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Type >*
+Simulation_Category::mutable_infoblock() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Simulation_Category.InfoBlock)
+  return &infoblock_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+inline bool Simulation_Category::has_general() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Simulation_Category::set_has_general() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Simulation_Category::clear_has_general() {
+  _has_bits_[0] &= ~0x00000004u;
 }
 inline void Simulation_Category::clear_general() {
   if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
@@ -1985,13 +3254,13 @@ inline void Simulation_Category::set_allocated_general(::Evolvix::Internal_Rep::
 
 // optional .Evolvix.Internal_Rep.Protobuf.Simulation_Sections Specific = 2;
 inline bool Simulation_Category::has_specific() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
+  return (_has_bits_[0] & 0x00000008u) != 0;
 }
 inline void Simulation_Category::set_has_specific() {
-  _has_bits_[0] |= 0x00000002u;
+  _has_bits_[0] |= 0x00000008u;
 }
 inline void Simulation_Category::clear_has_specific() {
-  _has_bits_[0] &= ~0x00000002u;
+  _has_bits_[0] &= ~0x00000008u;
 }
 inline void Simulation_Category::clear_specific() {
   if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Simulation_Sections::Clear();

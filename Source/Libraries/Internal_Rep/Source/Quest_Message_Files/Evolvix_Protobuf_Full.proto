@@ -39,8 +39,14 @@ import "Evolvix_Protobuf_Special.proto";
 
 message Quest {  
 
-    repeated string                         SourceFile         = 1;    //  all files parsed as part of this Quest
-    optional InfoBlock_Source               Info               = 2;    //
+    repeated string                         SourceFile          = 1;      //  all files parsed as part of this Quest
+    repeated InfoBlock_Type                 InfoBlock           = 100;    //  A bit more lasting version... for any otherwise unassociated infoblock in files
+
+    repeated InfoBlock_Source               Info                = 2;    // Deprecated!
+
+    
+    optional BEST_Name_Type                 BEST_Name           = 30;   
+    
     
     repeated Model_Category                 Model              = 3;    //  
     repeated Query_Category                 Query              = 4;    //  
@@ -51,46 +57,77 @@ message Quest {
     repeated Rate_Category                  Rate               = 8;    //  
     
     repeated TimeSeries_Category            TimeSeries         = 9;    // 
+
+    optional Compute_Resource_Manager_Type  Compute_Resource_Manager  = 10;    //
+
      
-    repeated Simulation_Category            Simulation         = 10;   //  
+    repeated Simulation_Category            Simulation         = 11;   //   Leave as used in the Old code for safety
+
+    repeated Simulation_Category            Simulation_Deterministic_Approximation         = 21;   //   E.g. different tolerances etc
+    repeated Simulation_Category            Simulation_Stochastic_Repeat                   = 22;   //   Different stoch runs
+
+    
 }
 
 message Model_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Model_Sections                 Specific           = 2;    //  
 }
  
 message Query_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Query_Sections                 Specific           = 2;    //  
 }
  
 message Task_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Task_Sections                  Specific           = 2;    //  
 }
  
 message Part_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Part_Sections                  Specific           = 2;    //  
 }
+
+message Compartment_Type {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
+    optional Item_Sections                  General            = 1;    //  
+    optional MassActionAlgebra_Compartment  Specific           = 2;    //  
+}
  
 message Action_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Action_Sections                Specific           = 2;    //  
 }
  
 message Rate_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Rate_Sections                  Specific           = 2;    //  
 }
  
 message TimeSeries_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional TimeSeries_Sections            Specific           = 2;    //  
 }
  
 message Simulation_Category {  
+    optional BEST_Name_Type                 BEST_Name          = 4;    //
+    repeated InfoBlock_Type                 InfoBlock          = 3;    // 
     optional Item_Sections                  General            = 1;    //  
     optional Simulation_Sections            Specific           = 2;    //  
 }

@@ -56,21 +56,182 @@ EIR::Interface_Input::Interface_Input() : Internal_Rep_ptr(NULL) {
         Next_Action_ID = 0;
 }
 
-EIR::Interface_Input::Interface_Input(EPB::Quest* const Internal_Rep_ptr_vpar) :
-    Internal_Rep_ptr(Internal_Rep_ptr_vpar) {
-        Next_Action_ID = 0;
-    }
+EIR::Interface_Input::Interface_Input(EPB::Quest*  const Internal_Rep_ptr_vpar) : // const is not true, since some quest initialization is done... and  setting the internal Compute_Resource_Manager_Current_ptr is not posible if the argument is const!
 
+    Internal_Rep_ptr (Internal_Rep_ptr_vpar) 
+{
+        Next_Action_ID  = 0;
+        Next_Part_ID    = 0;
+
+
+
+        // set default for   Current = watch =  compute_environment_active_scheduling
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_compute_environment_active_scheduling()->
+                set_type_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_compute_environment_active_scheduling()->
+                set_item_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_compute_environment_active_scheduling()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( 60 );  // 60 sec per simulation
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_compute_environment_active_scheduling()->
+                mutable_limit_enforceable()->
+                mutable_storagekeep_bytes()->
+                set_maxhard( 1e6 );  // 1e6 bytes per simulation
+        Internal_Rep_ptr->
+                mutable_compute_resource_manager ()->
+                mutable_compute_environment_active_scheduling()->
+                set_workunit_type_name( "SimulationSingleRun" );
+
+ 
+
+        // set default for   watch live runs
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_watch_liveruns()->
+                set_type_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_watch_liveruns()->
+                set_item_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_watch_liveruns()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( 60 );  // 60 sec per simulation
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_watch_liveruns()->
+                mutable_limit_enforceable()->
+                mutable_storagekeep_bytes()->
+                set_maxhard( 1e6 );  // 1e6 bytes per simulation
+        Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_watch_liveruns()->
+                set_workunit_type_name( "SimulationSingleRun" );
+
+
+
+        // set default for   batchruns_mycomputer
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_mycomputer()->
+                set_type_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_mycomputer()->
+                set_item_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_mycomputer()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( 60 );  // 60 sec per simulation
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_mycomputer()->
+                mutable_limit_enforceable()->
+                mutable_storagekeep_bytes()->
+                set_maxhard( 1e6 );  // 1e6 bytes per simulation
+        Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_mycomputer()->
+                set_workunit_type_name( "SimulationSingleRun" );
+
+
+
+        // set default for   batchruns_cloudserver
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_cloudserver()->
+                set_type_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_cloudserver()->
+                set_item_name( "watch" );
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_cloudserver()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( 60 );  // 60 sec per simulation
+        Internal_Rep_ptr_vpar -> 
+                mutable_compute_resource_manager ()-> 
+                mutable_batchruns_cloudserver()->
+                mutable_limit_enforceable()->
+                mutable_storagekeep_bytes()->
+                set_maxhard( 1e6 );  // 1e6 bytes per simulation
+        Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_cloudserver()->
+                set_workunit_type_name( "SimulationSingleRun" );
+
+
+
+
+
+        Compute_Resource_Manager_Current_ptr =   (Internal_Rep_ptr_vpar -> 
+                    mutable_compute_resource_manager()  ) ;
+                    
+                    
+                    /*
+                 static_cast <
+                    EPB::Compute_Resource_Manager_Type* 
+                >(
+                   & ( Internal_Rep_ptr_vpar -> 
+                    compute_resource_manager ()  // directly gives a pointer in the quest => no need for get_... but the const needs to give a cast ... Maybe Google does not want pointers to direct internal Protobuffs... (they are certainly dangerous...)
+                    )
+                ) ;
+        
+        */
+        
+        
+       Simulation_Old2015_UnifiedProtoMsg_Current_ptr = NULL  ;
+       Simulation_Deterministic_Approximation_Current_ptr = NULL ;
+       Simulation_Stochastic_Repeat_Current_ptr = NULL ;
+       
+       
+        
+//        TODO initialize more   + Make error + log if called again!
+  
+    
+        ELOG( STATE_ALL ) << "Log EIR::Interface_Input::Interface_Input: Interface_Input Constructor!";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+  
+  
+}
+
+ 
 void EIR::Interface_Input::Set_Internal_Rep(EPB::Quest*  const Internal_Rep_ptr_vpar  ) {
     Internal_Rep_ptr = Internal_Rep_ptr_vpar;
+    
+    
+                                    //        TODO initialize more   + Make error + log if called again!
+  
+        ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Set_Internal_Rep: Quest Pointer was changed! This may have happened illegally (potential problems: setting of default runtime time series file limitations... please submit a bug report to Evolvix.org if you see this.";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+  
 } 
 
 
-Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namespace_ID_vpar,
+
+Evolvix::Part_ID EIR::Interface_Input::Get_BESTnames_Part_ID(         const Evolvix::Item_ID Namespace_ID_vpar,
                                                    const std::string& Part_Name_rpar,
+                                                   const std::string& Part_NameUsed_MemoID_rpar,
+                                                   const std::string& Part_Name_Brief_rpar,
+                                                   const std::string& Part_Name_Explicit_rpar,
+                                                   const std::string& Part_Name_Summarizing_rpar,
+                                                   const std::string& Part_Name_Technical_rpar,
                                                    const std::string& Part_UserIndex_vpar,
-                                                   const std::string& SubCat_Name_rpar,
-                                                   Evolvix::Item_ID SubCat_ID_vpar)
+                                                            const std::string& SubCat_Name_rpar,
+                                                            Evolvix::Item_ID SubCat_ID_vpar)
 {
     
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
@@ -105,22 +266,57 @@ Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID(const Evolvix::Item_ID Namesp
 }
 
 
+Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID  (
+                               const Evolvix::Item_ID Namespace_ID_vpar,
+                               const std::string& Part_Name_rpar,
+                               const std::string& Part_UserIndex_vpar,
+                               const std::string& SubCat_Name_rpar,
+                               Evolvix::Item_ID SubCat_ID_vpar) 
+{
+                               
+            // Re-direct to real new function:          Get_BESTnames_Part_ID          
+            return Get_BESTnames_Part_ID(
+                                    Namespace_ID_vpar,
+                                    Part_Name_rpar,
+                                    Part_Name_rpar,  //        Part_NameUsed_MemoID_rpar,
+                                    Part_Name_rpar,  //        Part_Name_Brief_rpar,
+                                    Part_Name_rpar,  //        Part_Name_Explicit_rpar,
+                                    "",     //      Part_Name_Summarizing_rpar,
+                                    "",     //      Part_Name_Technical_rpar,
+                                    Part_UserIndex_vpar,
+                                    SubCat_Name_rpar,
+                                    SubCat_ID_vpar) ;
+                               
+}
+
+
 
 // TOOD: Redesign to make sure Namespaces are properly handled.
 //       const Evolvix::Item_ID Namespace_ID_vpar,
 // TODO:  BUG: The following function does not necessarily give a valid Part_ID back
 //        BUG: PROBLEM: In Parser tests after parsing is complete, the following code doesn't work any more...
 
-Evolvix::Part_ID EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace(                                                   const std::string& Part_Name_rpar )
+Evolvix::Part_ID EIR::Interface_Input:: 
+        Get_Part_ID_From_String_in_Current_Namespace(   
+                const std::string& Part_Name_rpar 
+)
 {
+    
+
+    ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Get_Part_ID_From_String_in_Current_Namespace: Code may not return the right Part Name";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
     
     return Part_Name_To_ID_Map[Part_Name_rpar];
     
 }
 
+//       TODO get MEMO ID
+//       Evolvix::Part_ID EIR::Interface_Input:: 
+//               Get_Part_MemoID_From_String_in_Current_Namespace(   
+//                       const std::string& Part_Name_rpar  )
 
 
-Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
+Evolvix::TimeSeries_ID EIR::Interface_Input::   Add_TimeSeries(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     Internal_Rep_ptr->add_timeseries();
@@ -138,7 +334,7 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(){
     return TS_ID;
 }
 
-Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(const std::string& TS_Name_rpar){
+Evolvix::TimeSeries_ID EIR::Interface_Input::       Add_TimeSeries(const std::string& TS_Name_rpar){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     Internal_Rep_ptr->add_timeseries();
@@ -160,12 +356,12 @@ Evolvix::TimeSeries_ID EIR::Interface_Input::Add_TimeSeries(const std::string& T
     return TS_ID;
 }
 
-Evolvix::Simulation_ID EIR::Interface_Input::Add_Simulation(){
+Evolvix::Simulation_ID EIR::Interface_Input::       Add_Simulation(){
     
     EPB::Item_ID_Core *Item_ProtoBuf = new EPB::Item_ID_Core;
     Internal_Rep_ptr->add_simulation();
     
-    Simulation_ID Sim_ID = Internal_Rep_ptr->simulation_size()-1;
+    Simulation_ID Sim_ID = Internal_Rep_ptr->simulation_size() - 1 ;
     std::string MemoID = "Simulation_" + int_to_string(Sim_ID);
     
     Item_ProtoBuf->set_current_id(Sim_ID);
@@ -207,7 +403,13 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
                                                    const std::string& Sign_vpar,
                                                    const std::string& Amount_vpar,
                                                    const std::string& Amount_For_Propensity_vpar,
-                                                   const std::string& Interaction_rpar)
+                                                   const std::string& Interaction_rpar,
+                                                   
+                                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                                   const long	    Debug_Parser_Verbosity__Current_code_number_vpar , 
+        	                                       const long     DebugParser__DetailData_Initialization_enum_code_number_vpar
+                                                   
+                                                   )
 {
     if(Part_Name_To_ID_Map.find(Part_Name_rpar) == Part_Name_To_ID_Map.end()) {
         
@@ -216,11 +418,18 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         throw "Attemped to add invalid part to an action's events.";
     
     }
+    
+        if ( Debug_Parser_Verbosity__Current_code_number_vpar >=    DebugParser__DetailData_Initialization_enum_code_number_vpar ) {
+        
             ELOG(DEBUG_ALL) << "Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; //    
              //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
              
-           std::cout << "Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; 
+        // DEBUG   std::cout << "Log EIR::Interface_Input::Add_Part_Transformation: Recognizing Interaction Type " << Interaction_rpar << " for Part " << Part_Name_rpar << " ... "; 
            //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE     
+                                                           
+        
+        
+        }
     
     EPB::Field_Action_PartTransformation_ExponentialWaitingTime* Transformation_ptr
         =  
@@ -270,8 +479,19 @@ void EIR::Interface_Input::Add_Part_Transformation(const Evolvix::Item_ID Namesp
         throw "Attempted to add to the events of an Action the invalid type of Part transformation"; 
     }
     
+    
+    
+        if ( Debug_Parser_Verbosity__Current_code_number_vpar >=    DebugParser__DetailData_Initialization_enum_code_number_vpar ) {
+        
+    
     ELOG(DEBUG_ALL)  << " ... done! " ; //   Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
-    std::cout  << " ... done! " ;  
+   // std::cout  << " ... done! " ;  
+    
+                                                           
+        
+        
+        }
+    
     
     
     
@@ -322,12 +542,12 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     
     TS_ProtoBuf->set_timeseries_is_flux_through_actions(false);
     TS_ProtoBuf->set_timeseries_is_phasediagram_not_sum(false);
-    TS_ProtoBuf->set_starttime(-1);
-    TS_ProtoBuf->set_stoptime(-1);
+    TS_ProtoBuf->set_starttime(- 1);
+    TS_ProtoBuf->set_stoptime(- 1);
     TS_ProtoBuf->set_lowerlimit(-1.0e100);
     TS_ProtoBuf->set_upperlimit(1.0e100);
     TS_ProtoBuf->set_accuracymethod(2);
-    TS_ProtoBuf->set_accuracy(0.05);
+    TS_ProtoBuf->set_accuracy(0.01);
     
     if(RecordFlux == "Flux"){
         TS_ProtoBuf->set_timeseries_is_flux_through_actions(true);
@@ -362,23 +582,170 @@ void EIR::Interface_Input::Set_EIR__TimeSeries_Details(
     if(!Crossing_Amounts.empty()){tokenize_string(Crossing_Amounts, TS_ProtoBuf, 2);}
     if(!Filename.empty()){TS_ProtoBuf->set_file_name(Filename);}
     
-    Internal_Rep_ptr->mutable_timeseries((int)TS_ID)
-    ->mutable_specific()->mutable_does()
-    ->set_allocated_amount_details(TS_ProtoBuf);
+    Internal_Rep_ptr->
+        mutable_timeseries((int)TS_ID)  ->
+        mutable_specific()->
+        mutable_does() ->
+        set_allocated_amount_details(TS_ProtoBuf);
+        
+        
+         
+    Internal_Rep_ptr->
+        mutable_timeseries((int)TS_ID)  ->
+        mutable_specific()->
+        mutable_does() ->
+        set_timeseries_observationrecordings2disk_maxcount(    
+        
+        
+        
+                //     inline bool has_maxhard() const;
+                //     inline void clear_maxhard();
+                //     static const int kMaxHardFieldNumber = 1;
+                //     inline double maxhard() const;
+                //     inline void set_maxhard(double value);
+
+                 (
+                
+                    Internal_Rep_ptr  -> 
+                        mutable_compute_resource_manager ()-> 
+                        mutable_compute_environment_active_scheduling()->
+                        mutable_limit_enforceable()->
+                        mutable_storagekeep_bytes()->
+                        has_maxhard( ) == false  // fn returns bool
+        
+                )  ? ( 
+        
+                    Internal_Rep_ptr  -> 
+                        mutable_compute_resource_manager ()-> 
+                        mutable_compute_environment_active_scheduling()->
+                        mutable_limit_enforceable()->
+                        mutable_storagekeep_bytes()->
+                        maxhard( )   // fn returns double value
+        
+        
+                ) : (   // default
+        
+                    1e6
+                )
+        
+        
+        
+        
+        );   // [ default = 1000000 ];  // 1e6 should be good for now... Calculate from Simulation HD storage limits...
+        
+        if (
+                
+                    Internal_Rep_ptr  -> 
+                        mutable_compute_resource_manager ()-> 
+                        mutable_compute_environment_active_scheduling()->
+                        mutable_limit_enforceable()->
+                        mutable_storagekeep_bytes()->
+                        has_maxhard( ) == false  // fn returns bool
+        
+        ) {
+                            ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Set_EIR__TimeSeries_Details: Default limit for Time series should have been set already (resetting it to 1e6) !";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+            
+        }
+            
+            
+            
+         
+    Internal_Rep_ptr->
+        mutable_timeseries((int)TS_ID)  ->
+        mutable_specific()->
+        mutable_does() ->
+        set_timeseries_observationrecordings2disk_usedcount(       0       );   //  [ default = 0 ];  //  Calculate from counting every time a new result is written out...
+        
+        
+        
 
 }
 
 void EIR::Interface_Input::Set_EIR__Simulation__Time(
                          const Evolvix::Simulation_ID& Sim_ID,
                          const std::string& Time_Start,
-                         const std::string& Time_Stop){
+                         const std::string& Time_Stop)
+{
+                         
     EPB::Simulation_Does_Section_Fields *SimDoes_ProtoBuf = new  EPB::Simulation_Does_Section_Fields;
     
     SimDoes_ProtoBuf->set_time_start(to_double(Time_Start));
     SimDoes_ProtoBuf->set_time_stop(to_double(Time_Stop));
     
-    Internal_Rep_ptr->mutable_simulation((int)Sim_ID)->mutable_specific()
-    ->set_allocated_does(SimDoes_ProtoBuf);
+    Internal_Rep_ptr->
+        mutable_simulation((int)Sim_ID)->
+        mutable_specific()->
+        set_allocated_does(SimDoes_ProtoBuf);
+    
+    
+    // above is simulation time below is real-world computing time
+    
+    
+
+    // get the active compute limitations (real time CPU, memory, ...) from central place
+    // EPB::Compute_Environment   *Compute_Environment_Active_Simulating_ProtoBuff_ptr = 
+   /*   
+      double CPUtime = * ( 
+                                Compute_Resource_Manager_Current_ptr -> 
+                                mutable_compute_environment_active_scheduling () 
+      ) ;
+    */
+    
+    // copy limitations into the question to schedule the simulation:
+    Internal_Rep_ptr->
+        mutable_simulation((int)Sim_ID)->
+        mutable_specific()->
+        mutable_does()->
+        set_allocated_compute_environment_active_simulating (  
+                //  Compute_Environment_Active_Simulating_ProtoBuff_ptr
+                                Compute_Resource_Manager_Current_ptr -> 
+                                mutable_compute_environment_active_scheduling () 
+                
+        );
+    
+
+    
+    
+    
+    
+                                                /* // Set compute time limits too...
+    
+                                                    optional  Compute_Environment   Compute_Environment_Active_Simulating  = 11 ; //  
+
+
+
+
+                                                    Compute_Resource_Manager
+                                                    Compute_Environment_Active_Scheduling
+    
+    
+                                                    Simulation_Does_Section_Fields
+
+                                                    optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_LiveRuns_Interactive    = 11 [ default = "60 " ];     // 2014 addition
+                                                    optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_BatchRuns_MyComputer    = 12 [ default = "3600" ];    // 2014 addition
+                                                    optional		string			Limit_CPU_Time_Max_TxtAsParsed_in_Sec_BatchRuns_CloudServer  = 13 [ default = "72000" ];   // 2017 addition
+
+        
+                                                    optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_LiveRuns_Interactive			   = 14 [ default = 60 ];    // 2014 addition     
+                                                    optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_BatchRuns_MyComputer			   = 15 [ default = 3600 ];    // 2014 addition     
+                                                    optional		double			Limit_CPU_Time_Max_ConvertedForUse_in_Sec_BatchRuns_CloudServer			   = 16 [ default = 72000 ];    // 2017 addition     
+        
+                                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_LiveRuns_Interactive			   = 17 [ default = "1e6"  ];    // 2017 addition     
+                                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_MyComputer			   = 18 [ default = "10e6"  ];    // 2017 addition     
+                                                    optional		string			Limit_PersistentStorage_Max_TxtAsParsed_in_Bytes_BatchRuns_CloudServer			   = 19 [ default =  "10e6"  ];    // 2017 addition     
+    
+        
+                                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_LiveRuns_Interactive			   = 20 [ default = 1e6 ];    // 2017 addition     
+                                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_MyComputer			   = 21 [ default = 10e6 ];    // 2017 addition     
+                                                    optional		double			Limit_PersistentStorage_Max_ConvertedForUse_in_Bytes_BatchRuns_CloudServer			   = 22 [ default = 10e6  ];    // 2017 addition        
+    
+    
+                                                */
+    
+    
+    
+    
+    
     
 }
 
@@ -424,14 +791,250 @@ void EIR::Interface_Input::Set_EIR__Part__Amount_Initial(
                                                          const std::string& EvolvixCalc_InitialAmount
 )
 {
+    if ( Init_Value != "" ) {
     
-    Internal_Rep_ptr->mutable_part((int)PT_ID)->
-    mutable_specific()->mutable_does()->mutable_population()
-    ->set_amount_initial_population(to_double(Init_Value));
+
+            Internal_Rep_ptr->mutable_part((int)PT_ID)->
+            mutable_specific()->mutable_does()->mutable_population()
+            ->set_amount_initial_population(to_double(Init_Value));
+    }
+
     
-    ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Set_EIR__Part__Amount_Initial: EvolvixCalc_InitialAmount needs to be set!";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+    if ( EvolvixCalc_InitialAmount != "" ) {
+        ELOG( ERROR_BY_CODER ) << "Log EIR::Interface_Input::Set_EIR__Part__Amount_Initial: EvolvixCalc_InitialAmount needs to be set to " << EvolvixCalc_InitialAmount ;   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+    
+    }
     
 }
+
+void EIR::Interface_Input::Put_EIR_Limitation_CPUtime_SingleRunRepeat_Enforceable(
+                const std::string& Compute_Environment_vrpar ,
+                const std::string& Limit_CPUtime_statement_vrpar ,
+                const std::string& Compute_TaskType_ToWhich_Limit_Applies_vrpar
+                
+)
+{
+                
+                // Reviewed syntax to level of OOv1  2017-08-10 Lion + Jocy OK with the following:
+                //    "Limit watch      CPUtime  to  max " ( TimeInSeconds            		    :["sec/sim"]   )?
+                //    "Limit batch      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+                //    "Limit cloud      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+
+
+ 
+ //         Protobuf::Compute_Resource_Manager_Type*  Compute_Resource_Manager_Current_ptr;  // not const to allow setting this later, as e.g. needed for testing...
+
+    
+    if (  Compute_Environment_vrpar   ==  "watch" ) {
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_watch_liveruns()->
+                set_type_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr ->
+                mutable_compute_resource_manager ()->
+                mutable_watch_liveruns()->
+                set_item_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_watch_liveruns()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( to_double ( Limit_CPUtime_statement_vrpar ) );
+                
+                
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager ()->
+                mutable_watch_liveruns()->
+                set_workunit_type_name( Compute_TaskType_ToWhich_Limit_Applies_vrpar );
+                
+                
+
+    
+    } else
+    {
+        if (  Compute_Environment_vrpar   ==  "batch"  ) {
+
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_mycomputer()->
+                set_type_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr ->
+                mutable_compute_resource_manager ()->
+                mutable_batchruns_mycomputer()->
+                set_item_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_mycomputer()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( to_double ( Limit_CPUtime_statement_vrpar ) );
+                
+                
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager ()->
+                mutable_batchruns_mycomputer()->
+                set_workunit_type_name( Compute_TaskType_ToWhich_Limit_Applies_vrpar );
+                    
+        }  else  { 
+            if (  Compute_Environment_vrpar   ==  "cloud"  ) {
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_cloudserver()->
+                set_type_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr ->
+                mutable_compute_resource_manager ()->
+                mutable_batchruns_cloudserver()->
+                set_item_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_batchruns_cloudserver()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( to_double ( Limit_CPUtime_statement_vrpar ) );
+                
+                
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager ()->
+                mutable_batchruns_cloudserver()->
+                set_workunit_type_name( Compute_TaskType_ToWhich_Limit_Applies_vrpar );
+                    
+    
+    } else 
+    {  // Nothing fits ===> something probably went wrong.... ==> log:
+    
+    
+ 
+    
+        ELOG( ERROR_BY_USER ) << "Log EIR::Interface_Input::Put_EIR_Limitation_CPUtime_SingleRunRepeat_Enforceable: Limit_CPUtime  was       NOT    set for Compute_Environment  !";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+    
+    
+    }  }  } 
+    
+   
+    // default to compute_environment_active_scheduling 
+    // TODO test later if this is sensible....
+    
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_compute_environment_active_scheduling()->
+                set_type_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr ->
+                mutable_compute_resource_manager ()->
+                mutable_compute_environment_active_scheduling()->
+                set_item_name( Compute_Environment_vrpar );
+
+    
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager()->
+                mutable_compute_environment_active_scheduling()->
+                mutable_limit_enforceable()->
+                mutable_cputime_sumsec()->
+                set_maxhard( to_double ( Limit_CPUtime_statement_vrpar ) );
+                
+                
+                Internal_Rep_ptr->
+                mutable_compute_resource_manager ()->
+                mutable_compute_environment_active_scheduling()->
+                set_workunit_type_name( Compute_TaskType_ToWhich_Limit_Applies_vrpar );
+                
+                
+   
+   
+   
+    
+        
+        ELOG( STATE_ALL ) << "Log EIR::Interface_Input::Put_EIR_Limitation_CPUtime_SingleRunRepeat_Enforceable: Limit_CPUtime  was  maybe set for Compute_Environment ??????????????? !";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+    
+
+    
+    
+    
+    // Names for accessing  other related resource limitations
+    // 
+    //           Compute_Resource_Manager
+    //            
+    //                    Watch_LiveRuns         ?
+    //                        BatchRuns_MyComputer    ? 
+    //                            BatchRuns_CloudServer     ?
+    //         
+    //                                         Type_Name   
+    //                                         Item_Name
+    //
+    //                                                   Limit_Enforceable        ? 
+    //                                                        Resources_Used        ?   
+    //                                                            Resources_Have      ?      
+    //   
+    //                                                                    CPUtime_SumSec        ?     
+    //                                                                      MemoryPeak_Bytes        ?
+    //                                                                        StorageKeep_Bytes         ?
+    //                                                                          Transfer_SumBytes           ?
+    //                                                                            TrafficPeak_BytePerSec       ?
+    //            
+    //                                                                                  MaxHard       ?
+    //                                                                                     MaxSoft       ?
+    //                                                                                        Ideal        ?
+    //                                                                                          MinSoft       ?
+    //                                                                                            MinHard       ?
+                            
+                                    
+                                    
+                                    
+
+                                                /*
+                                                                                    Internal_Rep_ptr->
+                                                                                    mutable_simulation((int)Sim_ID_vpar)->
+                                                                                    mutable_specific()->
+                                                                                    mutable_is()->
+                                                                                    set_allocated_details_ssa_sdm(SSA_SDM_Protobuf);
+                                    
+                                    
+                                    
+
+        
+                                                                                                Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__LiveRuns_Interactive
+                
+                
+                                                                                                $c_Limit_CPUtime_statement::CurrentSimulationTask->	( 
+                                                                                                        $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__LiveRuns_Interactive   
+                                                                                                ) ;
+                                                                                                $c_Limit_CPUtime_statement::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_MyComputer	( 
+                                                                                                        $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_MyComputer   
+                                                                                                ) ;
+                                                                                                $c_Limit_CPUtime_statement::CurrentSimulationTask->Put_Simulation_Single_Run_Repeat_CPU_Time_Limit__BatchRuns_CloudServer	( 
+                                                                                                        $c_Limit_CPUtime_statement::Computing_Time_Maxmum_Expression_in_Sec__BatchRuns_CloudServer   
+                                                                                                ) ;
+
+                
+    
+                                                 */                                       
+                                    
+                                    
+                                    
+                                    
+                                    
+    
+}
+
+
+
 
 void EIR::Interface_Input::Add_Rate(const std::string& Rate_vpar,
                                     const Evolvix::Action_ID Action_ID_vpar,

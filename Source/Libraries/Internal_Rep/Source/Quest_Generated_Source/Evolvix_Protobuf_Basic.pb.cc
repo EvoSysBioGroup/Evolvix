@@ -28,6 +28,15 @@ const ::google::protobuf::internal::GeneratedMessageReflection*
 const ::google::protobuf::Descriptor* Item_ID_Core_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Item_ID_Core_reflection_ = NULL;
+const ::google::protobuf::Descriptor* BEST_Name_Type_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  BEST_Name_Type_reflection_ = NULL;
+const ::google::protobuf::Descriptor* BEST_Name_Basic_Synonym_List_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  BEST_Name_Basic_Synonym_List_reflection_ = NULL;
+const ::google::protobuf::Descriptor* BEST_Name_Synonym_List_Brief_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  BEST_Name_Synonym_List_Brief_reflection_ = NULL;
 const ::google::protobuf::Descriptor* String_Source_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   String_Source_reflection_ = NULL;
@@ -95,7 +104,73 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Item_ID_Core));
-  String_Source_descriptor_ = file->message_type(2);
+  BEST_Name_Type_descriptor_ = file->message_type(2);
+  static const int BEST_Name_Type_offsets_[17] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, local_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, memory_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, global_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, questrunmemo_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, questrunfinal_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, filecontentelement_id_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, memoryflexiindexfragment_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, memoryflexiindexcomplete_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, memorypathfragment_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, memorypathcomplete_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, brief_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, explicit__),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, summarizing_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, technical_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, other_format_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, other_dialect_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, other_machinepersona_),
+  };
+  BEST_Name_Type_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      BEST_Name_Type_descriptor_,
+      BEST_Name_Type::default_instance_,
+      BEST_Name_Type_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Type, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(BEST_Name_Type));
+  BEST_Name_Basic_Synonym_List_descriptor_ = file->message_type(3);
+  static const int BEST_Name_Basic_Synonym_List_offsets_[5] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, preferred_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, synonym_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, format_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, dialect_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, machinepersona_),
+  };
+  BEST_Name_Basic_Synonym_List_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      BEST_Name_Basic_Synonym_List_descriptor_,
+      BEST_Name_Basic_Synonym_List::default_instance_,
+      BEST_Name_Basic_Synonym_List_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Basic_Synonym_List, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(BEST_Name_Basic_Synonym_List));
+  BEST_Name_Synonym_List_Brief_descriptor_ = file->message_type(4);
+  static const int BEST_Name_Synonym_List_Brief_offsets_[2] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Synonym_List_Brief, preferred_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Synonym_List_Brief, synonym_),
+  };
+  BEST_Name_Synonym_List_Brief_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      BEST_Name_Synonym_List_Brief_descriptor_,
+      BEST_Name_Synonym_List_Brief::default_instance_,
+      BEST_Name_Synonym_List_Brief_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Synonym_List_Brief, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(BEST_Name_Synonym_List_Brief, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(BEST_Name_Synonym_List_Brief));
+  String_Source_descriptor_ = file->message_type(5);
   static const int String_Source_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(String_Source, value_parsestart_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(String_Source, value_parsed_),
@@ -113,7 +188,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(String_Source));
-  Identifier_Source_descriptor_ = file->message_type(3);
+  Identifier_Source_descriptor_ = file->message_type(6);
   static const int Identifier_Source_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Identifier_Source, value_parsestart_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Identifier_Source, value_parsed_),
@@ -131,7 +206,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Identifier_Source));
-  Number_Source_descriptor_ = file->message_type(4);
+  Number_Source_descriptor_ = file->message_type(7);
   static const int Number_Source_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Number_Source, value_parsestart_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Number_Source, value_parsed_),
@@ -149,7 +224,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Number_Source));
-  ErrorTolerance_Source_descriptor_ = file->message_type(5);
+  ErrorTolerance_Source_descriptor_ = file->message_type(8);
   static const int ErrorTolerance_Source_offsets_[8] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(ErrorTolerance_Source, copymode_source_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(ErrorTolerance_Source, copymode_),
@@ -171,7 +246,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(ErrorTolerance_Source));
-  ErrorTolerance_descriptor_ = file->message_type(6);
+  ErrorTolerance_descriptor_ = file->message_type(9);
   static const int ErrorTolerance_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(ErrorTolerance, copymode_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(ErrorTolerance, error_computationmethod_id_),
@@ -189,7 +264,7 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(ErrorTolerance));
-  Expression_Source_descriptor_ = file->message_type(7);
+  Expression_Source_descriptor_ = file->message_type(10);
   static const int Expression_Source_offsets_[4] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Expression_Source, value_parsed_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Expression_Source, value_),
@@ -229,6 +304,12 @@ void protobuf_RegisterTypes(const ::std::string&) {
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Item_ID_Core_descriptor_, &Item_ID_Core::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    BEST_Name_Type_descriptor_, &BEST_Name_Type::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    BEST_Name_Basic_Synonym_List_descriptor_, &BEST_Name_Basic_Synonym_List::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    BEST_Name_Synonym_List_Brief_descriptor_, &BEST_Name_Synonym_List_Brief::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     String_Source_descriptor_, &String_Source::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Identifier_Source_descriptor_, &Identifier_Source::default_instance());
@@ -249,6 +330,12 @@ void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fBasic_2eproto() {
   delete ParseLocation_reflection_;
   delete Item_ID_Core::default_instance_;
   delete Item_ID_Core_reflection_;
+  delete BEST_Name_Type::default_instance_;
+  delete BEST_Name_Type_reflection_;
+  delete BEST_Name_Basic_Synonym_List::default_instance_;
+  delete BEST_Name_Basic_Synonym_List_reflection_;
+  delete BEST_Name_Synonym_List_Brief::default_instance_;
+  delete BEST_Name_Synonym_List_Brief_reflection_;
   delete String_Source::default_instance_;
   delete String_Source_reflection_;
   delete Identifier_Source::default_instance_;
@@ -275,73 +362,103 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
     "\n\007File_ID\030\001 \001(\003\022\022\n\nLineNumber\030\002 \001(\003\022\025\n\rS"
     "tartPosition\030\003 \001(\003\"E\n\014Item_ID_Core\022\022\n\nCu"
     "rrent_ID\030\001 \001(\004\022\020\n\010Final_ID\030\002 \001(\004\022\017\n\007Memo"
-    "_ID\030\003 \001(\t\"\255\001\n\rString_Source\022F\n\020Value_Par"
-    "seStart\030\001 \001(\0132,.Evolvix.Internal_Rep.Pro"
-    "tobuf.ParseLocation\022\024\n\014Value_Parsed\030\002 \001("
-    "\t\022\'\n\037Value_Transformation_Event_Info\030\003 \003"
-    "(\t\022\025\n\rValue_Current\030\004 \001(\t\"\261\001\n\021Identifier"
-    "_Source\022F\n\020Value_ParseStart\030\001 \001(\0132,.Evol"
-    "vix.Internal_Rep.Protobuf.ParseLocation\022"
-    "\024\n\014Value_Parsed\030\002 \001(\t\022\'\n\037Value_Transform"
-    "ation_Event_Info\030\003 \003(\t\022\025\n\rValue_Current\030"
-    "\004 \001(\t\"\255\001\n\rNumber_Source\022F\n\020Value_ParseSt"
-    "art\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobu"
-    "f.ParseLocation\022\024\n\014Value_Parsed\030\002 \001(\t\022\'\n"
-    "\037Value_Transformation_Event_Info\030\003 \003(\t\022\025"
-    "\n\rValue_Current\030\004 \001(\t\"\247\004\n\025ErrorTolerance"
-    "_Source\022E\n\017CopyMode_Source\030\001 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.String_Source\022>"
-    "\n\010CopyMode\030\002 \001(\0162,.Evolvix.Internal_Rep."
-    "Protobuf.CopyMode_Enum\022T\n\036Error_Computat"
-    "ionMethod_Source\030\003 \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.String_Source\022_\n\032Error_Co"
-    "mputationMethod_ID\030\004 \001(\0162;.Evolvix.Inter"
-    "nal_Rep.Protobuf.Error_ComputationMethod"
-    "_Enum\022L\n\026Error_Tolerance_Source\030\005 \001(\0132,."
-    "Evolvix.Internal_Rep.Protobuf.String_Sou"
-    "rce\022\027\n\017Error_Tolerance\030\006 \001(\001\022N\n\030Error_To"
-    "lerance_2_Source\030\007 \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.String_Source\022\031\n\021Error_To"
-    "lerance_2\030\010 \001(\001\"\345\001\n\016ErrorTolerance\022>\n\010Co"
-    "pyMode\030\002 \001(\0162,.Evolvix.Internal_Rep.Prot"
-    "obuf.CopyMode_Enum\022_\n\032Error_ComputationM"
-    "ethod_ID\030\004 \001(\0162;.Evolvix.Internal_Rep.Pr"
-    "otobuf.Error_ComputationMethod_Enum\022\027\n\017E"
-    "rror_Tolerance\030\006 \001(\001\022\031\n\021Error_Tolerance_"
-    "2\030\010 \001(\001\"\227\001\n\021Expression_Source\022\024\n\014Value_P"
-    "arsed\030\001 \001(\t\022\r\n\005Value\030\002 \001(\t\022F\n\020Value_Pars"
-    "eStart\030\003 \001(\0132,.Evolvix.Internal_Rep.Prot"
-    "obuf.ParseLocation\022\025\n\rValue_Preview\030\004 \001("
-    "\001*\277\001\n\021ItemCategory_Enum\022\020\n\014Category_DNE\020"
-    "\000\022\024\n\020Category_Invalid\020\001\022\024\n\020Category_Unkn"
-    "own\020\002\022\t\n\005Model\020\003\022\t\n\005Query\020\004\022\010\n\004Task\020\005\022\n\n"
-    "\006Action\020\006\022\010\n\004Part\020\007\022\010\n\004Rate\020\010\022\016\n\nTimeSer"
-    "ies\020\t\022\016\n\nSimulation\020\n\022\014\n\010Variable\020\013*\335\001\n\020"
-    "SectionType_Enum\022\017\n\013Section_DNE\020\000\022\023\n\017Sec"
-    "tion_Invalid\020\001\022\023\n\017Section_Unknown\020\002\022\006\n\002I"
-    "s\020\003\022\007\n\003Has\020\004\022\010\n\004Does\020\005\022\022\n\016Initialization"
-    "\020\006\022\010\n\004Time\020\007\022\017\n\013Termination\020\010\022\010\n\004Data\020\t\022"
-    "\t\n\005Knows\020\n\022\t\n\005Hides\020\013\022\t\n\005Space\020\014\022\016\n\nSimp"
-    "lified\020\r\022\t\n\005Tests\020\016*\367\002\n\022FieldCategory_En"
-    "um\022\r\n\tField_DNE\020\000\022\013\n\007Invalid\020\001\022\013\n\007Unknow"
-    "n\020\002\022\014\n\010Identity\020\003\022\010\n\004Info\020\004\022\010\n\004Bool\020\005\022\010\n"
-    "\004Enum\020\006\022\t\n\005Int32\020\007\022\t\n\005Int64\020\010\022\013\n\007Float64"
-    "\020\t\022\n\n\006String\020\n\022\016\n\nIdentifier\020\013\022\r\n\tAlgori"
-    "thm\020\014\022\014\n\010Function\020\r\022\016\n\nExpression\020\016\022\014\n\010E"
-    "quation\020\017\022\r\n\tConnector\020\020\022\021\n\rFileReferenc"
-    "e\020\021\022\027\n\023ItemCopyDefinedHere\020\022\022\034\n\030ItemCopy"
-    "DefinedElsewhere\020\023\022\021\n\rItemReference\020\024\022\026\n"
-    "\022PartTransformation\020\025\022\016\n\nPopulation\020\026*\266\001"
-    "\n\034Error_ComputationMethod_Enum\022\024\n\020Error_"
-    "Method_DNE\020\000\022\021\n\rError_Invalid\020\001\022\021\n\rError"
-    "_Unknown\020\002\022\021\n\rErrorRelative\020\003\022\021\n\rErrorAb"
-    "solute\020\004\022\024\n\020ErrorOfMagnitude\020\005\022\036\n\032ErrorM"
-    "ixedRelativeAbsolute\020\006*1\n\rCopyMode_Enum\022"
-    "\023\n\017CopyModeUnknown\020\000\022\013\n\007Default\020\001", 2713);
+    "_ID\030\003 \001(\t\"\325\006\n\016BEST_Name_Type\022\020\n\010Local_ID"
+    "\030\001 \001(\004\022\021\n\tMemory_ID\030\002 \001(\004\022\021\n\tGlobal_ID\030\003"
+    " \001(\t\022\027\n\017QuestRunMemo_ID\030\004 \001(\t\022\030\n\020QuestRu"
+    "nFinal_ID\030\005 \001(\004\022\035\n\025FileContentElement_ID"
+    "\030\006 \001(\004\022 \n\030MemoryFlexiIndexFragment\030\007 \001(\t"
+    "\022 \n\030MemoryFlexiIndexComplete\030\010 \001(\t\022\032\n\022Me"
+    "moryPathFragment\030\t \001(\t\022\032\n\022MemoryPathComp"
+    "lete\030\n \001(\t\022J\n\005Brief\030\013 \001(\0132;.Evolvix.Inte"
+    "rnal_Rep.Protobuf.BEST_Name_Basic_Synony"
+    "m_List\022M\n\010Explicit\030\014 \001(\0132;.Evolvix.Inter"
+    "nal_Rep.Protobuf.BEST_Name_Basic_Synonym"
+    "_List\022P\n\013Summarizing\030\r \001(\0132;.Evolvix.Int"
+    "ernal_Rep.Protobuf.BEST_Name_Basic_Synon"
+    "ym_List\022N\n\tTechnical\030\016 \001(\0132;.Evolvix.Int"
+    "ernal_Rep.Protobuf.BEST_Name_Basic_Synon"
+    "ym_List\022Q\n\014Other_Format\030\017 \003(\0132;.Evolvix."
+    "Internal_Rep.Protobuf.BEST_Name_Basic_Sy"
+    "nonym_List\022R\n\rOther_Dialect\030\020 \003(\0132;.Evol"
+    "vix.Internal_Rep.Protobuf.BEST_Name_Basi"
+    "c_Synonym_List\022Y\n\024Other_MachinePersona\030\021"
+    " \003(\0132;.Evolvix.Internal_Rep.Protobuf.BES"
+    "T_Name_Basic_Synonym_List\"{\n\034BEST_Name_B"
+    "asic_Synonym_List\022\021\n\tPreferred\030\001 \001(\t\022\017\n\007"
+    "Synonym\030\002 \003(\t\022\016\n\006Format\030\003 \001(\t\022\017\n\007Dialect"
+    "\030\004 \001(\t\022\026\n\016MachinePersona\030\005 \001(\t\"B\n\034BEST_N"
+    "ame_Synonym_List_Brief\022\021\n\tPreferred\030\001 \001("
+    "\t\022\017\n\007Synonym\030\002 \003(\t\"\255\001\n\rString_Source\022F\n\020"
+    "Value_ParseStart\030\001 \001(\0132,.Evolvix.Interna"
+    "l_Rep.Protobuf.ParseLocation\022\024\n\014Value_Pa"
+    "rsed\030\002 \001(\t\022\'\n\037Value_Transformation_Event"
+    "_Info\030\003 \003(\t\022\025\n\rValue_Current\030\004 \001(\t\"\261\001\n\021I"
+    "dentifier_Source\022F\n\020Value_ParseStart\030\001 \001"
+    "(\0132,.Evolvix.Internal_Rep.Protobuf.Parse"
+    "Location\022\024\n\014Value_Parsed\030\002 \001(\t\022\'\n\037Value_"
+    "Transformation_Event_Info\030\003 \003(\t\022\025\n\rValue"
+    "_Current\030\004 \001(\t\"\255\001\n\rNumber_Source\022F\n\020Valu"
+    "e_ParseStart\030\001 \001(\0132,.Evolvix.Internal_Re"
+    "p.Protobuf.ParseLocation\022\024\n\014Value_Parsed"
+    "\030\002 \001(\t\022\'\n\037Value_Transformation_Event_Inf"
+    "o\030\003 \003(\t\022\025\n\rValue_Current\030\004 \001(\t\"\247\004\n\025Error"
+    "Tolerance_Source\022E\n\017CopyMode_Source\030\001 \001("
+    "\0132,.Evolvix.Internal_Rep.Protobuf.String"
+    "_Source\022>\n\010CopyMode\030\002 \001(\0162,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.CopyMode_Enum\022T\n\036Error"
+    "_ComputationMethod_Source\030\003 \001(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\022_\n"
+    "\032Error_ComputationMethod_ID\030\004 \001(\0162;.Evol"
+    "vix.Internal_Rep.Protobuf.Error_Computat"
+    "ionMethod_Enum\022L\n\026Error_Tolerance_Source"
+    "\030\005 \001(\0132,.Evolvix.Internal_Rep.Protobuf.S"
+    "tring_Source\022\027\n\017Error_Tolerance\030\006 \001(\001\022N\n"
+    "\030Error_Tolerance_2_Source\030\007 \001(\0132,.Evolvi"
+    "x.Internal_Rep.Protobuf.String_Source\022\031\n"
+    "\021Error_Tolerance_2\030\010 \001(\001\"\345\001\n\016ErrorTolera"
+    "nce\022>\n\010CopyMode\030\002 \001(\0162,.Evolvix.Internal"
+    "_Rep.Protobuf.CopyMode_Enum\022_\n\032Error_Com"
+    "putationMethod_ID\030\004 \001(\0162;.Evolvix.Intern"
+    "al_Rep.Protobuf.Error_ComputationMethod_"
+    "Enum\022\027\n\017Error_Tolerance\030\006 \001(\001\022\031\n\021Error_T"
+    "olerance_2\030\010 \001(\001\"\227\001\n\021Expression_Source\022\024"
+    "\n\014Value_Parsed\030\001 \001(\t\022\r\n\005Value\030\002 \001(\t\022F\n\020V"
+    "alue_ParseStart\030\003 \001(\0132,.Evolvix.Internal"
+    "_Rep.Protobuf.ParseLocation\022\025\n\rValue_Pre"
+    "view\030\004 \001(\001*\277\001\n\021ItemCategory_Enum\022\020\n\014Cate"
+    "gory_DNE\020\000\022\024\n\020Category_Invalid\020\001\022\024\n\020Cate"
+    "gory_Unknown\020\002\022\t\n\005Model\020\003\022\t\n\005Query\020\004\022\010\n\004"
+    "Task\020\005\022\n\n\006Action\020\006\022\010\n\004Part\020\007\022\010\n\004Rate\020\010\022\016"
+    "\n\nTimeSeries\020\t\022\016\n\nSimulation\020\n\022\014\n\010Variab"
+    "le\020\013*\335\001\n\020SectionType_Enum\022\017\n\013Section_DNE"
+    "\020\000\022\023\n\017Section_Invalid\020\001\022\023\n\017Section_Unkno"
+    "wn\020\002\022\006\n\002Is\020\003\022\007\n\003Has\020\004\022\010\n\004Does\020\005\022\022\n\016Initi"
+    "alization\020\006\022\010\n\004Time\020\007\022\017\n\013Termination\020\010\022\010"
+    "\n\004Data\020\t\022\t\n\005Knows\020\n\022\t\n\005Hides\020\013\022\t\n\005Space\020"
+    "\014\022\016\n\nSimplified\020\r\022\t\n\005Tests\020\016*\367\002\n\022FieldCa"
+    "tegory_Enum\022\r\n\tField_DNE\020\000\022\013\n\007Invalid\020\001\022"
+    "\013\n\007Unknown\020\002\022\014\n\010Identity\020\003\022\010\n\004Info\020\004\022\010\n\004"
+    "Bool\020\005\022\010\n\004Enum\020\006\022\t\n\005Int32\020\007\022\t\n\005Int64\020\010\022\013"
+    "\n\007Float64\020\t\022\n\n\006String\020\n\022\016\n\nIdentifier\020\013\022"
+    "\r\n\tAlgorithm\020\014\022\014\n\010Function\020\r\022\016\n\nExpressi"
+    "on\020\016\022\014\n\010Equation\020\017\022\r\n\tConnector\020\020\022\021\n\rFil"
+    "eReference\020\021\022\027\n\023ItemCopyDefinedHere\020\022\022\034\n"
+    "\030ItemCopyDefinedElsewhere\020\023\022\021\n\rItemRefer"
+    "ence\020\024\022\026\n\022PartTransformation\020\025\022\016\n\nPopula"
+    "tion\020\026*\266\001\n\034Error_ComputationMethod_Enum\022"
+    "\024\n\020Error_Method_DNE\020\000\022\021\n\rError_Invalid\020\001"
+    "\022\021\n\rError_Unknown\020\002\022\021\n\rErrorRelative\020\003\022\021"
+    "\n\rErrorAbsolute\020\004\022\024\n\020ErrorOfMagnitude\020\005\022"
+    "\036\n\032ErrorMixedRelativeAbsolute\020\006*1\n\rCopyM"
+    "ode_Enum\022\023\n\017CopyModeUnknown\020\000\022\013\n\007Default"
+    "\020\001", 3762);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Basic.proto", &protobuf_RegisterTypes);
   ParseLocation::default_instance_ = new ParseLocation();
   Item_ID_Core::default_instance_ = new Item_ID_Core();
+  BEST_Name_Type::default_instance_ = new BEST_Name_Type();
+  BEST_Name_Basic_Synonym_List::default_instance_ = new BEST_Name_Basic_Synonym_List();
+  BEST_Name_Synonym_List_Brief::default_instance_ = new BEST_Name_Synonym_List_Brief();
   String_Source::default_instance_ = new String_Source();
   Identifier_Source::default_instance_ = new Identifier_Source();
   Number_Source::default_instance_ = new Number_Source();
@@ -350,6 +467,9 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto() {
   Expression_Source::default_instance_ = new Expression_Source();
   ParseLocation::default_instance_->InitAsDefaultInstance();
   Item_ID_Core::default_instance_->InitAsDefaultInstance();
+  BEST_Name_Type::default_instance_->InitAsDefaultInstance();
+  BEST_Name_Basic_Synonym_List::default_instance_->InitAsDefaultInstance();
+  BEST_Name_Synonym_List_Brief::default_instance_->InitAsDefaultInstance();
   String_Source::default_instance_->InitAsDefaultInstance();
   Identifier_Source::default_instance_->InitAsDefaultInstance();
   Number_Source::default_instance_->InitAsDefaultInstance();
@@ -1129,6 +1249,1778 @@ void Item_ID_Core::Swap(Item_ID_Core* other) {
   ::google::protobuf::Metadata metadata;
   metadata.descriptor = Item_ID_Core_descriptor_;
   metadata.reflection = Item_ID_Core_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int BEST_Name_Type::kLocalIDFieldNumber;
+const int BEST_Name_Type::kMemoryIDFieldNumber;
+const int BEST_Name_Type::kGlobalIDFieldNumber;
+const int BEST_Name_Type::kQuestRunMemoIDFieldNumber;
+const int BEST_Name_Type::kQuestRunFinalIDFieldNumber;
+const int BEST_Name_Type::kFileContentElementIDFieldNumber;
+const int BEST_Name_Type::kMemoryFlexiIndexFragmentFieldNumber;
+const int BEST_Name_Type::kMemoryFlexiIndexCompleteFieldNumber;
+const int BEST_Name_Type::kMemoryPathFragmentFieldNumber;
+const int BEST_Name_Type::kMemoryPathCompleteFieldNumber;
+const int BEST_Name_Type::kBriefFieldNumber;
+const int BEST_Name_Type::kExplicitFieldNumber;
+const int BEST_Name_Type::kSummarizingFieldNumber;
+const int BEST_Name_Type::kTechnicalFieldNumber;
+const int BEST_Name_Type::kOtherFormatFieldNumber;
+const int BEST_Name_Type::kOtherDialectFieldNumber;
+const int BEST_Name_Type::kOtherMachinePersonaFieldNumber;
+#endif  // !_MSC_VER
+
+BEST_Name_Type::BEST_Name_Type()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+}
+
+void BEST_Name_Type::InitAsDefaultInstance() {
+  brief_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::default_instance());
+  explicit__ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::default_instance());
+  summarizing_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::default_instance());
+  technical_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::default_instance());
+}
+
+BEST_Name_Type::BEST_Name_Type(const BEST_Name_Type& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+}
+
+void BEST_Name_Type::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  local_id_ = GOOGLE_ULONGLONG(0);
+  memory_id_ = GOOGLE_ULONGLONG(0);
+  global_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  questrunmemo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  questrunfinal_id_ = GOOGLE_ULONGLONG(0);
+  filecontentelement_id_ = GOOGLE_ULONGLONG(0);
+  memoryflexiindexfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  memoryflexiindexcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  memorypathfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  memorypathcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  brief_ = NULL;
+  explicit__ = NULL;
+  summarizing_ = NULL;
+  technical_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+BEST_Name_Type::~BEST_Name_Type() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  SharedDtor();
+}
+
+void BEST_Name_Type::SharedDtor() {
+  if (global_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete global_id_;
+  }
+  if (questrunmemo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete questrunmemo_id_;
+  }
+  if (memoryflexiindexfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memoryflexiindexfragment_;
+  }
+  if (memoryflexiindexcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memoryflexiindexcomplete_;
+  }
+  if (memorypathfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memorypathfragment_;
+  }
+  if (memorypathcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memorypathcomplete_;
+  }
+  if (this != default_instance_) {
+    delete brief_;
+    delete explicit__;
+    delete summarizing_;
+    delete technical_;
+  }
+}
+
+void BEST_Name_Type::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* BEST_Name_Type::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return BEST_Name_Type_descriptor_;
+}
+
+const BEST_Name_Type& BEST_Name_Type::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  return *default_instance_;
+}
+
+BEST_Name_Type* BEST_Name_Type::default_instance_ = NULL;
+
+BEST_Name_Type* BEST_Name_Type::New() const {
+  return new BEST_Name_Type;
+}
+
+void BEST_Name_Type::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<BEST_Name_Type*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(local_id_, memory_id_);
+    ZR_(questrunfinal_id_, filecontentelement_id_);
+    if (has_global_id()) {
+      if (global_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        global_id_->clear();
+      }
+    }
+    if (has_questrunmemo_id()) {
+      if (questrunmemo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        questrunmemo_id_->clear();
+      }
+    }
+    if (has_memoryflexiindexfragment()) {
+      if (memoryflexiindexfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        memoryflexiindexfragment_->clear();
+      }
+    }
+    if (has_memoryflexiindexcomplete()) {
+      if (memoryflexiindexcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        memoryflexiindexcomplete_->clear();
+      }
+    }
+  }
+  if (_has_bits_[8 / 32] & 16128) {
+    if (has_memorypathfragment()) {
+      if (memorypathfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        memorypathfragment_->clear();
+      }
+    }
+    if (has_memorypathcomplete()) {
+      if (memorypathcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        memorypathcomplete_->clear();
+      }
+    }
+    if (has_brief()) {
+      if (brief_ != NULL) brief_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+    }
+    if (has_explicit_()) {
+      if (explicit__ != NULL) explicit__->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+    }
+    if (has_summarizing()) {
+      if (summarizing_ != NULL) summarizing_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+    }
+    if (has_technical()) {
+      if (technical_ != NULL) technical_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  other_format_.Clear();
+  other_dialect_.Clear();
+  other_machinepersona_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool BEST_Name_Type::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional uint64 Local_ID = 1;
+      case 1: {
+        if (tag == 8) {
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &local_id_)));
+          set_has_local_id();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_Memory_ID;
+        break;
+      }
+
+      // optional uint64 Memory_ID = 2;
+      case 2: {
+        if (tag == 16) {
+         parse_Memory_ID:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &memory_id_)));
+          set_has_memory_id();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_Global_ID;
+        break;
+      }
+
+      // optional string Global_ID = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_Global_ID:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_global_id()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->global_id().data(), this->global_id().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "global_id");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_QuestRunMemo_ID;
+        break;
+      }
+
+      // optional string QuestRunMemo_ID = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_QuestRunMemo_ID:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_questrunmemo_id()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->questrunmemo_id().data(), this->questrunmemo_id().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "questrunmemo_id");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(40)) goto parse_QuestRunFinal_ID;
+        break;
+      }
+
+      // optional uint64 QuestRunFinal_ID = 5;
+      case 5: {
+        if (tag == 40) {
+         parse_QuestRunFinal_ID:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &questrunfinal_id_)));
+          set_has_questrunfinal_id();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(48)) goto parse_FileContentElement_ID;
+        break;
+      }
+
+      // optional uint64 FileContentElement_ID = 6;
+      case 6: {
+        if (tag == 48) {
+         parse_FileContentElement_ID:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &filecontentelement_id_)));
+          set_has_filecontentelement_id();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_MemoryFlexiIndexFragment;
+        break;
+      }
+
+      // optional string MemoryFlexiIndexFragment = 7;
+      case 7: {
+        if (tag == 58) {
+         parse_MemoryFlexiIndexFragment:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_memoryflexiindexfragment()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->memoryflexiindexfragment().data(), this->memoryflexiindexfragment().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "memoryflexiindexfragment");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(66)) goto parse_MemoryFlexiIndexComplete;
+        break;
+      }
+
+      // optional string MemoryFlexiIndexComplete = 8;
+      case 8: {
+        if (tag == 66) {
+         parse_MemoryFlexiIndexComplete:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_memoryflexiindexcomplete()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->memoryflexiindexcomplete().data(), this->memoryflexiindexcomplete().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "memoryflexiindexcomplete");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(74)) goto parse_MemoryPathFragment;
+        break;
+      }
+
+      // optional string MemoryPathFragment = 9;
+      case 9: {
+        if (tag == 74) {
+         parse_MemoryPathFragment:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_memorypathfragment()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->memorypathfragment().data(), this->memorypathfragment().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "memorypathfragment");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_MemoryPathComplete;
+        break;
+      }
+
+      // optional string MemoryPathComplete = 10;
+      case 10: {
+        if (tag == 82) {
+         parse_MemoryPathComplete:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_memorypathcomplete()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->memorypathcomplete().data(), this->memorypathcomplete().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "memorypathcomplete");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(90)) goto parse_Brief;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+      case 11: {
+        if (tag == 90) {
+         parse_Brief:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_brief()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(98)) goto parse_Explicit;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+      case 12: {
+        if (tag == 98) {
+         parse_Explicit:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_explicit_()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(106)) goto parse_Summarizing;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+      case 13: {
+        if (tag == 106) {
+         parse_Summarizing:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_summarizing()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(114)) goto parse_Technical;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+      case 14: {
+        if (tag == 114) {
+         parse_Technical:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_technical()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(122)) goto parse_Other_Format;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+      case 15: {
+        if (tag == 122) {
+         parse_Other_Format:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_other_format()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(122)) goto parse_Other_Format;
+        if (input->ExpectTag(130)) goto parse_Other_Dialect;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+      case 16: {
+        if (tag == 130) {
+         parse_Other_Dialect:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_other_dialect()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(130)) goto parse_Other_Dialect;
+        if (input->ExpectTag(138)) goto parse_Other_MachinePersona;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+      case 17: {
+        if (tag == 138) {
+         parse_Other_MachinePersona:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_other_machinepersona()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(138)) goto parse_Other_MachinePersona;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  return false;
+#undef DO_
+}
+
+void BEST_Name_Type::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  // optional uint64 Local_ID = 1;
+  if (has_local_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(1, this->local_id(), output);
+  }
+
+  // optional uint64 Memory_ID = 2;
+  if (has_memory_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(2, this->memory_id(), output);
+  }
+
+  // optional string Global_ID = 3;
+  if (has_global_id()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->global_id().data(), this->global_id().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "global_id");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->global_id(), output);
+  }
+
+  // optional string QuestRunMemo_ID = 4;
+  if (has_questrunmemo_id()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->questrunmemo_id().data(), this->questrunmemo_id().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "questrunmemo_id");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      4, this->questrunmemo_id(), output);
+  }
+
+  // optional uint64 QuestRunFinal_ID = 5;
+  if (has_questrunfinal_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(5, this->questrunfinal_id(), output);
+  }
+
+  // optional uint64 FileContentElement_ID = 6;
+  if (has_filecontentelement_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(6, this->filecontentelement_id(), output);
+  }
+
+  // optional string MemoryFlexiIndexFragment = 7;
+  if (has_memoryflexiindexfragment()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memoryflexiindexfragment().data(), this->memoryflexiindexfragment().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memoryflexiindexfragment");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      7, this->memoryflexiindexfragment(), output);
+  }
+
+  // optional string MemoryFlexiIndexComplete = 8;
+  if (has_memoryflexiindexcomplete()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memoryflexiindexcomplete().data(), this->memoryflexiindexcomplete().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memoryflexiindexcomplete");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      8, this->memoryflexiindexcomplete(), output);
+  }
+
+  // optional string MemoryPathFragment = 9;
+  if (has_memorypathfragment()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memorypathfragment().data(), this->memorypathfragment().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memorypathfragment");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      9, this->memorypathfragment(), output);
+  }
+
+  // optional string MemoryPathComplete = 10;
+  if (has_memorypathcomplete()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memorypathcomplete().data(), this->memorypathcomplete().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memorypathcomplete");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      10, this->memorypathcomplete(), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+  if (has_brief()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      11, this->brief(), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+  if (has_explicit_()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      12, this->explicit_(), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+  if (has_summarizing()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      13, this->summarizing(), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+  if (has_technical()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      14, this->technical(), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+  for (int i = 0; i < this->other_format_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      15, this->other_format(i), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+  for (int i = 0; i < this->other_dialect_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      16, this->other_dialect(i), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+  for (int i = 0; i < this->other_machinepersona_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      17, this->other_machinepersona(i), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+}
+
+::google::protobuf::uint8* BEST_Name_Type::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  // optional uint64 Local_ID = 1;
+  if (has_local_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->local_id(), target);
+  }
+
+  // optional uint64 Memory_ID = 2;
+  if (has_memory_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(2, this->memory_id(), target);
+  }
+
+  // optional string Global_ID = 3;
+  if (has_global_id()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->global_id().data(), this->global_id().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "global_id");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        3, this->global_id(), target);
+  }
+
+  // optional string QuestRunMemo_ID = 4;
+  if (has_questrunmemo_id()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->questrunmemo_id().data(), this->questrunmemo_id().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "questrunmemo_id");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->questrunmemo_id(), target);
+  }
+
+  // optional uint64 QuestRunFinal_ID = 5;
+  if (has_questrunfinal_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(5, this->questrunfinal_id(), target);
+  }
+
+  // optional uint64 FileContentElement_ID = 6;
+  if (has_filecontentelement_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(6, this->filecontentelement_id(), target);
+  }
+
+  // optional string MemoryFlexiIndexFragment = 7;
+  if (has_memoryflexiindexfragment()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memoryflexiindexfragment().data(), this->memoryflexiindexfragment().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memoryflexiindexfragment");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        7, this->memoryflexiindexfragment(), target);
+  }
+
+  // optional string MemoryFlexiIndexComplete = 8;
+  if (has_memoryflexiindexcomplete()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memoryflexiindexcomplete().data(), this->memoryflexiindexcomplete().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memoryflexiindexcomplete");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        8, this->memoryflexiindexcomplete(), target);
+  }
+
+  // optional string MemoryPathFragment = 9;
+  if (has_memorypathfragment()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memorypathfragment().data(), this->memorypathfragment().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memorypathfragment");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        9, this->memorypathfragment(), target);
+  }
+
+  // optional string MemoryPathComplete = 10;
+  if (has_memorypathcomplete()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->memorypathcomplete().data(), this->memorypathcomplete().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "memorypathcomplete");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        10, this->memorypathcomplete(), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+  if (has_brief()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        11, this->brief(), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+  if (has_explicit_()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        12, this->explicit_(), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+  if (has_summarizing()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        13, this->summarizing(), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+  if (has_technical()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        14, this->technical(), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+  for (int i = 0; i < this->other_format_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        15, this->other_format(i), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+  for (int i = 0; i < this->other_dialect_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        16, this->other_dialect(i), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+  for (int i = 0; i < this->other_machinepersona_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        17, this->other_machinepersona(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+  return target;
+}
+
+int BEST_Name_Type::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 Local_ID = 1;
+    if (has_local_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->local_id());
+    }
+
+    // optional uint64 Memory_ID = 2;
+    if (has_memory_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->memory_id());
+    }
+
+    // optional string Global_ID = 3;
+    if (has_global_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->global_id());
+    }
+
+    // optional string QuestRunMemo_ID = 4;
+    if (has_questrunmemo_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->questrunmemo_id());
+    }
+
+    // optional uint64 QuestRunFinal_ID = 5;
+    if (has_questrunfinal_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->questrunfinal_id());
+    }
+
+    // optional uint64 FileContentElement_ID = 6;
+    if (has_filecontentelement_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->filecontentelement_id());
+    }
+
+    // optional string MemoryFlexiIndexFragment = 7;
+    if (has_memoryflexiindexfragment()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->memoryflexiindexfragment());
+    }
+
+    // optional string MemoryFlexiIndexComplete = 8;
+    if (has_memoryflexiindexcomplete()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->memoryflexiindexcomplete());
+    }
+
+  }
+  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    // optional string MemoryPathFragment = 9;
+    if (has_memorypathfragment()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->memorypathfragment());
+    }
+
+    // optional string MemoryPathComplete = 10;
+    if (has_memorypathcomplete()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->memorypathcomplete());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+    if (has_brief()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->brief());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+    if (has_explicit_()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->explicit_());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+    if (has_summarizing()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->summarizing());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+    if (has_technical()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->technical());
+    }
+
+  }
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+  total_size += 1 * this->other_format_size();
+  for (int i = 0; i < this->other_format_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->other_format(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+  total_size += 2 * this->other_dialect_size();
+  for (int i = 0; i < this->other_dialect_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->other_dialect(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+  total_size += 2 * this->other_machinepersona_size();
+  for (int i = 0; i < this->other_machinepersona_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->other_machinepersona(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void BEST_Name_Type::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const BEST_Name_Type* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const BEST_Name_Type*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void BEST_Name_Type::MergeFrom(const BEST_Name_Type& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  other_format_.MergeFrom(from.other_format_);
+  other_dialect_.MergeFrom(from.other_dialect_);
+  other_machinepersona_.MergeFrom(from.other_machinepersona_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_local_id()) {
+      set_local_id(from.local_id());
+    }
+    if (from.has_memory_id()) {
+      set_memory_id(from.memory_id());
+    }
+    if (from.has_global_id()) {
+      set_global_id(from.global_id());
+    }
+    if (from.has_questrunmemo_id()) {
+      set_questrunmemo_id(from.questrunmemo_id());
+    }
+    if (from.has_questrunfinal_id()) {
+      set_questrunfinal_id(from.questrunfinal_id());
+    }
+    if (from.has_filecontentelement_id()) {
+      set_filecontentelement_id(from.filecontentelement_id());
+    }
+    if (from.has_memoryflexiindexfragment()) {
+      set_memoryflexiindexfragment(from.memoryflexiindexfragment());
+    }
+    if (from.has_memoryflexiindexcomplete()) {
+      set_memoryflexiindexcomplete(from.memoryflexiindexcomplete());
+    }
+  }
+  if (from._has_bits_[8 / 32] & (0xffu << (8 % 32))) {
+    if (from.has_memorypathfragment()) {
+      set_memorypathfragment(from.memorypathfragment());
+    }
+    if (from.has_memorypathcomplete()) {
+      set_memorypathcomplete(from.memorypathcomplete());
+    }
+    if (from.has_brief()) {
+      mutable_brief()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::MergeFrom(from.brief());
+    }
+    if (from.has_explicit_()) {
+      mutable_explicit_()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::MergeFrom(from.explicit_());
+    }
+    if (from.has_summarizing()) {
+      mutable_summarizing()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::MergeFrom(from.summarizing());
+    }
+    if (from.has_technical()) {
+      mutable_technical()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::MergeFrom(from.technical());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void BEST_Name_Type::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void BEST_Name_Type::CopyFrom(const BEST_Name_Type& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BEST_Name_Type::IsInitialized() const {
+
+  return true;
+}
+
+void BEST_Name_Type::Swap(BEST_Name_Type* other) {
+  if (other != this) {
+    std::swap(local_id_, other->local_id_);
+    std::swap(memory_id_, other->memory_id_);
+    std::swap(global_id_, other->global_id_);
+    std::swap(questrunmemo_id_, other->questrunmemo_id_);
+    std::swap(questrunfinal_id_, other->questrunfinal_id_);
+    std::swap(filecontentelement_id_, other->filecontentelement_id_);
+    std::swap(memoryflexiindexfragment_, other->memoryflexiindexfragment_);
+    std::swap(memoryflexiindexcomplete_, other->memoryflexiindexcomplete_);
+    std::swap(memorypathfragment_, other->memorypathfragment_);
+    std::swap(memorypathcomplete_, other->memorypathcomplete_);
+    std::swap(brief_, other->brief_);
+    std::swap(explicit__, other->explicit__);
+    std::swap(summarizing_, other->summarizing_);
+    std::swap(technical_, other->technical_);
+    other_format_.Swap(&other->other_format_);
+    other_dialect_.Swap(&other->other_dialect_);
+    other_machinepersona_.Swap(&other->other_machinepersona_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata BEST_Name_Type::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = BEST_Name_Type_descriptor_;
+  metadata.reflection = BEST_Name_Type_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int BEST_Name_Basic_Synonym_List::kPreferredFieldNumber;
+const int BEST_Name_Basic_Synonym_List::kSynonymFieldNumber;
+const int BEST_Name_Basic_Synonym_List::kFormatFieldNumber;
+const int BEST_Name_Basic_Synonym_List::kDialectFieldNumber;
+const int BEST_Name_Basic_Synonym_List::kMachinePersonaFieldNumber;
+#endif  // !_MSC_VER
+
+BEST_Name_Basic_Synonym_List::BEST_Name_Basic_Synonym_List()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+}
+
+void BEST_Name_Basic_Synonym_List::InitAsDefaultInstance() {
+}
+
+BEST_Name_Basic_Synonym_List::BEST_Name_Basic_Synonym_List(const BEST_Name_Basic_Synonym_List& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+}
+
+void BEST_Name_Basic_Synonym_List::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  format_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  dialect_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  machinepersona_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+BEST_Name_Basic_Synonym_List::~BEST_Name_Basic_Synonym_List() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  SharedDtor();
+}
+
+void BEST_Name_Basic_Synonym_List::SharedDtor() {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete preferred_;
+  }
+  if (format_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete format_;
+  }
+  if (dialect_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete dialect_;
+  }
+  if (machinepersona_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete machinepersona_;
+  }
+  if (this != default_instance_) {
+  }
+}
+
+void BEST_Name_Basic_Synonym_List::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* BEST_Name_Basic_Synonym_List::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return BEST_Name_Basic_Synonym_List_descriptor_;
+}
+
+const BEST_Name_Basic_Synonym_List& BEST_Name_Basic_Synonym_List::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  return *default_instance_;
+}
+
+BEST_Name_Basic_Synonym_List* BEST_Name_Basic_Synonym_List::default_instance_ = NULL;
+
+BEST_Name_Basic_Synonym_List* BEST_Name_Basic_Synonym_List::New() const {
+  return new BEST_Name_Basic_Synonym_List;
+}
+
+void BEST_Name_Basic_Synonym_List::Clear() {
+  if (_has_bits_[0 / 32] & 29) {
+    if (has_preferred()) {
+      if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        preferred_->clear();
+      }
+    }
+    if (has_format()) {
+      if (format_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        format_->clear();
+      }
+    }
+    if (has_dialect()) {
+      if (dialect_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        dialect_->clear();
+      }
+    }
+    if (has_machinepersona()) {
+      if (machinepersona_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        machinepersona_->clear();
+      }
+    }
+  }
+  synonym_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool BEST_Name_Basic_Synonym_List::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string Preferred = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_preferred()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->preferred().data(), this->preferred().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "preferred");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_Synonym;
+        break;
+      }
+
+      // repeated string Synonym = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_Synonym:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_synonym()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->synonym(this->synonym_size() - 1).data(),
+            this->synonym(this->synonym_size() - 1).length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "synonym");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_Synonym;
+        if (input->ExpectTag(26)) goto parse_Format;
+        break;
+      }
+
+      // optional string Format = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_Format:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_format()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->format().data(), this->format().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "format");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_Dialect;
+        break;
+      }
+
+      // optional string Dialect = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_Dialect:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_dialect()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->dialect().data(), this->dialect().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "dialect");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_MachinePersona;
+        break;
+      }
+
+      // optional string MachinePersona = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_MachinePersona:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_machinepersona()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->machinepersona().data(), this->machinepersona().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "machinepersona");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  return false;
+#undef DO_
+}
+
+void BEST_Name_Basic_Synonym_List::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  // optional string Preferred = 1;
+  if (has_preferred()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->preferred().data(), this->preferred().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "preferred");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->preferred(), output);
+  }
+
+  // repeated string Synonym = 2;
+  for (int i = 0; i < this->synonym_size(); i++) {
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+    this->synonym(i).data(), this->synonym(i).length(),
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "synonym");
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      2, this->synonym(i), output);
+  }
+
+  // optional string Format = 3;
+  if (has_format()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->format().data(), this->format().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "format");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      3, this->format(), output);
+  }
+
+  // optional string Dialect = 4;
+  if (has_dialect()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->dialect().data(), this->dialect().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "dialect");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      4, this->dialect(), output);
+  }
+
+  // optional string MachinePersona = 5;
+  if (has_machinepersona()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->machinepersona().data(), this->machinepersona().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "machinepersona");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      5, this->machinepersona(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+}
+
+::google::protobuf::uint8* BEST_Name_Basic_Synonym_List::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  // optional string Preferred = 1;
+  if (has_preferred()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->preferred().data(), this->preferred().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "preferred");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->preferred(), target);
+  }
+
+  // repeated string Synonym = 2;
+  for (int i = 0; i < this->synonym_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->synonym(i).data(), this->synonym(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "synonym");
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(2, this->synonym(i), target);
+  }
+
+  // optional string Format = 3;
+  if (has_format()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->format().data(), this->format().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "format");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        3, this->format(), target);
+  }
+
+  // optional string Dialect = 4;
+  if (has_dialect()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->dialect().data(), this->dialect().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "dialect");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->dialect(), target);
+  }
+
+  // optional string MachinePersona = 5;
+  if (has_machinepersona()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->machinepersona().data(), this->machinepersona().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "machinepersona");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        5, this->machinepersona(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+  return target;
+}
+
+int BEST_Name_Basic_Synonym_List::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Preferred = 1;
+    if (has_preferred()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->preferred());
+    }
+
+    // optional string Format = 3;
+    if (has_format()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->format());
+    }
+
+    // optional string Dialect = 4;
+    if (has_dialect()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->dialect());
+    }
+
+    // optional string MachinePersona = 5;
+    if (has_machinepersona()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->machinepersona());
+    }
+
+  }
+  // repeated string Synonym = 2;
+  total_size += 1 * this->synonym_size();
+  for (int i = 0; i < this->synonym_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->synonym(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void BEST_Name_Basic_Synonym_List::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const BEST_Name_Basic_Synonym_List* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const BEST_Name_Basic_Synonym_List*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void BEST_Name_Basic_Synonym_List::MergeFrom(const BEST_Name_Basic_Synonym_List& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  synonym_.MergeFrom(from.synonym_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_preferred()) {
+      set_preferred(from.preferred());
+    }
+    if (from.has_format()) {
+      set_format(from.format());
+    }
+    if (from.has_dialect()) {
+      set_dialect(from.dialect());
+    }
+    if (from.has_machinepersona()) {
+      set_machinepersona(from.machinepersona());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void BEST_Name_Basic_Synonym_List::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void BEST_Name_Basic_Synonym_List::CopyFrom(const BEST_Name_Basic_Synonym_List& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BEST_Name_Basic_Synonym_List::IsInitialized() const {
+
+  return true;
+}
+
+void BEST_Name_Basic_Synonym_List::Swap(BEST_Name_Basic_Synonym_List* other) {
+  if (other != this) {
+    std::swap(preferred_, other->preferred_);
+    synonym_.Swap(&other->synonym_);
+    std::swap(format_, other->format_);
+    std::swap(dialect_, other->dialect_);
+    std::swap(machinepersona_, other->machinepersona_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata BEST_Name_Basic_Synonym_List::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = BEST_Name_Basic_Synonym_List_descriptor_;
+  metadata.reflection = BEST_Name_Basic_Synonym_List_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int BEST_Name_Synonym_List_Brief::kPreferredFieldNumber;
+const int BEST_Name_Synonym_List_Brief::kSynonymFieldNumber;
+#endif  // !_MSC_VER
+
+BEST_Name_Synonym_List_Brief::BEST_Name_Synonym_List_Brief()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+}
+
+void BEST_Name_Synonym_List_Brief::InitAsDefaultInstance() {
+}
+
+BEST_Name_Synonym_List_Brief::BEST_Name_Synonym_List_Brief(const BEST_Name_Synonym_List_Brief& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+}
+
+void BEST_Name_Synonym_List_Brief::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+BEST_Name_Synonym_List_Brief::~BEST_Name_Synonym_List_Brief() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  SharedDtor();
+}
+
+void BEST_Name_Synonym_List_Brief::SharedDtor() {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete preferred_;
+  }
+  if (this != default_instance_) {
+  }
+}
+
+void BEST_Name_Synonym_List_Brief::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* BEST_Name_Synonym_List_Brief::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return BEST_Name_Synonym_List_Brief_descriptor_;
+}
+
+const BEST_Name_Synonym_List_Brief& BEST_Name_Synonym_List_Brief::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  return *default_instance_;
+}
+
+BEST_Name_Synonym_List_Brief* BEST_Name_Synonym_List_Brief::default_instance_ = NULL;
+
+BEST_Name_Synonym_List_Brief* BEST_Name_Synonym_List_Brief::New() const {
+  return new BEST_Name_Synonym_List_Brief;
+}
+
+void BEST_Name_Synonym_List_Brief::Clear() {
+  if (has_preferred()) {
+    if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+      preferred_->clear();
+    }
+  }
+  synonym_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool BEST_Name_Synonym_List_Brief::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional string Preferred = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->mutable_preferred()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->preferred().data(), this->preferred().length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "preferred");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_Synonym;
+        break;
+      }
+
+      // repeated string Synonym = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_Synonym:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadString(
+                input, this->add_synonym()));
+          ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+            this->synonym(this->synonym_size() - 1).data(),
+            this->synonym(this->synonym_size() - 1).length(),
+            ::google::protobuf::internal::WireFormat::PARSE,
+            "synonym");
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_Synonym;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  return false;
+#undef DO_
+}
+
+void BEST_Name_Synonym_List_Brief::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  // optional string Preferred = 1;
+  if (has_preferred()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->preferred().data(), this->preferred().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "preferred");
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->preferred(), output);
+  }
+
+  // repeated string Synonym = 2;
+  for (int i = 0; i < this->synonym_size(); i++) {
+  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+    this->synonym(i).data(), this->synonym(i).length(),
+    ::google::protobuf::internal::WireFormat::SERIALIZE,
+    "synonym");
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      2, this->synonym(i), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+}
+
+::google::protobuf::uint8* BEST_Name_Synonym_List_Brief::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  // optional string Preferred = 1;
+  if (has_preferred()) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->preferred().data(), this->preferred().length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "preferred");
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->preferred(), target);
+  }
+
+  // repeated string Synonym = 2;
+  for (int i = 0; i < this->synonym_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->synonym(i).data(), this->synonym(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE,
+      "synonym");
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(2, this->synonym(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+  return target;
+}
+
+int BEST_Name_Synonym_List_Brief::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional string Preferred = 1;
+    if (has_preferred()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->preferred());
+    }
+
+  }
+  // repeated string Synonym = 2;
+  total_size += 1 * this->synonym_size();
+  for (int i = 0; i < this->synonym_size(); i++) {
+    total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+      this->synonym(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void BEST_Name_Synonym_List_Brief::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const BEST_Name_Synonym_List_Brief* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const BEST_Name_Synonym_List_Brief*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void BEST_Name_Synonym_List_Brief::MergeFrom(const BEST_Name_Synonym_List_Brief& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  synonym_.MergeFrom(from.synonym_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_preferred()) {
+      set_preferred(from.preferred());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void BEST_Name_Synonym_List_Brief::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void BEST_Name_Synonym_List_Brief::CopyFrom(const BEST_Name_Synonym_List_Brief& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool BEST_Name_Synonym_List_Brief::IsInitialized() const {
+
+  return true;
+}
+
+void BEST_Name_Synonym_List_Brief::Swap(BEST_Name_Synonym_List_Brief* other) {
+  if (other != this) {
+    std::swap(preferred_, other->preferred_);
+    synonym_.Swap(&other->synonym_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata BEST_Name_Synonym_List_Brief::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = BEST_Name_Synonym_List_Brief_descriptor_;
+  metadata.reflection = BEST_Name_Synonym_List_Brief_reflection_;
   return metadata;
 }
 

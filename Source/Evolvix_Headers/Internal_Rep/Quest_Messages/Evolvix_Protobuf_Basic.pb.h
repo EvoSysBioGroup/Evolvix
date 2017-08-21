@@ -38,6 +38,9 @@ void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fBasic_2eproto();
 
 class ParseLocation;
 class Item_ID_Core;
+class BEST_Name_Type;
+class BEST_Name_Basic_Synonym_List;
+class BEST_Name_Synonym_List_Brief;
 class String_Source;
 class Identifier_Source;
 class Number_Source;
@@ -391,6 +394,539 @@ class Item_ID_Core : public ::google::protobuf::Message {
 
   void InitAsDefaultInstance();
   static Item_ID_Core* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class BEST_Name_Type : public ::google::protobuf::Message {
+ public:
+  BEST_Name_Type();
+  virtual ~BEST_Name_Type();
+
+  BEST_Name_Type(const BEST_Name_Type& from);
+
+  inline BEST_Name_Type& operator=(const BEST_Name_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const BEST_Name_Type& default_instance();
+
+  void Swap(BEST_Name_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  BEST_Name_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const BEST_Name_Type& from);
+  void MergeFrom(const BEST_Name_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional uint64 Local_ID = 1;
+  inline bool has_local_id() const;
+  inline void clear_local_id();
+  static const int kLocalIDFieldNumber = 1;
+  inline ::google::protobuf::uint64 local_id() const;
+  inline void set_local_id(::google::protobuf::uint64 value);
+
+  // optional uint64 Memory_ID = 2;
+  inline bool has_memory_id() const;
+  inline void clear_memory_id();
+  static const int kMemoryIDFieldNumber = 2;
+  inline ::google::protobuf::uint64 memory_id() const;
+  inline void set_memory_id(::google::protobuf::uint64 value);
+
+  // optional string Global_ID = 3;
+  inline bool has_global_id() const;
+  inline void clear_global_id();
+  static const int kGlobalIDFieldNumber = 3;
+  inline const ::std::string& global_id() const;
+  inline void set_global_id(const ::std::string& value);
+  inline void set_global_id(const char* value);
+  inline void set_global_id(const char* value, size_t size);
+  inline ::std::string* mutable_global_id();
+  inline ::std::string* release_global_id();
+  inline void set_allocated_global_id(::std::string* global_id);
+
+  // optional string QuestRunMemo_ID = 4;
+  inline bool has_questrunmemo_id() const;
+  inline void clear_questrunmemo_id();
+  static const int kQuestRunMemoIDFieldNumber = 4;
+  inline const ::std::string& questrunmemo_id() const;
+  inline void set_questrunmemo_id(const ::std::string& value);
+  inline void set_questrunmemo_id(const char* value);
+  inline void set_questrunmemo_id(const char* value, size_t size);
+  inline ::std::string* mutable_questrunmemo_id();
+  inline ::std::string* release_questrunmemo_id();
+  inline void set_allocated_questrunmemo_id(::std::string* questrunmemo_id);
+
+  // optional uint64 QuestRunFinal_ID = 5;
+  inline bool has_questrunfinal_id() const;
+  inline void clear_questrunfinal_id();
+  static const int kQuestRunFinalIDFieldNumber = 5;
+  inline ::google::protobuf::uint64 questrunfinal_id() const;
+  inline void set_questrunfinal_id(::google::protobuf::uint64 value);
+
+  // optional uint64 FileContentElement_ID = 6;
+  inline bool has_filecontentelement_id() const;
+  inline void clear_filecontentelement_id();
+  static const int kFileContentElementIDFieldNumber = 6;
+  inline ::google::protobuf::uint64 filecontentelement_id() const;
+  inline void set_filecontentelement_id(::google::protobuf::uint64 value);
+
+  // optional string MemoryFlexiIndexFragment = 7;
+  inline bool has_memoryflexiindexfragment() const;
+  inline void clear_memoryflexiindexfragment();
+  static const int kMemoryFlexiIndexFragmentFieldNumber = 7;
+  inline const ::std::string& memoryflexiindexfragment() const;
+  inline void set_memoryflexiindexfragment(const ::std::string& value);
+  inline void set_memoryflexiindexfragment(const char* value);
+  inline void set_memoryflexiindexfragment(const char* value, size_t size);
+  inline ::std::string* mutable_memoryflexiindexfragment();
+  inline ::std::string* release_memoryflexiindexfragment();
+  inline void set_allocated_memoryflexiindexfragment(::std::string* memoryflexiindexfragment);
+
+  // optional string MemoryFlexiIndexComplete = 8;
+  inline bool has_memoryflexiindexcomplete() const;
+  inline void clear_memoryflexiindexcomplete();
+  static const int kMemoryFlexiIndexCompleteFieldNumber = 8;
+  inline const ::std::string& memoryflexiindexcomplete() const;
+  inline void set_memoryflexiindexcomplete(const ::std::string& value);
+  inline void set_memoryflexiindexcomplete(const char* value);
+  inline void set_memoryflexiindexcomplete(const char* value, size_t size);
+  inline ::std::string* mutable_memoryflexiindexcomplete();
+  inline ::std::string* release_memoryflexiindexcomplete();
+  inline void set_allocated_memoryflexiindexcomplete(::std::string* memoryflexiindexcomplete);
+
+  // optional string MemoryPathFragment = 9;
+  inline bool has_memorypathfragment() const;
+  inline void clear_memorypathfragment();
+  static const int kMemoryPathFragmentFieldNumber = 9;
+  inline const ::std::string& memorypathfragment() const;
+  inline void set_memorypathfragment(const ::std::string& value);
+  inline void set_memorypathfragment(const char* value);
+  inline void set_memorypathfragment(const char* value, size_t size);
+  inline ::std::string* mutable_memorypathfragment();
+  inline ::std::string* release_memorypathfragment();
+  inline void set_allocated_memorypathfragment(::std::string* memorypathfragment);
+
+  // optional string MemoryPathComplete = 10;
+  inline bool has_memorypathcomplete() const;
+  inline void clear_memorypathcomplete();
+  static const int kMemoryPathCompleteFieldNumber = 10;
+  inline const ::std::string& memorypathcomplete() const;
+  inline void set_memorypathcomplete(const ::std::string& value);
+  inline void set_memorypathcomplete(const char* value);
+  inline void set_memorypathcomplete(const char* value, size_t size);
+  inline ::std::string* mutable_memorypathcomplete();
+  inline ::std::string* release_memorypathcomplete();
+  inline void set_allocated_memorypathcomplete(::std::string* memorypathcomplete);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+  inline bool has_brief() const;
+  inline void clear_brief();
+  static const int kBriefFieldNumber = 11;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& brief() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_brief();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* release_brief();
+  inline void set_allocated_brief(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* brief);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+  inline bool has_explicit_() const;
+  inline void clear_explicit_();
+  static const int kExplicitFieldNumber = 12;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& explicit_() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_explicit_();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* release_explicit_();
+  inline void set_allocated_explicit_(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* explicit_);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+  inline bool has_summarizing() const;
+  inline void clear_summarizing();
+  static const int kSummarizingFieldNumber = 13;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& summarizing() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_summarizing();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* release_summarizing();
+  inline void set_allocated_summarizing(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* summarizing);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+  inline bool has_technical() const;
+  inline void clear_technical();
+  static const int kTechnicalFieldNumber = 14;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& technical() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_technical();
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* release_technical();
+  inline void set_allocated_technical(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* technical);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+  inline int other_format_size() const;
+  inline void clear_other_format();
+  static const int kOtherFormatFieldNumber = 15;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& other_format(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_other_format(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* add_other_format();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+      other_format() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+      mutable_other_format();
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+  inline int other_dialect_size() const;
+  inline void clear_other_dialect();
+  static const int kOtherDialectFieldNumber = 16;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& other_dialect(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_other_dialect(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* add_other_dialect();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+      other_dialect() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+      mutable_other_dialect();
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+  inline int other_machinepersona_size() const;
+  inline void clear_other_machinepersona();
+  static const int kOtherMachinePersonaFieldNumber = 17;
+  inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& other_machinepersona(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* mutable_other_machinepersona(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* add_other_machinepersona();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+      other_machinepersona() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+      mutable_other_machinepersona();
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type)
+ private:
+  inline void set_has_local_id();
+  inline void clear_has_local_id();
+  inline void set_has_memory_id();
+  inline void clear_has_memory_id();
+  inline void set_has_global_id();
+  inline void clear_has_global_id();
+  inline void set_has_questrunmemo_id();
+  inline void clear_has_questrunmemo_id();
+  inline void set_has_questrunfinal_id();
+  inline void clear_has_questrunfinal_id();
+  inline void set_has_filecontentelement_id();
+  inline void clear_has_filecontentelement_id();
+  inline void set_has_memoryflexiindexfragment();
+  inline void clear_has_memoryflexiindexfragment();
+  inline void set_has_memoryflexiindexcomplete();
+  inline void clear_has_memoryflexiindexcomplete();
+  inline void set_has_memorypathfragment();
+  inline void clear_has_memorypathfragment();
+  inline void set_has_memorypathcomplete();
+  inline void clear_has_memorypathcomplete();
+  inline void set_has_brief();
+  inline void clear_has_brief();
+  inline void set_has_explicit_();
+  inline void clear_has_explicit_();
+  inline void set_has_summarizing();
+  inline void clear_has_summarizing();
+  inline void set_has_technical();
+  inline void clear_has_technical();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::google::protobuf::uint64 local_id_;
+  ::google::protobuf::uint64 memory_id_;
+  ::std::string* global_id_;
+  ::std::string* questrunmemo_id_;
+  ::google::protobuf::uint64 questrunfinal_id_;
+  ::google::protobuf::uint64 filecontentelement_id_;
+  ::std::string* memoryflexiindexfragment_;
+  ::std::string* memoryflexiindexcomplete_;
+  ::std::string* memorypathfragment_;
+  ::std::string* memorypathcomplete_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* brief_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* explicit__;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* summarizing_;
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* technical_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List > other_format_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List > other_dialect_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List > other_machinepersona_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fBasic_2eproto();
+
+  void InitAsDefaultInstance();
+  static BEST_Name_Type* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class BEST_Name_Basic_Synonym_List : public ::google::protobuf::Message {
+ public:
+  BEST_Name_Basic_Synonym_List();
+  virtual ~BEST_Name_Basic_Synonym_List();
+
+  BEST_Name_Basic_Synonym_List(const BEST_Name_Basic_Synonym_List& from);
+
+  inline BEST_Name_Basic_Synonym_List& operator=(const BEST_Name_Basic_Synonym_List& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const BEST_Name_Basic_Synonym_List& default_instance();
+
+  void Swap(BEST_Name_Basic_Synonym_List* other);
+
+  // implements Message ----------------------------------------------
+
+  BEST_Name_Basic_Synonym_List* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const BEST_Name_Basic_Synonym_List& from);
+  void MergeFrom(const BEST_Name_Basic_Synonym_List& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string Preferred = 1;
+  inline bool has_preferred() const;
+  inline void clear_preferred();
+  static const int kPreferredFieldNumber = 1;
+  inline const ::std::string& preferred() const;
+  inline void set_preferred(const ::std::string& value);
+  inline void set_preferred(const char* value);
+  inline void set_preferred(const char* value, size_t size);
+  inline ::std::string* mutable_preferred();
+  inline ::std::string* release_preferred();
+  inline void set_allocated_preferred(::std::string* preferred);
+
+  // repeated string Synonym = 2;
+  inline int synonym_size() const;
+  inline void clear_synonym();
+  static const int kSynonymFieldNumber = 2;
+  inline const ::std::string& synonym(int index) const;
+  inline ::std::string* mutable_synonym(int index);
+  inline void set_synonym(int index, const ::std::string& value);
+  inline void set_synonym(int index, const char* value);
+  inline void set_synonym(int index, const char* value, size_t size);
+  inline ::std::string* add_synonym();
+  inline void add_synonym(const ::std::string& value);
+  inline void add_synonym(const char* value);
+  inline void add_synonym(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& synonym() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_synonym();
+
+  // optional string Format = 3;
+  inline bool has_format() const;
+  inline void clear_format();
+  static const int kFormatFieldNumber = 3;
+  inline const ::std::string& format() const;
+  inline void set_format(const ::std::string& value);
+  inline void set_format(const char* value);
+  inline void set_format(const char* value, size_t size);
+  inline ::std::string* mutable_format();
+  inline ::std::string* release_format();
+  inline void set_allocated_format(::std::string* format);
+
+  // optional string Dialect = 4;
+  inline bool has_dialect() const;
+  inline void clear_dialect();
+  static const int kDialectFieldNumber = 4;
+  inline const ::std::string& dialect() const;
+  inline void set_dialect(const ::std::string& value);
+  inline void set_dialect(const char* value);
+  inline void set_dialect(const char* value, size_t size);
+  inline ::std::string* mutable_dialect();
+  inline ::std::string* release_dialect();
+  inline void set_allocated_dialect(::std::string* dialect);
+
+  // optional string MachinePersona = 5;
+  inline bool has_machinepersona() const;
+  inline void clear_machinepersona();
+  static const int kMachinePersonaFieldNumber = 5;
+  inline const ::std::string& machinepersona() const;
+  inline void set_machinepersona(const ::std::string& value);
+  inline void set_machinepersona(const char* value);
+  inline void set_machinepersona(const char* value, size_t size);
+  inline ::std::string* mutable_machinepersona();
+  inline ::std::string* release_machinepersona();
+  inline void set_allocated_machinepersona(::std::string* machinepersona);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List)
+ private:
+  inline void set_has_preferred();
+  inline void clear_has_preferred();
+  inline void set_has_format();
+  inline void clear_has_format();
+  inline void set_has_dialect();
+  inline void clear_has_dialect();
+  inline void set_has_machinepersona();
+  inline void clear_has_machinepersona();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::std::string* preferred_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> synonym_;
+  ::std::string* format_;
+  ::std::string* dialect_;
+  ::std::string* machinepersona_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fBasic_2eproto();
+
+  void InitAsDefaultInstance();
+  static BEST_Name_Basic_Synonym_List* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class BEST_Name_Synonym_List_Brief : public ::google::protobuf::Message {
+ public:
+  BEST_Name_Synonym_List_Brief();
+  virtual ~BEST_Name_Synonym_List_Brief();
+
+  BEST_Name_Synonym_List_Brief(const BEST_Name_Synonym_List_Brief& from);
+
+  inline BEST_Name_Synonym_List_Brief& operator=(const BEST_Name_Synonym_List_Brief& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const BEST_Name_Synonym_List_Brief& default_instance();
+
+  void Swap(BEST_Name_Synonym_List_Brief* other);
+
+  // implements Message ----------------------------------------------
+
+  BEST_Name_Synonym_List_Brief* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const BEST_Name_Synonym_List_Brief& from);
+  void MergeFrom(const BEST_Name_Synonym_List_Brief& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string Preferred = 1;
+  inline bool has_preferred() const;
+  inline void clear_preferred();
+  static const int kPreferredFieldNumber = 1;
+  inline const ::std::string& preferred() const;
+  inline void set_preferred(const ::std::string& value);
+  inline void set_preferred(const char* value);
+  inline void set_preferred(const char* value, size_t size);
+  inline ::std::string* mutable_preferred();
+  inline ::std::string* release_preferred();
+  inline void set_allocated_preferred(::std::string* preferred);
+
+  // repeated string Synonym = 2;
+  inline int synonym_size() const;
+  inline void clear_synonym();
+  static const int kSynonymFieldNumber = 2;
+  inline const ::std::string& synonym(int index) const;
+  inline ::std::string* mutable_synonym(int index);
+  inline void set_synonym(int index, const ::std::string& value);
+  inline void set_synonym(int index, const char* value);
+  inline void set_synonym(int index, const char* value, size_t size);
+  inline ::std::string* add_synonym();
+  inline void add_synonym(const ::std::string& value);
+  inline void add_synonym(const char* value);
+  inline void add_synonym(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& synonym() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_synonym();
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief)
+ private:
+  inline void set_has_preferred();
+  inline void clear_has_preferred();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::std::string* preferred_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> synonym_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fBasic_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fBasic_2eproto();
+
+  void InitAsDefaultInstance();
+  static BEST_Name_Synonym_List_Brief* default_instance_;
 };
 // -------------------------------------------------------------------
 
@@ -1368,6 +1904,1312 @@ inline void Item_ID_Core::set_allocated_memo_id(::std::string* memo_id) {
     memo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   }
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Item_ID_Core.Memo_ID)
+}
+
+// -------------------------------------------------------------------
+
+// BEST_Name_Type
+
+// optional uint64 Local_ID = 1;
+inline bool BEST_Name_Type::has_local_id() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void BEST_Name_Type::set_has_local_id() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void BEST_Name_Type::clear_has_local_id() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void BEST_Name_Type::clear_local_id() {
+  local_id_ = GOOGLE_ULONGLONG(0);
+  clear_has_local_id();
+}
+inline ::google::protobuf::uint64 BEST_Name_Type::local_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Local_ID)
+  return local_id_;
+}
+inline void BEST_Name_Type::set_local_id(::google::protobuf::uint64 value) {
+  set_has_local_id();
+  local_id_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Local_ID)
+}
+
+// optional uint64 Memory_ID = 2;
+inline bool BEST_Name_Type::has_memory_id() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void BEST_Name_Type::set_has_memory_id() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void BEST_Name_Type::clear_has_memory_id() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void BEST_Name_Type::clear_memory_id() {
+  memory_id_ = GOOGLE_ULONGLONG(0);
+  clear_has_memory_id();
+}
+inline ::google::protobuf::uint64 BEST_Name_Type::memory_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Memory_ID)
+  return memory_id_;
+}
+inline void BEST_Name_Type::set_memory_id(::google::protobuf::uint64 value) {
+  set_has_memory_id();
+  memory_id_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Memory_ID)
+}
+
+// optional string Global_ID = 3;
+inline bool BEST_Name_Type::has_global_id() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void BEST_Name_Type::set_has_global_id() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void BEST_Name_Type::clear_has_global_id() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void BEST_Name_Type::clear_global_id() {
+  if (global_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    global_id_->clear();
+  }
+  clear_has_global_id();
+}
+inline const ::std::string& BEST_Name_Type::global_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+  return *global_id_;
+}
+inline void BEST_Name_Type::set_global_id(const ::std::string& value) {
+  set_has_global_id();
+  if (global_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    global_id_ = new ::std::string;
+  }
+  global_id_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+}
+inline void BEST_Name_Type::set_global_id(const char* value) {
+  set_has_global_id();
+  if (global_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    global_id_ = new ::std::string;
+  }
+  global_id_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+}
+inline void BEST_Name_Type::set_global_id(const char* value, size_t size) {
+  set_has_global_id();
+  if (global_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    global_id_ = new ::std::string;
+  }
+  global_id_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+}
+inline ::std::string* BEST_Name_Type::mutable_global_id() {
+  set_has_global_id();
+  if (global_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    global_id_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+  return global_id_;
+}
+inline ::std::string* BEST_Name_Type::release_global_id() {
+  clear_has_global_id();
+  if (global_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = global_id_;
+    global_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_global_id(::std::string* global_id) {
+  if (global_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete global_id_;
+  }
+  if (global_id) {
+    set_has_global_id();
+    global_id_ = global_id;
+  } else {
+    clear_has_global_id();
+    global_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Global_ID)
+}
+
+// optional string QuestRunMemo_ID = 4;
+inline bool BEST_Name_Type::has_questrunmemo_id() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void BEST_Name_Type::set_has_questrunmemo_id() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void BEST_Name_Type::clear_has_questrunmemo_id() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void BEST_Name_Type::clear_questrunmemo_id() {
+  if (questrunmemo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    questrunmemo_id_->clear();
+  }
+  clear_has_questrunmemo_id();
+}
+inline const ::std::string& BEST_Name_Type::questrunmemo_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+  return *questrunmemo_id_;
+}
+inline void BEST_Name_Type::set_questrunmemo_id(const ::std::string& value) {
+  set_has_questrunmemo_id();
+  if (questrunmemo_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    questrunmemo_id_ = new ::std::string;
+  }
+  questrunmemo_id_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+}
+inline void BEST_Name_Type::set_questrunmemo_id(const char* value) {
+  set_has_questrunmemo_id();
+  if (questrunmemo_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    questrunmemo_id_ = new ::std::string;
+  }
+  questrunmemo_id_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+}
+inline void BEST_Name_Type::set_questrunmemo_id(const char* value, size_t size) {
+  set_has_questrunmemo_id();
+  if (questrunmemo_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    questrunmemo_id_ = new ::std::string;
+  }
+  questrunmemo_id_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+}
+inline ::std::string* BEST_Name_Type::mutable_questrunmemo_id() {
+  set_has_questrunmemo_id();
+  if (questrunmemo_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    questrunmemo_id_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+  return questrunmemo_id_;
+}
+inline ::std::string* BEST_Name_Type::release_questrunmemo_id() {
+  clear_has_questrunmemo_id();
+  if (questrunmemo_id_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = questrunmemo_id_;
+    questrunmemo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_questrunmemo_id(::std::string* questrunmemo_id) {
+  if (questrunmemo_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete questrunmemo_id_;
+  }
+  if (questrunmemo_id) {
+    set_has_questrunmemo_id();
+    questrunmemo_id_ = questrunmemo_id;
+  } else {
+    clear_has_questrunmemo_id();
+    questrunmemo_id_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunMemo_ID)
+}
+
+// optional uint64 QuestRunFinal_ID = 5;
+inline bool BEST_Name_Type::has_questrunfinal_id() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void BEST_Name_Type::set_has_questrunfinal_id() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void BEST_Name_Type::clear_has_questrunfinal_id() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void BEST_Name_Type::clear_questrunfinal_id() {
+  questrunfinal_id_ = GOOGLE_ULONGLONG(0);
+  clear_has_questrunfinal_id();
+}
+inline ::google::protobuf::uint64 BEST_Name_Type::questrunfinal_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunFinal_ID)
+  return questrunfinal_id_;
+}
+inline void BEST_Name_Type::set_questrunfinal_id(::google::protobuf::uint64 value) {
+  set_has_questrunfinal_id();
+  questrunfinal_id_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.QuestRunFinal_ID)
+}
+
+// optional uint64 FileContentElement_ID = 6;
+inline bool BEST_Name_Type::has_filecontentelement_id() const {
+  return (_has_bits_[0] & 0x00000020u) != 0;
+}
+inline void BEST_Name_Type::set_has_filecontentelement_id() {
+  _has_bits_[0] |= 0x00000020u;
+}
+inline void BEST_Name_Type::clear_has_filecontentelement_id() {
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline void BEST_Name_Type::clear_filecontentelement_id() {
+  filecontentelement_id_ = GOOGLE_ULONGLONG(0);
+  clear_has_filecontentelement_id();
+}
+inline ::google::protobuf::uint64 BEST_Name_Type::filecontentelement_id() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.FileContentElement_ID)
+  return filecontentelement_id_;
+}
+inline void BEST_Name_Type::set_filecontentelement_id(::google::protobuf::uint64 value) {
+  set_has_filecontentelement_id();
+  filecontentelement_id_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.FileContentElement_ID)
+}
+
+// optional string MemoryFlexiIndexFragment = 7;
+inline bool BEST_Name_Type::has_memoryflexiindexfragment() const {
+  return (_has_bits_[0] & 0x00000040u) != 0;
+}
+inline void BEST_Name_Type::set_has_memoryflexiindexfragment() {
+  _has_bits_[0] |= 0x00000040u;
+}
+inline void BEST_Name_Type::clear_has_memoryflexiindexfragment() {
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline void BEST_Name_Type::clear_memoryflexiindexfragment() {
+  if (memoryflexiindexfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexfragment_->clear();
+  }
+  clear_has_memoryflexiindexfragment();
+}
+inline const ::std::string& BEST_Name_Type::memoryflexiindexfragment() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+  return *memoryflexiindexfragment_;
+}
+inline void BEST_Name_Type::set_memoryflexiindexfragment(const ::std::string& value) {
+  set_has_memoryflexiindexfragment();
+  if (memoryflexiindexfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexfragment_ = new ::std::string;
+  }
+  memoryflexiindexfragment_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+}
+inline void BEST_Name_Type::set_memoryflexiindexfragment(const char* value) {
+  set_has_memoryflexiindexfragment();
+  if (memoryflexiindexfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexfragment_ = new ::std::string;
+  }
+  memoryflexiindexfragment_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+}
+inline void BEST_Name_Type::set_memoryflexiindexfragment(const char* value, size_t size) {
+  set_has_memoryflexiindexfragment();
+  if (memoryflexiindexfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexfragment_ = new ::std::string;
+  }
+  memoryflexiindexfragment_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+}
+inline ::std::string* BEST_Name_Type::mutable_memoryflexiindexfragment() {
+  set_has_memoryflexiindexfragment();
+  if (memoryflexiindexfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexfragment_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+  return memoryflexiindexfragment_;
+}
+inline ::std::string* BEST_Name_Type::release_memoryflexiindexfragment() {
+  clear_has_memoryflexiindexfragment();
+  if (memoryflexiindexfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = memoryflexiindexfragment_;
+    memoryflexiindexfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_memoryflexiindexfragment(::std::string* memoryflexiindexfragment) {
+  if (memoryflexiindexfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memoryflexiindexfragment_;
+  }
+  if (memoryflexiindexfragment) {
+    set_has_memoryflexiindexfragment();
+    memoryflexiindexfragment_ = memoryflexiindexfragment;
+  } else {
+    clear_has_memoryflexiindexfragment();
+    memoryflexiindexfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexFragment)
+}
+
+// optional string MemoryFlexiIndexComplete = 8;
+inline bool BEST_Name_Type::has_memoryflexiindexcomplete() const {
+  return (_has_bits_[0] & 0x00000080u) != 0;
+}
+inline void BEST_Name_Type::set_has_memoryflexiindexcomplete() {
+  _has_bits_[0] |= 0x00000080u;
+}
+inline void BEST_Name_Type::clear_has_memoryflexiindexcomplete() {
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline void BEST_Name_Type::clear_memoryflexiindexcomplete() {
+  if (memoryflexiindexcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexcomplete_->clear();
+  }
+  clear_has_memoryflexiindexcomplete();
+}
+inline const ::std::string& BEST_Name_Type::memoryflexiindexcomplete() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+  return *memoryflexiindexcomplete_;
+}
+inline void BEST_Name_Type::set_memoryflexiindexcomplete(const ::std::string& value) {
+  set_has_memoryflexiindexcomplete();
+  if (memoryflexiindexcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexcomplete_ = new ::std::string;
+  }
+  memoryflexiindexcomplete_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+}
+inline void BEST_Name_Type::set_memoryflexiindexcomplete(const char* value) {
+  set_has_memoryflexiindexcomplete();
+  if (memoryflexiindexcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexcomplete_ = new ::std::string;
+  }
+  memoryflexiindexcomplete_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+}
+inline void BEST_Name_Type::set_memoryflexiindexcomplete(const char* value, size_t size) {
+  set_has_memoryflexiindexcomplete();
+  if (memoryflexiindexcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexcomplete_ = new ::std::string;
+  }
+  memoryflexiindexcomplete_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+}
+inline ::std::string* BEST_Name_Type::mutable_memoryflexiindexcomplete() {
+  set_has_memoryflexiindexcomplete();
+  if (memoryflexiindexcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memoryflexiindexcomplete_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+  return memoryflexiindexcomplete_;
+}
+inline ::std::string* BEST_Name_Type::release_memoryflexiindexcomplete() {
+  clear_has_memoryflexiindexcomplete();
+  if (memoryflexiindexcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = memoryflexiindexcomplete_;
+    memoryflexiindexcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_memoryflexiindexcomplete(::std::string* memoryflexiindexcomplete) {
+  if (memoryflexiindexcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memoryflexiindexcomplete_;
+  }
+  if (memoryflexiindexcomplete) {
+    set_has_memoryflexiindexcomplete();
+    memoryflexiindexcomplete_ = memoryflexiindexcomplete;
+  } else {
+    clear_has_memoryflexiindexcomplete();
+    memoryflexiindexcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryFlexiIndexComplete)
+}
+
+// optional string MemoryPathFragment = 9;
+inline bool BEST_Name_Type::has_memorypathfragment() const {
+  return (_has_bits_[0] & 0x00000100u) != 0;
+}
+inline void BEST_Name_Type::set_has_memorypathfragment() {
+  _has_bits_[0] |= 0x00000100u;
+}
+inline void BEST_Name_Type::clear_has_memorypathfragment() {
+  _has_bits_[0] &= ~0x00000100u;
+}
+inline void BEST_Name_Type::clear_memorypathfragment() {
+  if (memorypathfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathfragment_->clear();
+  }
+  clear_has_memorypathfragment();
+}
+inline const ::std::string& BEST_Name_Type::memorypathfragment() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+  return *memorypathfragment_;
+}
+inline void BEST_Name_Type::set_memorypathfragment(const ::std::string& value) {
+  set_has_memorypathfragment();
+  if (memorypathfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathfragment_ = new ::std::string;
+  }
+  memorypathfragment_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+}
+inline void BEST_Name_Type::set_memorypathfragment(const char* value) {
+  set_has_memorypathfragment();
+  if (memorypathfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathfragment_ = new ::std::string;
+  }
+  memorypathfragment_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+}
+inline void BEST_Name_Type::set_memorypathfragment(const char* value, size_t size) {
+  set_has_memorypathfragment();
+  if (memorypathfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathfragment_ = new ::std::string;
+  }
+  memorypathfragment_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+}
+inline ::std::string* BEST_Name_Type::mutable_memorypathfragment() {
+  set_has_memorypathfragment();
+  if (memorypathfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathfragment_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+  return memorypathfragment_;
+}
+inline ::std::string* BEST_Name_Type::release_memorypathfragment() {
+  clear_has_memorypathfragment();
+  if (memorypathfragment_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = memorypathfragment_;
+    memorypathfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_memorypathfragment(::std::string* memorypathfragment) {
+  if (memorypathfragment_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memorypathfragment_;
+  }
+  if (memorypathfragment) {
+    set_has_memorypathfragment();
+    memorypathfragment_ = memorypathfragment;
+  } else {
+    clear_has_memorypathfragment();
+    memorypathfragment_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathFragment)
+}
+
+// optional string MemoryPathComplete = 10;
+inline bool BEST_Name_Type::has_memorypathcomplete() const {
+  return (_has_bits_[0] & 0x00000200u) != 0;
+}
+inline void BEST_Name_Type::set_has_memorypathcomplete() {
+  _has_bits_[0] |= 0x00000200u;
+}
+inline void BEST_Name_Type::clear_has_memorypathcomplete() {
+  _has_bits_[0] &= ~0x00000200u;
+}
+inline void BEST_Name_Type::clear_memorypathcomplete() {
+  if (memorypathcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathcomplete_->clear();
+  }
+  clear_has_memorypathcomplete();
+}
+inline const ::std::string& BEST_Name_Type::memorypathcomplete() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+  return *memorypathcomplete_;
+}
+inline void BEST_Name_Type::set_memorypathcomplete(const ::std::string& value) {
+  set_has_memorypathcomplete();
+  if (memorypathcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathcomplete_ = new ::std::string;
+  }
+  memorypathcomplete_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+}
+inline void BEST_Name_Type::set_memorypathcomplete(const char* value) {
+  set_has_memorypathcomplete();
+  if (memorypathcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathcomplete_ = new ::std::string;
+  }
+  memorypathcomplete_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+}
+inline void BEST_Name_Type::set_memorypathcomplete(const char* value, size_t size) {
+  set_has_memorypathcomplete();
+  if (memorypathcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathcomplete_ = new ::std::string;
+  }
+  memorypathcomplete_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+}
+inline ::std::string* BEST_Name_Type::mutable_memorypathcomplete() {
+  set_has_memorypathcomplete();
+  if (memorypathcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    memorypathcomplete_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+  return memorypathcomplete_;
+}
+inline ::std::string* BEST_Name_Type::release_memorypathcomplete() {
+  clear_has_memorypathcomplete();
+  if (memorypathcomplete_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = memorypathcomplete_;
+    memorypathcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Type::set_allocated_memorypathcomplete(::std::string* memorypathcomplete) {
+  if (memorypathcomplete_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete memorypathcomplete_;
+  }
+  if (memorypathcomplete) {
+    set_has_memorypathcomplete();
+    memorypathcomplete_ = memorypathcomplete;
+  } else {
+    clear_has_memorypathcomplete();
+    memorypathcomplete_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.MemoryPathComplete)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Brief = 11;
+inline bool BEST_Name_Type::has_brief() const {
+  return (_has_bits_[0] & 0x00000400u) != 0;
+}
+inline void BEST_Name_Type::set_has_brief() {
+  _has_bits_[0] |= 0x00000400u;
+}
+inline void BEST_Name_Type::clear_has_brief() {
+  _has_bits_[0] &= ~0x00000400u;
+}
+inline void BEST_Name_Type::clear_brief() {
+  if (brief_ != NULL) brief_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+  clear_has_brief();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::brief() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Brief)
+  return brief_ != NULL ? *brief_ : *default_instance_->brief_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_brief() {
+  set_has_brief();
+  if (brief_ == NULL) brief_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Brief)
+  return brief_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::release_brief() {
+  clear_has_brief();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* temp = brief_;
+  brief_ = NULL;
+  return temp;
+}
+inline void BEST_Name_Type::set_allocated_brief(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* brief) {
+  delete brief_;
+  brief_ = brief;
+  if (brief) {
+    set_has_brief();
+  } else {
+    clear_has_brief();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Brief)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Explicit = 12;
+inline bool BEST_Name_Type::has_explicit_() const {
+  return (_has_bits_[0] & 0x00000800u) != 0;
+}
+inline void BEST_Name_Type::set_has_explicit_() {
+  _has_bits_[0] |= 0x00000800u;
+}
+inline void BEST_Name_Type::clear_has_explicit_() {
+  _has_bits_[0] &= ~0x00000800u;
+}
+inline void BEST_Name_Type::clear_explicit_() {
+  if (explicit__ != NULL) explicit__->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+  clear_has_explicit_();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::explicit_() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Explicit)
+  return explicit__ != NULL ? *explicit__ : *default_instance_->explicit__;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_explicit_() {
+  set_has_explicit_();
+  if (explicit__ == NULL) explicit__ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Explicit)
+  return explicit__;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::release_explicit_() {
+  clear_has_explicit_();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* temp = explicit__;
+  explicit__ = NULL;
+  return temp;
+}
+inline void BEST_Name_Type::set_allocated_explicit_(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* explicit_) {
+  delete explicit__;
+  explicit__ = explicit_;
+  if (explicit_) {
+    set_has_explicit_();
+  } else {
+    clear_has_explicit_();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Explicit)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Summarizing = 13;
+inline bool BEST_Name_Type::has_summarizing() const {
+  return (_has_bits_[0] & 0x00001000u) != 0;
+}
+inline void BEST_Name_Type::set_has_summarizing() {
+  _has_bits_[0] |= 0x00001000u;
+}
+inline void BEST_Name_Type::clear_has_summarizing() {
+  _has_bits_[0] &= ~0x00001000u;
+}
+inline void BEST_Name_Type::clear_summarizing() {
+  if (summarizing_ != NULL) summarizing_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+  clear_has_summarizing();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::summarizing() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Summarizing)
+  return summarizing_ != NULL ? *summarizing_ : *default_instance_->summarizing_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_summarizing() {
+  set_has_summarizing();
+  if (summarizing_ == NULL) summarizing_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Summarizing)
+  return summarizing_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::release_summarizing() {
+  clear_has_summarizing();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* temp = summarizing_;
+  summarizing_ = NULL;
+  return temp;
+}
+inline void BEST_Name_Type::set_allocated_summarizing(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* summarizing) {
+  delete summarizing_;
+  summarizing_ = summarizing;
+  if (summarizing) {
+    set_has_summarizing();
+  } else {
+    clear_has_summarizing();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Summarizing)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Technical = 14;
+inline bool BEST_Name_Type::has_technical() const {
+  return (_has_bits_[0] & 0x00002000u) != 0;
+}
+inline void BEST_Name_Type::set_has_technical() {
+  _has_bits_[0] |= 0x00002000u;
+}
+inline void BEST_Name_Type::clear_has_technical() {
+  _has_bits_[0] &= ~0x00002000u;
+}
+inline void BEST_Name_Type::clear_technical() {
+  if (technical_ != NULL) technical_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List::Clear();
+  clear_has_technical();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::technical() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Technical)
+  return technical_ != NULL ? *technical_ : *default_instance_->technical_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_technical() {
+  set_has_technical();
+  if (technical_ == NULL) technical_ = new ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Technical)
+  return technical_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::release_technical() {
+  clear_has_technical();
+  ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* temp = technical_;
+  technical_ = NULL;
+  return temp;
+}
+inline void BEST_Name_Type::set_allocated_technical(::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* technical) {
+  delete technical_;
+  technical_ = technical;
+  if (technical) {
+    set_has_technical();
+  } else {
+    clear_has_technical();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Technical)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Format = 15;
+inline int BEST_Name_Type::other_format_size() const {
+  return other_format_.size();
+}
+inline void BEST_Name_Type::clear_other_format() {
+  other_format_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::other_format(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Format)
+  return other_format_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_other_format(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Format)
+  return other_format_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::add_other_format() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Format)
+  return other_format_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+BEST_Name_Type::other_format() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Format)
+  return other_format_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+BEST_Name_Type::mutable_other_format() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Format)
+  return &other_format_;
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_Dialect = 16;
+inline int BEST_Name_Type::other_dialect_size() const {
+  return other_dialect_.size();
+}
+inline void BEST_Name_Type::clear_other_dialect() {
+  other_dialect_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::other_dialect(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Dialect)
+  return other_dialect_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_other_dialect(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Dialect)
+  return other_dialect_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::add_other_dialect() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Dialect)
+  return other_dialect_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+BEST_Name_Type::other_dialect() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Dialect)
+  return other_dialect_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+BEST_Name_Type::mutable_other_dialect() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_Dialect)
+  return &other_dialect_;
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List Other_MachinePersona = 17;
+inline int BEST_Name_Type::other_machinepersona_size() const {
+  return other_machinepersona_.size();
+}
+inline void BEST_Name_Type::clear_other_machinepersona() {
+  other_machinepersona_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List& BEST_Name_Type::other_machinepersona(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_MachinePersona)
+  return other_machinepersona_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::mutable_other_machinepersona(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_MachinePersona)
+  return other_machinepersona_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List* BEST_Name_Type::add_other_machinepersona() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_MachinePersona)
+  return other_machinepersona_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >&
+BEST_Name_Type::other_machinepersona() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_MachinePersona)
+  return other_machinepersona_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Basic_Synonym_List >*
+BEST_Name_Type::mutable_other_machinepersona() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Type.Other_MachinePersona)
+  return &other_machinepersona_;
+}
+
+// -------------------------------------------------------------------
+
+// BEST_Name_Basic_Synonym_List
+
+// optional string Preferred = 1;
+inline bool BEST_Name_Basic_Synonym_List::has_preferred() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void BEST_Name_Basic_Synonym_List::set_has_preferred() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_has_preferred() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_preferred() {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_->clear();
+  }
+  clear_has_preferred();
+}
+inline const ::std::string& BEST_Name_Basic_Synonym_List::preferred() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+  return *preferred_;
+}
+inline void BEST_Name_Basic_Synonym_List::set_preferred(const ::std::string& value) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+}
+inline void BEST_Name_Basic_Synonym_List::set_preferred(const char* value) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+}
+inline void BEST_Name_Basic_Synonym_List::set_preferred(const char* value, size_t size) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::mutable_preferred() {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+  return preferred_;
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::release_preferred() {
+  clear_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = preferred_;
+    preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Basic_Synonym_List::set_allocated_preferred(::std::string* preferred) {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete preferred_;
+  }
+  if (preferred) {
+    set_has_preferred();
+    preferred_ = preferred;
+  } else {
+    clear_has_preferred();
+    preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Preferred)
+}
+
+// repeated string Synonym = 2;
+inline int BEST_Name_Basic_Synonym_List::synonym_size() const {
+  return synonym_.size();
+}
+inline void BEST_Name_Basic_Synonym_List::clear_synonym() {
+  synonym_.Clear();
+}
+inline const ::std::string& BEST_Name_Basic_Synonym_List::synonym(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+  return synonym_.Get(index);
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::mutable_synonym(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+  return synonym_.Mutable(index);
+}
+inline void BEST_Name_Basic_Synonym_List::set_synonym(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+  synonym_.Mutable(index)->assign(value);
+}
+inline void BEST_Name_Basic_Synonym_List::set_synonym(int index, const char* value) {
+  synonym_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+}
+inline void BEST_Name_Basic_Synonym_List::set_synonym(int index, const char* value, size_t size) {
+  synonym_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::add_synonym() {
+  return synonym_.Add();
+}
+inline void BEST_Name_Basic_Synonym_List::add_synonym(const ::std::string& value) {
+  synonym_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+}
+inline void BEST_Name_Basic_Synonym_List::add_synonym(const char* value) {
+  synonym_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+}
+inline void BEST_Name_Basic_Synonym_List::add_synonym(const char* value, size_t size) {
+  synonym_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+BEST_Name_Basic_Synonym_List::synonym() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+  return synonym_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+BEST_Name_Basic_Synonym_List::mutable_synonym() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Synonym)
+  return &synonym_;
+}
+
+// optional string Format = 3;
+inline bool BEST_Name_Basic_Synonym_List::has_format() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void BEST_Name_Basic_Synonym_List::set_has_format() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_has_format() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_format() {
+  if (format_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    format_->clear();
+  }
+  clear_has_format();
+}
+inline const ::std::string& BEST_Name_Basic_Synonym_List::format() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+  return *format_;
+}
+inline void BEST_Name_Basic_Synonym_List::set_format(const ::std::string& value) {
+  set_has_format();
+  if (format_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    format_ = new ::std::string;
+  }
+  format_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+}
+inline void BEST_Name_Basic_Synonym_List::set_format(const char* value) {
+  set_has_format();
+  if (format_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    format_ = new ::std::string;
+  }
+  format_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+}
+inline void BEST_Name_Basic_Synonym_List::set_format(const char* value, size_t size) {
+  set_has_format();
+  if (format_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    format_ = new ::std::string;
+  }
+  format_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::mutable_format() {
+  set_has_format();
+  if (format_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    format_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+  return format_;
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::release_format() {
+  clear_has_format();
+  if (format_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = format_;
+    format_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Basic_Synonym_List::set_allocated_format(::std::string* format) {
+  if (format_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete format_;
+  }
+  if (format) {
+    set_has_format();
+    format_ = format;
+  } else {
+    clear_has_format();
+    format_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Format)
+}
+
+// optional string Dialect = 4;
+inline bool BEST_Name_Basic_Synonym_List::has_dialect() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void BEST_Name_Basic_Synonym_List::set_has_dialect() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_has_dialect() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_dialect() {
+  if (dialect_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    dialect_->clear();
+  }
+  clear_has_dialect();
+}
+inline const ::std::string& BEST_Name_Basic_Synonym_List::dialect() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+  return *dialect_;
+}
+inline void BEST_Name_Basic_Synonym_List::set_dialect(const ::std::string& value) {
+  set_has_dialect();
+  if (dialect_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    dialect_ = new ::std::string;
+  }
+  dialect_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+}
+inline void BEST_Name_Basic_Synonym_List::set_dialect(const char* value) {
+  set_has_dialect();
+  if (dialect_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    dialect_ = new ::std::string;
+  }
+  dialect_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+}
+inline void BEST_Name_Basic_Synonym_List::set_dialect(const char* value, size_t size) {
+  set_has_dialect();
+  if (dialect_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    dialect_ = new ::std::string;
+  }
+  dialect_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::mutable_dialect() {
+  set_has_dialect();
+  if (dialect_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    dialect_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+  return dialect_;
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::release_dialect() {
+  clear_has_dialect();
+  if (dialect_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = dialect_;
+    dialect_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Basic_Synonym_List::set_allocated_dialect(::std::string* dialect) {
+  if (dialect_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete dialect_;
+  }
+  if (dialect) {
+    set_has_dialect();
+    dialect_ = dialect;
+  } else {
+    clear_has_dialect();
+    dialect_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.Dialect)
+}
+
+// optional string MachinePersona = 5;
+inline bool BEST_Name_Basic_Synonym_List::has_machinepersona() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void BEST_Name_Basic_Synonym_List::set_has_machinepersona() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_has_machinepersona() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void BEST_Name_Basic_Synonym_List::clear_machinepersona() {
+  if (machinepersona_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    machinepersona_->clear();
+  }
+  clear_has_machinepersona();
+}
+inline const ::std::string& BEST_Name_Basic_Synonym_List::machinepersona() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+  return *machinepersona_;
+}
+inline void BEST_Name_Basic_Synonym_List::set_machinepersona(const ::std::string& value) {
+  set_has_machinepersona();
+  if (machinepersona_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    machinepersona_ = new ::std::string;
+  }
+  machinepersona_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+}
+inline void BEST_Name_Basic_Synonym_List::set_machinepersona(const char* value) {
+  set_has_machinepersona();
+  if (machinepersona_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    machinepersona_ = new ::std::string;
+  }
+  machinepersona_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+}
+inline void BEST_Name_Basic_Synonym_List::set_machinepersona(const char* value, size_t size) {
+  set_has_machinepersona();
+  if (machinepersona_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    machinepersona_ = new ::std::string;
+  }
+  machinepersona_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::mutable_machinepersona() {
+  set_has_machinepersona();
+  if (machinepersona_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    machinepersona_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+  return machinepersona_;
+}
+inline ::std::string* BEST_Name_Basic_Synonym_List::release_machinepersona() {
+  clear_has_machinepersona();
+  if (machinepersona_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = machinepersona_;
+    machinepersona_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Basic_Synonym_List::set_allocated_machinepersona(::std::string* machinepersona) {
+  if (machinepersona_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete machinepersona_;
+  }
+  if (machinepersona) {
+    set_has_machinepersona();
+    machinepersona_ = machinepersona;
+  } else {
+    clear_has_machinepersona();
+    machinepersona_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Basic_Synonym_List.MachinePersona)
+}
+
+// -------------------------------------------------------------------
+
+// BEST_Name_Synonym_List_Brief
+
+// optional string Preferred = 1;
+inline bool BEST_Name_Synonym_List_Brief::has_preferred() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void BEST_Name_Synonym_List_Brief::set_has_preferred() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void BEST_Name_Synonym_List_Brief::clear_has_preferred() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void BEST_Name_Synonym_List_Brief::clear_preferred() {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_->clear();
+  }
+  clear_has_preferred();
+}
+inline const ::std::string& BEST_Name_Synonym_List_Brief::preferred() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+  return *preferred_;
+}
+inline void BEST_Name_Synonym_List_Brief::set_preferred(const ::std::string& value) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+}
+inline void BEST_Name_Synonym_List_Brief::set_preferred(const char* value) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+}
+inline void BEST_Name_Synonym_List_Brief::set_preferred(const char* value, size_t size) {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  preferred_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+}
+inline ::std::string* BEST_Name_Synonym_List_Brief::mutable_preferred() {
+  set_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    preferred_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+  return preferred_;
+}
+inline ::std::string* BEST_Name_Synonym_List_Brief::release_preferred() {
+  clear_has_preferred();
+  if (preferred_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = preferred_;
+    preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void BEST_Name_Synonym_List_Brief::set_allocated_preferred(::std::string* preferred) {
+  if (preferred_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete preferred_;
+  }
+  if (preferred) {
+    set_has_preferred();
+    preferred_ = preferred;
+  } else {
+    clear_has_preferred();
+    preferred_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Preferred)
+}
+
+// repeated string Synonym = 2;
+inline int BEST_Name_Synonym_List_Brief::synonym_size() const {
+  return synonym_.size();
+}
+inline void BEST_Name_Synonym_List_Brief::clear_synonym() {
+  synonym_.Clear();
+}
+inline const ::std::string& BEST_Name_Synonym_List_Brief::synonym(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+  return synonym_.Get(index);
+}
+inline ::std::string* BEST_Name_Synonym_List_Brief::mutable_synonym(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+  return synonym_.Mutable(index);
+}
+inline void BEST_Name_Synonym_List_Brief::set_synonym(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+  synonym_.Mutable(index)->assign(value);
+}
+inline void BEST_Name_Synonym_List_Brief::set_synonym(int index, const char* value) {
+  synonym_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+}
+inline void BEST_Name_Synonym_List_Brief::set_synonym(int index, const char* value, size_t size) {
+  synonym_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+}
+inline ::std::string* BEST_Name_Synonym_List_Brief::add_synonym() {
+  return synonym_.Add();
+}
+inline void BEST_Name_Synonym_List_Brief::add_synonym(const ::std::string& value) {
+  synonym_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+}
+inline void BEST_Name_Synonym_List_Brief::add_synonym(const char* value) {
+  synonym_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+}
+inline void BEST_Name_Synonym_List_Brief::add_synonym(const char* value, size_t size) {
+  synonym_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+BEST_Name_Synonym_List_Brief::synonym() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+  return synonym_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+BEST_Name_Synonym_List_Brief::mutable_synonym() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.BEST_Name_Synonym_List_Brief.Synonym)
+  return &synonym_;
 }
 
 // -------------------------------------------------------------------

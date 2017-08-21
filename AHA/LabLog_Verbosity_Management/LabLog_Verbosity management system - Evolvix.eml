@@ -1,0 +1,197 @@
+Content-Type: text/plain;
+	charset=us-ascii
+Subject: LabLog_Verbosity management system - Evolvix
+X-Universally-Unique-Identifier: CFE458D7-21FB-4260-A476-B5652B81283C
+From: Laurence Loewe <Laurence.Loewe@wisc.edu>
+Date: Thu, 10 Aug 2017 16:36:52 -0500
+Cc: Moog Cecilia <moog@wisc.edu>,
+ Meyer Jocelyn <jrmeyer5@wisc.edu>
+X-Mao-Original-Outgoing-Id: 524093812.217674-b3156853bb86da849f1dcdd163c4de79
+Content-Transfer-Encoding: quoted-printable
+X-Smtp-Server: A5E7AF1F-A076-45B9-B2AF-FBC36D031C30
+Message-Id: <94833DC2-8613-4DD9-A25C-50C4BCF36B0F@wisc.edu>
+To: Sabri Yazeed <ysabri@wisc.edu>
+MIME-Version: 1.0
+
+Hi Yazeed,
+
+Here are the latest current (but not final) details on how I filter message=
+s so that users can get what they need from ongoing operations without too =
+much headache. The system below is not done done, but certainly some steps =
+in a useful direction. =20
+
+You need to develop some equivalent of what I did for the Evx parser for th=
+e Evx repo system.
+
+Ultimately this needs to be user friendly enough to help reduce the time sp=
+ent on versioning problems in Evolvix. Thus I copied CM + Jocy since they h=
+ave been helping me to refine this.=20
+
+Cheers,
+Laurence
+
+
+---------
+
+Syntax in Evolvix is currently:
+
+
+!L  Switch ON all Debug-Reporting set in code: =20
+!L		Debug Verbosity  =3D 10000
+!L  Max =3D 1000000000, Default Debug Verbosity =3D 999
+
+For example:
+
+...Code before changing Verbosity ...
+
+ Debug Verbosity =3D 1000000000   !L changes Global  LabLog_Verbosity_Curre=
+nt_Integer
+	MyDangerousCodeStatement That Needs Debugging...
+ Debug Verbosity =3D 999		!L changes Global LabLog_Verbosity_Current_Intege=
+r
+
+...Code after changing Verbosity ...
+
+
+---------------
+
+Source code around a message:
+
+
+
+if (  LabLog_Verbosity_Current_Integer >=3D static_cast<long>(  =20
+	LabLog_Verbosity_RepoTask_____PleaseFillIn_with_meaningful_Names_WhateverT=
+heTaskIsInItsTaskStructure______Global_since_CentrallyDefined_enum=20
+) ) {
+	// If this point is reached, the user will want to see the following messa=
+ge about the latest progress / error check / status / etc :
+
+	OutputFunction ( TimestampFunction(), VerbosityLabel, Message=3D "Log Call=
+_from_FunctionNameID: Logged_Message_Recording_Useful_Info" )
+=09
+
+}
+
+
+
+-----------
+
+
+
+
+
+ Definition of Severity scale for messaging to User to help debugging.
+ ----------------------------------------------------------------------
+=20
+ Lion 2017-07-29 (with input from Cecilia)
+      shared with Yazeed 2017-08-10 for coding in Node
+=20
+ Decision: lets go with "Severity" over Verbosity for now,=20
+ as we focus on problems vs mere updates.
+=20
+
+///  @brief     Use these macros for reporting the severity level of messag=
+es=20
+///             about potential problems. They come in the following triple=
+s:
+///              - All      will report all messages in this severity type
+///              - Mid      will report a "reasonable" mid/median compromis=
+e
+///              - Key      will only report key messages of this severity =
+type
+///              - None     will report NO problems of this severity type
+///            =20
+///            =20
+///             The progression of severity types ranges in increasing orde=
+r:
+///              - State    any information on state or state change of pot=
+ential interest
+///              - Debug    any debug condition checked ... of potential in=
+terest
+///              - Miles    any progress milestone that users would usually=
+ want reported (default)
+///              - Warn     any warning of possibly getting away from smoot=
+h operations
+///              - Error    any problems in increasing difficulty and serio=
+usness
+///            =20
+///             The list below is sorted in order of=20
+///                 increasing severity   (=3D more important messages)
+///                 decreasing verbosity  (=3D less messages)
+///            =20
+#define SEVERITY_ALL            Evolvix::Severity::SeverityAll
+
+#define STATE_ALL               Evolvix::Severity::StateAll
+#define STATE_MID               Evolvix::Severity::StateMid
+#define STATE_KEY               Evolvix::Severity::StateKey
+#define DEBUG_ALL               Evolvix::Severity::DebugAll
+#define DEBUG_MID               Evolvix::Severity::DebugMid
+#define DEBUG_KEY               Evolvix::Severity::DebugKey
+#define MILESTONE_ALL           Evolvix::Severity::MilesAll
+#define MILESTONE_MID           Evolvix::Severity::MilesMid
+#define MILESTONE_KEY           Evolvix::Severity::MilesKey
+#define WARNING_ALL             Evolvix::Severity::WarnAll  =20
+#define WARNING_MID             Evolvix::Severity::WarnMid  =20
+#define WARNING_KEY             Evolvix::Severity::WarnKey
+#define ERROR_EASY              Evolvix::Severity::ErrorEasy
+#define ERROR_BY_USER           Evolvix::Severity::ErrorByUser=20
+#define ERROR_BY_CODER          Evolvix::Severity::ErrorByCoder=20
+#define ERROR_JAMMEDJOB         Evolvix::Severity::ErrorJammedJob
+#define ERROR_IN_SCIENCE        Evolvix::Severity::ErrorInScience
+#define ERROR_CATASTROPHE       Evolvix::Severity::ErrorCatastrophe=20
+#define SEVERITY_NONE           Evolvix::Severity::SeverityNone
+
+
+
+//      Logger is enabled. Use as:=20
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_R=
+ecording_Useful_Info";  =20
+
+// SEVERITY :=3D one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBU=
+G_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, W=
+ARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_C=
+ODER, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+
+-----------
+
+Please add specifics for the Repository-specific messages, similar to what =
+I did for the parser below:
+
+
+For the current prototype Evolvix Parser:
+
+
+
+        // TODO: the following system of switches need to be ordered...
+        enum {
+        	DebugParser__Lexer_Errors_enum 				=3D 100 ,=20
+        	DebugParser__Parser_Errors_enum 			=3D 500 ,=20
+        	DebugParser__DebugStatement_Reporting_enum 		=3D 900 ,=20
+        =09
+        	DebugParser__Category_Initialization_enum 		=3D 1000 ,=20
+        	DebugParser__Category_Initialization_PrintAfter_enum 	=3D 1800 ,=20
+        	DebugParser__Section_Initialization_enum  		=3D 2000 , =20
+        	DebugParser__Section_Summary_enum		  	=3D 2500 , =20
+        =09
+        	DebugParser__Field_Initialization_enum  		=3D 3000 ,  // all f_ ru=
+les and i_ rules (implicit...)
+        	DebugParser__Field_Summary_enum  			=3D 3500 ,  =20
+        	DebugParser__DetailData_Initialization_enum  		=3D 4000 , =20
+        	DebugParser__BasicData_Initialization_enum  		=3D 5000 , =20
+        =09
+        	DebugParser__BasicData_Level_2_enum  	        	=3D 6000 , =20
+        	DebugParser__BasicData_Level_3_enum  	       		=3D 7000 , =20
+        	DebugParser__BasicData_Level_4_enum  	        	=3D 8000 , =20
+
+
+        	DebugParser__Lexer_Initialization_enum  		=3D 9000 , =20
+        =09
+        	DebugParser__Highes_enum  =3D 1000000   			// end
+
+        } ;
+
+
+
+
+

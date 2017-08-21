@@ -41,6 +41,41 @@
 
 #include "Evolvix_Headers/Workers/Worker_SSA_NRM.hpp"
 
+
+
+
+
+            /*
+
+TODO next time: 
+                // DEBUG Verbosity Infrastructure as imported and extended from Lion ANTLR parser
+    
+                if (  Debug_Parser_Verbosity    >=     
+                        static_cast<long>(  DebugParser__DetailData_Initialization_enum ) 
+                ) {
+    
+                    ELOG(STATE_ALL) << "Log E::Worker_SSA_SDM::Run:  Full detailed EIR "
+                        "Quest data with rate equations in EIR from Interface_Transformer.cpp  "
+                        "after initializing and before starting the Worker_SSA_SDM simulation: \n\n" 
+                         << "  Changing the Cpp sources of E::Worker_SSA_SDM::Run    "
+                        "COULD REPORT the whole EIR Memory HERE for debugging purposes by  "
+                        "calling:  Int_Rep.Internal_Rep_ptr->DebugString()\n\n" 
+                        //   << Int_Rep.Internal_Rep_ptr->DebugString()
+                   ; 
+                }
+
+
+             */
+    
+    
+    
+    
+//      Logger is enabled. Use as: 
+//      ELOG( SEVERITY ) << "Log Call_from_FunctionNameID: Logged_Message_Recording_Useful_Info";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+
+
+
 namespace E = ::Evolvix;
 namespace EIR = ::Evolvix::Internal_Rep;
 namespace EMA = ::Evolvix::Model_Analyzer;
@@ -75,13 +110,38 @@ void E::Worker_SSA_NRM::Run() {
         //      output << Int_Rep.Internal_Rep_ptr->DebugString();      
         //      output.close();
 
+   
+
+            /*
+
+TODO next time: 
+                // DEBUG Verbosity Infrastructure as imported and extended from Lion ANTLR parser
+    
+                if (  Debug_Parser_Verbosity    >=     
+                        static_cast<long>(  DebugParser__DetailData_Initialization_enum ) 
+                ) {
+    
+                    ELOG(STATE_ALL) << "Log E::Worker_SSA_NRM::Run:  Full detailed EIR "
+                        "Quest data with rate equations in EIR from Interface_Transformer.cpp  "
+                        "after initializing and before starting the Worker_SSA_NRM simulation: \n\n" 
+                         << "  Changing the Cpp sources of E::Worker_SSA_NRM::Run    "
+                        "COULD REPORT the whole EIR Memory HERE for debugging purposes by  "
+                        "calling:  Int_Rep.Internal_Rep_ptr->DebugString()\n\n" 
+                        //   << Int_Rep.Internal_Rep_ptr->DebugString()
+                   ; 
+                }
+
+
+             */
+    
         ELOG(STATE_ALL) << "Log E::Worker_SSA_NRM::Run:  Full detailed EIR Quest data with rate equations in EIR from Interface_Transformer.cpp after initializing and before starting the Worker_SSA_NRM simulation: \n\n" 
-         << Int_Rep.Internal_Rep_ptr->DebugString();          
+         << "  Changing the Cpp sources of E::Worker_SSA_NRM::Run   COULD REPORT the whole EIR Memory HERE for debugging purposes by calling:  Int_Rep.Internal_Rep_ptr->DebugString()\n\n" 
+       //   << Int_Rep.Internal_Rep_ptr->DebugString()
+         ;          
             // Item     Int_Rep      is      of Type Evolvix::Internal_Rep::Interface_Output 
             // and has a public     Item    Internal_Rep_ptr   of Type   Protobuf::Quest*    which can give a ->DebugString()
 
-    
-    
+        
     
     NRM_Simulator.Start(TSM);
     ELOG(MILESTONE_ALL) << "SSA_NRM_Worker finished.";

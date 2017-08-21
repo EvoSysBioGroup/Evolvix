@@ -82,11 +82,11 @@ namespace Internal_Rep {
         ///  @brief     Nondefault constructor.
         ///  @param     Quest* which points to a protocol buffer representation of a Quest
         ///
-        Interface_Input(Protobuf::Quest* const);
+        Interface_Input(Protobuf::Quest* const Internal_Rep_ptr_vpar);
         
         
-        
-        void Set_Internal_Rep( Protobuf::Quest* const);
+     
+        void Set_Internal_Rep( Protobuf::Quest* const Internal_Rep_ptr_vpar);
         
         
         
@@ -95,12 +95,45 @@ namespace Internal_Rep {
         ///  @param     std::string which is the Part's UserName.
         ///  @return    Part_ID of the Part corresponding to the User Name parameter.
         ///
-        Part_ID Get_Part_ID(const Evolvix::Item_ID,
-                            const std::string&,
-                            const std::string&,
-                            const std::string&,
-                            const Evolvix::Item_ID);
-
+        Part_ID Get_BESTnames_Part_ID(   // Get_BESTnames_Part_ID
+                               const Evolvix::Item_ID Namespace_ID_vpar,
+                   const std::string& Part_Name_rpar,
+                   const std::string& Part_NameUsed_MemoID_rpar,
+                       const std::string& Part_Name_Brief_rpar,
+                       const std::string& Part_Name_Explicit_rpar,
+                       const std::string& Part_Name_Summarizing_rpar,
+                       const std::string& Part_Name_Technical_rpar,
+                               const std::string& Part_UserIndex_vpar,
+                               const std::string& SubCat_Name_rpar,
+                               Evolvix::Item_ID SubCat_ID_vpar);
+                               
+        Part_ID Get_Part_ID(
+                               const Evolvix::Item_ID Namespace_ID_vpar,
+                               const std::string& Part_Name_rpar,
+                               const std::string& Part_UserIndex_vpar,
+                               const std::string& SubCat_Name_rpar,
+                               Evolvix::Item_ID SubCat_ID_vpar) 
+                               
+                               
+                               /* {
+                               
+            // Re-direct to real new function:          Get_BESTnames_Part_ID          
+             Get_BESTnames_Part_ID(
+                                    Namespace_ID_vpar,
+                                    Part_Name_rpar,
+                                    Part_Name_rpar,  //        Part_NameUsed_MemoID_rpar,
+                                    Part_Name_rpar,  //        Part_Name_Brief_rpar,
+                                    Part_Name_rpar,  //        Part_Name_Explicit_rpar,
+                                    "",     //      Part_Name_Summarizing_rpar,
+                                    "",     //      Part_Name_Technical_rpar,
+                                    Part_UserIndex_vpar,
+                                    SubCat_Name_rpar,
+                                    SubCat_ID_vpar) ;
+                               
+                               
+                               
+                               }  */
+        ;
         
         // TODO: This does not yet work properly
         Part_ID Get_Part_ID_From_String_in_Current_Namespace(  const std::string& Part_Name_rpar );
@@ -119,16 +152,26 @@ namespace Internal_Rep {
                                 const Evolvix::Item_ID);
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Always creates a new action in the Internal_Rep.
-        ///  @param     std::string which is the Action's UserName.
-        ///  @return    Action_ID of the Action corresponding to the UserName parameter.
+        ///  @details   Always creates a new Simulation in the Internal_Rep.
+        ///  @param     std::string which is the Simulation Name.
+        ///  @return    Simulation_ID of the Simulation corresponding to the Simulation Name.
         ///
-        Simulation_ID Add_Simulation();
+        Simulation_ID Add_Simulation();   //  Old 2015 code
+        
+        Simulation_ID Add_New_Current_Deterministic_Simulation();
+        Simulation_ID Add_New_Current_Stochastic_Simulation();         //     Randomistic 
+        
+        
+        
+        bool            Simulation_Exists();  //  => can get Sim_ID
+        Simulation_ID   Get_Sim_ID_of_Current_Simulation();  //  Sim_ID
+        std::string     Get_MemoID_of_Current_Simulation();  //  MemoID
+         
         
         ////////////////////////////////////////////////////////////////////////////////
-        ///  @details   Always creates a new action in the Internal_Rep.
-        ///  @param     std::string which is the Action's UserName.
-        ///  @return    Action_ID of the Action corresponding to the UserName parameter.
+        ///  @details   Always creates a new TimeSeries in the Internal_Rep.
+        ///  @param     std::string which is the TimeSeries Name.
+        ///  @return    TimeSeries_ID of the TimeSeries corresponding to the TimeSeries Name .
         ///
         TimeSeries_ID Add_TimeSeries();
         TimeSeries_ID Add_TimeSeries(const std::string& TS_Name_rpar);
@@ -144,7 +187,31 @@ namespace Internal_Rep {
                                      const std::string& Sign,
                                      const std::string& Amount,
                                      const std::string& Amount_For_Propensity,
-                                     const std::string& Interaction);
+
+                                   const std::string& Interaction_rpar,
+                                   
+                                   // For dynamically filtering messages as in parser: Debug_Parser_Verbosity >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) 
+                                   const long	    Debug_Parser_Verbosity__Current_code_number_vpar , 
+                                   const long     DebugParser__DetailData_Initialization_enum_code_number_vpar
+                                                   
+                                     
+                                     
+                                     );
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
+                                     
         
         void Add_Rate(const std::string& Rate,
                       const Evolvix::Action_ID ID,
@@ -153,6 +220,13 @@ namespace Internal_Rep {
                       const std::string& UserIndex,
                       const std::string& SubCatName,
                       const Evolvix::Item_ID SubCatID);
+                      
+                      
+                      
+                      
+                      
+                      
+                      
         
 
         void Set_EIR__TimeSeries_Details(
@@ -177,12 +251,23 @@ namespace Internal_Rep {
              const std::string&     Relative_Tolerance,
              const std::string&     InitialStepsize);
         
-        void Set_EIR__Simulation__SSA_SDM_Details(const Simulation_ID, const Evolvix::int64);
+        
+        
+        void Set_EIR__Simulation__SSA_SDM_Details(  
+                            const Simulation_ID, 
+                            const Evolvix::int64
+                            );
+        
+        
         
         void Set_EIR__Simulation__Time(
              const Evolvix::Simulation_ID&   Sim_ID,
              const std::string&     Time_Start,
-             const std::string&     Time_Stop);
+             const std::string&     Time_Stop
+             
+             
+             
+             );
         
         void Set_EIR__Part__Amount_Initial(
              const Evolvix::Part_ID PT_ID,
@@ -190,6 +275,25 @@ namespace Internal_Rep {
              const std::string& EvolvixCalc_InitialAmount
              
              );
+             
+             
+      
+        
+        void Put_EIR_Limitation_CPUtime_SingleRunRepeat_Enforceable  (
+        
+                const std::string& Compute_Environment_vrpar ,
+                const std::string& Limit_CPUtime_statement_vrpar ,
+                const std::string& Compute_TaskType_ToWhich_Limit_Applies_vrpar
+                
+                // Reviewed syntax to level of OOv1  2017-08-10 Lion + Jocy OK with the following:
+                //    "Limit watch      CPUtime  to  max " ( TimeInSeconds            		    :["sec/sim"]   )?
+                //    "Limit batch      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+                //    "Limit cloud      CPUtime  to  max " ( TimeInSeconds                      :["sec/sim"]   )?
+                
+                );
+                
+                
+             
         
         bool            to_bool         (const std::string& str){ return boost::lexical_cast<bool>(str);}
         double          to_double       (const std::string& str){ return boost::lexical_cast<double>(str);}
@@ -216,14 +320,49 @@ namespace Internal_Rep {
         const Protobuf::Quest* Quest_Internal_Rep_ReadOnly4Debug_ptr () {
             return Internal_Rep_ptr; 
         }
+        
+        
+        
+        
+        // TODO functions:
+        // - add Limit in parser
+        // - add deterministic / stochastic functions...
+        // - add to allow multi-runs...
+        
+        
+                // optional Compute_Resource_Manager_Type  Compute_Resource_Manager  = 10;    //
+                // repeated Simulation_Category            Simulation         = 11;   //   Leave as used in the Old code for safety
+                // optional Simulation_Category            Simulation_Deterministic_Approximations         = 21;   //   E.g. different tolerances etc
+                // repeated Simulation_Category            Simulation_Stochastic_RepeatsCollection         = 22;   //   Different stoch runs
+
+
+        
+        
 
     
     private:
         Protobuf::Quest*  Internal_Rep_ptr;  // not const to allow setting this later, as e.g. needed for testing...
+
+        Protobuf::Compute_Resource_Manager_Type*  Compute_Resource_Manager_Current_ptr;  // not const to allow setting this later, as e.g. needed for testing...
+        
+       // const ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type
+       
+        
+                        Protobuf::Simulation_Category*  Simulation_Old2015_UnifiedProtoMsg_Current_ptr;  // NULL initially - for interactive exploring....  
+                        Protobuf::Simulation_Category*  Simulation_Deterministic_Approximation_Current_ptr;  // NULL initially - for interactive exploring....  
+                        Protobuf::Simulation_Category*  Simulation_Stochastic_Repeat_Current_ptr;           // NULL initially - for interactive exploring....  
+
+
+        
         boost::unordered_map<std::string, Evolvix::Part_ID> Part_Name_To_ID_Map;
         
-        Evolvix::Action_ID Next_Action_ID;
+        Evolvix::Action_ID      Next_Action_ID;
+        Evolvix::Part_ID        Next_Part_ID;
+        
         void tokenize_string(const std::string&, Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details*, int);
+        
+        
+        
         
     };
 

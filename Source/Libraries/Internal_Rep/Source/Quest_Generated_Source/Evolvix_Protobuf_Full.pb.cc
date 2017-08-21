@@ -37,6 +37,9 @@ const ::google::protobuf::internal::GeneratedMessageReflection*
 const ::google::protobuf::Descriptor* Part_Category_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Part_Category_reflection_ = NULL;
+const ::google::protobuf::Descriptor* Compartment_Type_descriptor_ = NULL;
+const ::google::protobuf::internal::GeneratedMessageReflection*
+  Compartment_Type_reflection_ = NULL;
 const ::google::protobuf::Descriptor* Action_Category_descriptor_ = NULL;
 const ::google::protobuf::internal::GeneratedMessageReflection*
   Action_Category_reflection_ = NULL;
@@ -60,9 +63,11 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       "Evolvix_Protobuf_Full.proto");
   GOOGLE_CHECK(file != NULL);
   Quest_descriptor_ = file->message_type(0);
-  static const int Quest_offsets_[10] = {
+  static const int Quest_offsets_[15] = {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, sourcefile_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, info_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, best_name_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, model_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, query_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, task_),
@@ -70,7 +75,10 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, action_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, rate_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, timeseries_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, compute_resource_manager_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, simulation_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, simulation_deterministic_approximation_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Quest, simulation_stochastic_repeat_),
   };
   Quest_reflection_ =
     new ::google::protobuf::internal::GeneratedMessageReflection(
@@ -84,7 +92,9 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Quest));
   Model_Category_descriptor_ = file->message_type(1);
-  static const int Model_Category_offsets_[2] = {
+  static const int Model_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Model_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Model_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Model_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Model_Category, specific_),
   };
@@ -100,7 +110,9 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Model_Category));
   Query_Category_descriptor_ = file->message_type(2);
-  static const int Query_Category_offsets_[2] = {
+  static const int Query_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Query_Category, specific_),
   };
@@ -116,7 +128,9 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Query_Category));
   Task_Category_descriptor_ = file->message_type(3);
-  static const int Task_Category_offsets_[2] = {
+  static const int Task_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Task_Category, specific_),
   };
@@ -132,7 +146,9 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Task_Category));
   Part_Category_descriptor_ = file->message_type(4);
-  static const int Part_Category_offsets_[2] = {
+  static const int Part_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Part_Category, specific_),
   };
@@ -147,8 +163,28 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Part_Category));
-  Action_Category_descriptor_ = file->message_type(5);
-  static const int Action_Category_offsets_[2] = {
+  Compartment_Type_descriptor_ = file->message_type(5);
+  static const int Compartment_Type_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, infoblock_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, general_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, specific_),
+  };
+  Compartment_Type_reflection_ =
+    new ::google::protobuf::internal::GeneratedMessageReflection(
+      Compartment_Type_descriptor_,
+      Compartment_Type::default_instance_,
+      Compartment_Type_offsets_,
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, _has_bits_[0]),
+      GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Compartment_Type, _unknown_fields_),
+      -1,
+      ::google::protobuf::DescriptorPool::generated_pool(),
+      ::google::protobuf::MessageFactory::generated_factory(),
+      sizeof(Compartment_Type));
+  Action_Category_descriptor_ = file->message_type(6);
+  static const int Action_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Action_Category, specific_),
   };
@@ -163,8 +199,10 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Action_Category));
-  Rate_Category_descriptor_ = file->message_type(6);
-  static const int Rate_Category_offsets_[2] = {
+  Rate_Category_descriptor_ = file->message_type(7);
+  static const int Rate_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Rate_Category, specific_),
   };
@@ -179,8 +217,10 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(Rate_Category));
-  TimeSeries_Category_descriptor_ = file->message_type(7);
-  static const int TimeSeries_Category_offsets_[2] = {
+  TimeSeries_Category_descriptor_ = file->message_type(8);
+  static const int TimeSeries_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(TimeSeries_Category, specific_),
   };
@@ -195,8 +235,10 @@ void protobuf_AssignDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
       ::google::protobuf::DescriptorPool::generated_pool(),
       ::google::protobuf::MessageFactory::generated_factory(),
       sizeof(TimeSeries_Category));
-  Simulation_Category_descriptor_ = file->message_type(8);
-  static const int Simulation_Category_offsets_[2] = {
+  Simulation_Category_descriptor_ = file->message_type(9);
+  static const int Simulation_Category_offsets_[4] = {
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Category, best_name_),
+    GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Category, infoblock_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Category, general_),
     GOOGLE_PROTOBUF_GENERATED_MESSAGE_FIELD_OFFSET(Simulation_Category, specific_),
   };
@@ -234,6 +276,8 @@ void protobuf_RegisterTypes(const ::std::string&) {
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Part_Category_descriptor_, &Part_Category::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
+    Compartment_Type_descriptor_, &Compartment_Type::default_instance());
+  ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Action_Category_descriptor_, &Action_Category::default_instance());
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedMessage(
     Rate_Category_descriptor_, &Rate_Category::default_instance());
@@ -256,6 +300,8 @@ void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fFull_2eproto() {
   delete Task_Category_reflection_;
   delete Part_Category::default_instance_;
   delete Part_Category_reflection_;
+  delete Compartment_Type::default_instance_;
+  delete Compartment_Type_reflection_;
   delete Action_Category::default_instance_;
   delete Action_Category_reflection_;
   delete Rate_Category::default_instance_;
@@ -279,52 +325,97 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
     "\n\033Evolvix_Protobuf_Full.proto\022\035Evolvix.I"
     "nternal_Rep.Protobuf\032\034Evolvix_Protobuf_B"
     "asic.proto\032\036Evolvix_Protobuf_General.pro"
-    "to\032\036Evolvix_Protobuf_Special.proto\"\332\004\n\005Q"
-    "uest\022\022\n\nSourceFile\030\001 \003(\t\022=\n\004Info\030\002 \001(\0132/"
+    "to\032\036Evolvix_Protobuf_Special.proto\"\374\007\n\005Q"
+    "uest\022\022\n\nSourceFile\030\001 \003(\t\022@\n\tInfoBlock\030d "
+    "\003(\0132-.Evolvix.Internal_Rep.Protobuf.Info"
+    "Block_Type\022=\n\004Info\030\002 \003(\0132/.Evolvix.Inter"
+    "nal_Rep.Protobuf.InfoBlock_Source\022@\n\tBES"
+    "T_Name\030\036 \001(\0132-.Evolvix.Internal_Rep.Prot"
+    "obuf.BEST_Name_Type\022<\n\005Model\030\003 \003(\0132-.Evo"
+    "lvix.Internal_Rep.Protobuf.Model_Categor"
+    "y\022<\n\005Query\030\004 \003(\0132-.Evolvix.Internal_Rep."
+    "Protobuf.Query_Category\022:\n\004Task\030\005 \003(\0132,."
+    "Evolvix.Internal_Rep.Protobuf.Task_Categ"
+    "ory\022:\n\004Part\030\006 \003(\0132,.Evolvix.Internal_Rep"
+    ".Protobuf.Part_Category\022>\n\006Action\030\007 \003(\0132"
+    "..Evolvix.Internal_Rep.Protobuf.Action_C"
+    "ategory\022:\n\004Rate\030\010 \003(\0132,.Evolvix.Internal"
+    "_Rep.Protobuf.Rate_Category\022F\n\nTimeSerie"
+    "s\030\t \003(\01322.Evolvix.Internal_Rep.Protobuf."
+    "TimeSeries_Category\022^\n\030Compute_Resource_"
+    "Manager\030\n \001(\0132<.Evolvix.Internal_Rep.Pro"
+    "tobuf.Compute_Resource_Manager_Type\022F\n\nS"
+    "imulation\030\013 \003(\01322.Evolvix.Internal_Rep.P"
+    "rotobuf.Simulation_Category\022b\n&Simulatio"
+    "n_Deterministic_Approximation\030\025 \003(\01322.Ev"
+    "olvix.Internal_Rep.Protobuf.Simulation_C"
+    "ategory\022X\n\034Simulation_Stochastic_Repeat\030"
+    "\026 \003(\01322.Evolvix.Internal_Rep.Protobuf.Si"
+    "mulation_Category\"\224\002\n\016Model_Category\022@\n\t"
+    "BEST_Name\030\004 \001(\0132-.Evolvix.Internal_Rep.P"
+    "rotobuf.BEST_Name_Type\022@\n\tInfoBlock\030\003 \003("
+    "\0132-.Evolvix.Internal_Rep.Protobuf.InfoBl"
+    "ock_Type\022=\n\007General\030\001 \001(\0132,.Evolvix.Inte"
+    "rnal_Rep.Protobuf.Item_Sections\022\?\n\010Speci"
+    "fic\030\002 \001(\0132-.Evolvix.Internal_Rep.Protobu"
+    "f.Model_Sections\"\224\002\n\016Query_Category\022@\n\tB"
+    "EST_Name\030\004 \001(\0132-.Evolvix.Internal_Rep.Pr"
+    "otobuf.BEST_Name_Type\022@\n\tInfoBlock\030\003 \003(\013"
+    "2-.Evolvix.Internal_Rep.Protobuf.InfoBlo"
+    "ck_Type\022=\n\007General\030\001 \001(\0132,.Evolvix.Inter"
+    "nal_Rep.Protobuf.Item_Sections\022\?\n\010Specif"
+    "ic\030\002 \001(\0132-.Evolvix.Internal_Rep.Protobuf"
+    ".Query_Sections\"\222\002\n\rTask_Category\022@\n\tBES"
+    "T_Name\030\004 \001(\0132-.Evolvix.Internal_Rep.Prot"
+    "obuf.BEST_Name_Type\022@\n\tInfoBlock\030\003 \003(\0132-"
     ".Evolvix.Internal_Rep.Protobuf.InfoBlock"
-    "_Source\022<\n\005Model\030\003 \003(\0132-.Evolvix.Interna"
-    "l_Rep.Protobuf.Model_Category\022<\n\005Query\030\004"
-    " \003(\0132-.Evolvix.Internal_Rep.Protobuf.Que"
-    "ry_Category\022:\n\004Task\030\005 \003(\0132,.Evolvix.Inte"
-    "rnal_Rep.Protobuf.Task_Category\022:\n\004Part\030"
-    "\006 \003(\0132,.Evolvix.Internal_Rep.Protobuf.Pa"
-    "rt_Category\022>\n\006Action\030\007 \003(\0132..Evolvix.In"
-    "ternal_Rep.Protobuf.Action_Category\022:\n\004R"
-    "ate\030\010 \003(\0132,.Evolvix.Internal_Rep.Protobu"
-    "f.Rate_Category\022F\n\nTimeSeries\030\t \003(\01322.Ev"
-    "olvix.Internal_Rep.Protobuf.TimeSeries_C"
-    "ategory\022F\n\nSimulation\030\n \003(\01322.Evolvix.In"
-    "ternal_Rep.Protobuf.Simulation_Category\""
-    "\220\001\n\016Model_Category\022=\n\007General\030\001 \001(\0132,.Ev"
-    "olvix.Internal_Rep.Protobuf.Item_Section"
-    "s\022\?\n\010Specific\030\002 \001(\0132-.Evolvix.Internal_R"
-    "ep.Protobuf.Model_Sections\"\220\001\n\016Query_Cat"
-    "egory\022=\n\007General\030\001 \001(\0132,.Evolvix.Interna"
-    "l_Rep.Protobuf.Item_Sections\022\?\n\010Specific"
-    "\030\002 \001(\0132-.Evolvix.Internal_Rep.Protobuf.Q"
-    "uery_Sections\"\216\001\n\rTask_Category\022=\n\007Gener"
-    "al\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf"
-    ".Item_Sections\022>\n\010Specific\030\002 \001(\0132,.Evolv"
-    "ix.Internal_Rep.Protobuf.Task_Sections\"\216"
-    "\001\n\rPart_Category\022=\n\007General\030\001 \001(\0132,.Evol"
+    "_Type\022=\n\007General\030\001 \001(\0132,.Evolvix.Interna"
+    "l_Rep.Protobuf.Item_Sections\022>\n\010Specific"
+    "\030\002 \001(\0132,.Evolvix.Internal_Rep.Protobuf.T"
+    "ask_Sections\"\222\002\n\rPart_Category\022@\n\tBEST_N"
+    "ame\030\004 \001(\0132-.Evolvix.Internal_Rep.Protobu"
+    "f.BEST_Name_Type\022@\n\tInfoBlock\030\003 \003(\0132-.Ev"
+    "olvix.Internal_Rep.Protobuf.InfoBlock_Ty"
+    "pe\022=\n\007General\030\001 \001(\0132,.Evolvix.Internal_R"
+    "ep.Protobuf.Item_Sections\022>\n\010Specific\030\002 "
+    "\001(\0132,.Evolvix.Internal_Rep.Protobuf.Part"
+    "_Sections\"\245\002\n\020Compartment_Type\022@\n\tBEST_N"
+    "ame\030\004 \001(\0132-.Evolvix.Internal_Rep.Protobu"
+    "f.BEST_Name_Type\022@\n\tInfoBlock\030\003 \003(\0132-.Ev"
+    "olvix.Internal_Rep.Protobuf.InfoBlock_Ty"
+    "pe\022=\n\007General\030\001 \001(\0132,.Evolvix.Internal_R"
+    "ep.Protobuf.Item_Sections\022N\n\010Specific\030\002 "
+    "\001(\0132<.Evolvix.Internal_Rep.Protobuf.Mass"
+    "ActionAlgebra_Compartment\"\226\002\n\017Action_Cat"
+    "egory\022@\n\tBEST_Name\030\004 \001(\0132-.Evolvix.Inter"
+    "nal_Rep.Protobuf.BEST_Name_Type\022@\n\tInfoB"
+    "lock\030\003 \003(\0132-.Evolvix.Internal_Rep.Protob"
+    "uf.InfoBlock_Type\022=\n\007General\030\001 \001(\0132,.Evo"
+    "lvix.Internal_Rep.Protobuf.Item_Sections"
+    "\022@\n\010Specific\030\002 \001(\0132..Evolvix.Internal_Re"
+    "p.Protobuf.Action_Sections\"\222\002\n\rRate_Cate"
+    "gory\022@\n\tBEST_Name\030\004 \001(\0132-.Evolvix.Intern"
+    "al_Rep.Protobuf.BEST_Name_Type\022@\n\tInfoBl"
+    "ock\030\003 \003(\0132-.Evolvix.Internal_Rep.Protobu"
+    "f.InfoBlock_Type\022=\n\007General\030\001 \001(\0132,.Evol"
     "vix.Internal_Rep.Protobuf.Item_Sections\022"
     ">\n\010Specific\030\002 \001(\0132,.Evolvix.Internal_Rep"
-    ".Protobuf.Part_Sections\"\222\001\n\017Action_Categ"
-    "ory\022=\n\007General\030\001 \001(\0132,.Evolvix.Internal_"
-    "Rep.Protobuf.Item_Sections\022@\n\010Specific\030\002"
-    " \001(\0132..Evolvix.Internal_Rep.Protobuf.Act"
-    "ion_Sections\"\216\001\n\rRate_Category\022=\n\007Genera"
-    "l\030\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf."
-    "Item_Sections\022>\n\010Specific\030\002 \001(\0132,.Evolvi"
-    "x.Internal_Rep.Protobuf.Rate_Sections\"\232\001"
-    "\n\023TimeSeries_Category\022=\n\007General\030\001 \001(\0132,"
-    ".Evolvix.Internal_Rep.Protobuf.Item_Sect"
-    "ions\022D\n\010Specific\030\002 \001(\01322.Evolvix.Interna"
-    "l_Rep.Protobuf.TimeSeries_Sections\"\232\001\n\023S"
-    "imulation_Category\022=\n\007General\030\001 \001(\0132,.Ev"
-    "olvix.Internal_Rep.Protobuf.Item_Section"
-    "s\022D\n\010Specific\030\002 \001(\01322.Evolvix.Internal_R"
-    "ep.Protobuf.Simulation_Sections", 1951);
+    ".Protobuf.Rate_Sections\"\236\002\n\023TimeSeries_C"
+    "ategory\022@\n\tBEST_Name\030\004 \001(\0132-.Evolvix.Int"
+    "ernal_Rep.Protobuf.BEST_Name_Type\022@\n\tInf"
+    "oBlock\030\003 \003(\0132-.Evolvix.Internal_Rep.Prot"
+    "obuf.InfoBlock_Type\022=\n\007General\030\001 \001(\0132,.E"
+    "volvix.Internal_Rep.Protobuf.Item_Sectio"
+    "ns\022D\n\010Specific\030\002 \001(\01322.Evolvix.Internal_"
+    "Rep.Protobuf.TimeSeries_Sections\"\236\002\n\023Sim"
+    "ulation_Category\022@\n\tBEST_Name\030\004 \001(\0132-.Ev"
+    "olvix.Internal_Rep.Protobuf.BEST_Name_Ty"
+    "pe\022@\n\tInfoBlock\030\003 \003(\0132-.Evolvix.Internal"
+    "_Rep.Protobuf.InfoBlock_Type\022=\n\007General\030"
+    "\001 \001(\0132,.Evolvix.Internal_Rep.Protobuf.It"
+    "em_Sections\022D\n\010Specific\030\002 \001(\01322.Evolvix."
+    "Internal_Rep.Protobuf.Simulation_Section"
+    "s", 3721);
   ::google::protobuf::MessageFactory::InternalRegisterGeneratedFile(
     "Evolvix_Protobuf_Full.proto", &protobuf_RegisterTypes);
   Quest::default_instance_ = new Quest();
@@ -332,6 +423,7 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
   Query_Category::default_instance_ = new Query_Category();
   Task_Category::default_instance_ = new Task_Category();
   Part_Category::default_instance_ = new Part_Category();
+  Compartment_Type::default_instance_ = new Compartment_Type();
   Action_Category::default_instance_ = new Action_Category();
   Rate_Category::default_instance_ = new Rate_Category();
   TimeSeries_Category::default_instance_ = new TimeSeries_Category();
@@ -341,6 +433,7 @@ void protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto() {
   Query_Category::default_instance_->InitAsDefaultInstance();
   Task_Category::default_instance_->InitAsDefaultInstance();
   Part_Category::default_instance_->InitAsDefaultInstance();
+  Compartment_Type::default_instance_->InitAsDefaultInstance();
   Action_Category::default_instance_->InitAsDefaultInstance();
   Rate_Category::default_instance_->InitAsDefaultInstance();
   TimeSeries_Category::default_instance_->InitAsDefaultInstance();
@@ -359,7 +452,9 @@ struct StaticDescriptorInitializer_Evolvix_5fProtobuf_5fFull_2eproto {
 
 #ifndef _MSC_VER
 const int Quest::kSourceFileFieldNumber;
+const int Quest::kInfoBlockFieldNumber;
 const int Quest::kInfoFieldNumber;
+const int Quest::kBESTNameFieldNumber;
 const int Quest::kModelFieldNumber;
 const int Quest::kQueryFieldNumber;
 const int Quest::kTaskFieldNumber;
@@ -367,7 +462,10 @@ const int Quest::kPartFieldNumber;
 const int Quest::kActionFieldNumber;
 const int Quest::kRateFieldNumber;
 const int Quest::kTimeSeriesFieldNumber;
+const int Quest::kComputeResourceManagerFieldNumber;
 const int Quest::kSimulationFieldNumber;
+const int Quest::kSimulationDeterministicApproximationFieldNumber;
+const int Quest::kSimulationStochasticRepeatFieldNumber;
 #endif  // !_MSC_VER
 
 Quest::Quest()
@@ -377,7 +475,8 @@ Quest::Quest()
 }
 
 void Quest::InitAsDefaultInstance() {
-  info_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source*>(&::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::default_instance());
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
+  compute_resource_manager_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type*>(&::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type::default_instance());
 }
 
 Quest::Quest(const Quest& from)
@@ -390,7 +489,8 @@ Quest::Quest(const Quest& from)
 void Quest::SharedCtor() {
   ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
-  info_ = NULL;
+  best_name_ = NULL;
+  compute_resource_manager_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
@@ -401,7 +501,8 @@ Quest::~Quest() {
 
 void Quest::SharedDtor() {
   if (this != default_instance_) {
-    delete info_;
+    delete best_name_;
+    delete compute_resource_manager_;
   }
 }
 
@@ -427,10 +528,15 @@ Quest* Quest::New() const {
 }
 
 void Quest::Clear() {
-  if (has_info()) {
-    if (info_ != NULL) info_->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::Clear();
+  if (has_best_name()) {
+    if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+  }
+  if (has_compute_resource_manager()) {
+    if (compute_resource_manager_ != NULL) compute_resource_manager_->::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type::Clear();
   }
   sourcefile_.Clear();
+  infoblock_.Clear();
+  info_.Clear();
   model_.Clear();
   query_.Clear();
   task_.Clear();
@@ -439,6 +545,8 @@ void Quest::Clear() {
   rate_.Clear();
   timeseries_.Clear();
   simulation_.Clear();
+  simulation_deterministic_approximation_.Clear();
+  simulation_stochastic_repeat_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -449,7 +557,7 @@ bool Quest::MergePartialFromCodedStream(
   ::google::protobuf::uint32 tag;
   // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Quest)
   for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
@@ -472,15 +580,16 @@ bool Quest::MergePartialFromCodedStream(
         break;
       }
 
-      // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
       case 2: {
         if (tag == 18) {
          parse_Info:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
-               input, mutable_info()));
+                input, add_info()));
         } else {
           goto handle_unusual;
         }
+        if (input->ExpectTag(18)) goto parse_Info;
         if (input->ExpectTag(26)) goto parse_Model;
         break;
       }
@@ -579,20 +688,88 @@ bool Quest::MergePartialFromCodedStream(
           goto handle_unusual;
         }
         if (input->ExpectTag(74)) goto parse_TimeSeries;
-        if (input->ExpectTag(82)) goto parse_Simulation;
+        if (input->ExpectTag(82)) goto parse_Compute_Resource_Manager;
         break;
       }
 
-      // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+      // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
       case 10: {
         if (tag == 82) {
+         parse_Compute_Resource_Manager:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_compute_resource_manager()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(90)) goto parse_Simulation;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
+      case 11: {
+        if (tag == 90) {
          parse_Simulation:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                 input, add_simulation()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(82)) goto parse_Simulation;
+        if (input->ExpectTag(90)) goto parse_Simulation;
+        if (input->ExpectTag(170)) goto parse_Simulation_Deterministic_Approximation;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+      case 21: {
+        if (tag == 170) {
+         parse_Simulation_Deterministic_Approximation:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_simulation_deterministic_approximation()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(170)) goto parse_Simulation_Deterministic_Approximation;
+        if (input->ExpectTag(178)) goto parse_Simulation_Stochastic_Repeat;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+      case 22: {
+        if (tag == 178) {
+         parse_Simulation_Stochastic_Repeat:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_simulation_stochastic_repeat()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(178)) goto parse_Simulation_Stochastic_Repeat;
+        if (input->ExpectTag(242)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+      case 30: {
+        if (tag == 242) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(802)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+      case 100: {
+        if (tag == 802) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(802)) goto parse_InfoBlock;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -632,10 +809,10 @@ void Quest::SerializeWithCachedSizes(
       1, this->sourcefile(i), output);
   }
 
-  // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
-  if (has_info()) {
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+  for (int i = 0; i < this->info_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      2, this->info(), output);
+      2, this->info(i), output);
   }
 
   // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
@@ -680,10 +857,40 @@ void Quest::SerializeWithCachedSizes(
       9, this->timeseries(i), output);
   }
 
-  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
+  if (has_compute_resource_manager()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      10, this->compute_resource_manager(), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
   for (int i = 0; i < this->simulation_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      10, this->simulation(i), output);
+      11, this->simulation(i), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+  for (int i = 0; i < this->simulation_deterministic_approximation_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      21, this->simulation_deterministic_approximation(i), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+  for (int i = 0; i < this->simulation_stochastic_repeat_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      22, this->simulation_stochastic_repeat(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      30, this->best_name(), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      100, this->infoblock(i), output);
   }
 
   if (!unknown_fields().empty()) {
@@ -706,11 +913,11 @@ void Quest::SerializeWithCachedSizes(
       WriteStringToArray(1, this->sourcefile(i), target);
   }
 
-  // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
-  if (has_info()) {
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+  for (int i = 0; i < this->info_size(); i++) {
     target = ::google::protobuf::internal::WireFormatLite::
       WriteMessageNoVirtualToArray(
-        2, this->info(), target);
+        2, this->info(i), target);
   }
 
   // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
@@ -762,11 +969,46 @@ void Quest::SerializeWithCachedSizes(
         9, this->timeseries(i), target);
   }
 
-  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
+  if (has_compute_resource_manager()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        10, this->compute_resource_manager(), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
   for (int i = 0; i < this->simulation_size(); i++) {
     target = ::google::protobuf::internal::WireFormatLite::
       WriteMessageNoVirtualToArray(
-        10, this->simulation(i), target);
+        11, this->simulation(i), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+  for (int i = 0; i < this->simulation_deterministic_approximation_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        21, this->simulation_deterministic_approximation(i), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+  for (int i = 0; i < this->simulation_stochastic_repeat_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        22, this->simulation_stochastic_repeat(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        30, this->best_name(), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        100, this->infoblock(i), target);
   }
 
   if (!unknown_fields().empty()) {
@@ -780,12 +1022,21 @@ void Quest::SerializeWithCachedSizes(
 int Quest::ByteSize() const {
   int total_size = 0;
 
-  if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
-    // optional .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
-    if (has_info()) {
+  if (_has_bits_[3 / 32] & (0xffu << (3 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 30;
+    if (has_best_name()) {
+      total_size += 2 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
+  }
+  if (_has_bits_[11 / 32] & (0xffu << (11 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 10;
+    if (has_compute_resource_manager()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->info());
+          this->compute_resource_manager());
     }
 
   }
@@ -794,6 +1045,22 @@ int Quest::ByteSize() const {
   for (int i = 0; i < this->sourcefile_size(); i++) {
     total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
       this->sourcefile(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 100;
+  total_size += 2 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Source Info = 2;
+  total_size += 1 * this->info_size();
+  for (int i = 0; i < this->info_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->info(i));
   }
 
   // repeated .Evolvix.Internal_Rep.Protobuf.Model_Category Model = 3;
@@ -852,12 +1119,28 @@ int Quest::ByteSize() const {
         this->timeseries(i));
   }
 
-  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 10;
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation = 11;
   total_size += 1 * this->simulation_size();
   for (int i = 0; i < this->simulation_size(); i++) {
     total_size +=
       ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
         this->simulation(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Deterministic_Approximation = 21;
+  total_size += 2 * this->simulation_deterministic_approximation_size();
+  for (int i = 0; i < this->simulation_deterministic_approximation_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->simulation_deterministic_approximation(i));
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.Simulation_Category Simulation_Stochastic_Repeat = 22;
+  total_size += 2 * this->simulation_stochastic_repeat_size();
+  for (int i = 0; i < this->simulation_stochastic_repeat_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->simulation_stochastic_repeat(i));
   }
 
   if (!unknown_fields().empty()) {
@@ -886,6 +1169,8 @@ void Quest::MergeFrom(const ::google::protobuf::Message& from) {
 void Quest::MergeFrom(const Quest& from) {
   GOOGLE_CHECK_NE(&from, this);
   sourcefile_.MergeFrom(from.sourcefile_);
+  infoblock_.MergeFrom(from.infoblock_);
+  info_.MergeFrom(from.info_);
   model_.MergeFrom(from.model_);
   query_.MergeFrom(from.query_);
   task_.MergeFrom(from.task_);
@@ -894,9 +1179,16 @@ void Quest::MergeFrom(const Quest& from) {
   rate_.MergeFrom(from.rate_);
   timeseries_.MergeFrom(from.timeseries_);
   simulation_.MergeFrom(from.simulation_);
-  if (from._has_bits_[1 / 32] & (0xffu << (1 % 32))) {
-    if (from.has_info()) {
-      mutable_info()->::Evolvix::Internal_Rep::Protobuf::InfoBlock_Source::MergeFrom(from.info());
+  simulation_deterministic_approximation_.MergeFrom(from.simulation_deterministic_approximation_);
+  simulation_stochastic_repeat_.MergeFrom(from.simulation_stochastic_repeat_);
+  if (from._has_bits_[3 / 32] & (0xffu << (3 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
+  }
+  if (from._has_bits_[11 / 32] & (0xffu << (11 % 32))) {
+    if (from.has_compute_resource_manager()) {
+      mutable_compute_resource_manager()->::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type::MergeFrom(from.compute_resource_manager());
     }
   }
   mutable_unknown_fields()->MergeFrom(from.unknown_fields());
@@ -922,7 +1214,9 @@ bool Quest::IsInitialized() const {
 void Quest::Swap(Quest* other) {
   if (other != this) {
     sourcefile_.Swap(&other->sourcefile_);
-    std::swap(info_, other->info_);
+    infoblock_.Swap(&other->infoblock_);
+    info_.Swap(&other->info_);
+    std::swap(best_name_, other->best_name_);
     model_.Swap(&other->model_);
     query_.Swap(&other->query_);
     task_.Swap(&other->task_);
@@ -930,7 +1224,10 @@ void Quest::Swap(Quest* other) {
     action_.Swap(&other->action_);
     rate_.Swap(&other->rate_);
     timeseries_.Swap(&other->timeseries_);
+    std::swap(compute_resource_manager_, other->compute_resource_manager_);
     simulation_.Swap(&other->simulation_);
+    simulation_deterministic_approximation_.Swap(&other->simulation_deterministic_approximation_);
+    simulation_stochastic_repeat_.Swap(&other->simulation_stochastic_repeat_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
     _unknown_fields_.Swap(&other->_unknown_fields_);
     std::swap(_cached_size_, other->_cached_size_);
@@ -949,6 +1246,8 @@ void Quest::Swap(Quest* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Model_Category::kBESTNameFieldNumber;
+const int Model_Category::kInfoBlockFieldNumber;
 const int Model_Category::kGeneralFieldNumber;
 const int Model_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -960,6 +1259,7 @@ Model_Category::Model_Category()
 }
 
 void Model_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Model_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Model_Sections::default_instance());
 }
@@ -973,6 +1273,7 @@ Model_Category::Model_Category(const Model_Category& from)
 
 void Model_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -985,6 +1286,7 @@ Model_Category::~Model_Category() {
 
 void Model_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -1012,7 +1314,10 @@ Model_Category* Model_Category::New() const {
 }
 
 void Model_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1020,6 +1325,7 @@ void Model_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Model_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -1052,6 +1358,33 @@ bool Model_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -1096,6 +1429,18 @@ void Model_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -1120,6 +1465,20 @@ void Model_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -1132,6 +1491,13 @@ int Model_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -1147,6 +1513,14 @@ int Model_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -1172,7 +1546,11 @@ void Model_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Model_Category::MergeFrom(const Model_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -1202,6 +1580,8 @@ bool Model_Category::IsInitialized() const {
 
 void Model_Category::Swap(Model_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -1222,6 +1602,8 @@ void Model_Category::Swap(Model_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Query_Category::kBESTNameFieldNumber;
+const int Query_Category::kInfoBlockFieldNumber;
 const int Query_Category::kGeneralFieldNumber;
 const int Query_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -1233,6 +1615,7 @@ Query_Category::Query_Category()
 }
 
 void Query_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Query_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Query_Sections::default_instance());
 }
@@ -1246,6 +1629,7 @@ Query_Category::Query_Category(const Query_Category& from)
 
 void Query_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -1258,6 +1642,7 @@ Query_Category::~Query_Category() {
 
 void Query_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -1285,7 +1670,10 @@ Query_Category* Query_Category::New() const {
 }
 
 void Query_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1293,6 +1681,7 @@ void Query_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Query_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -1325,6 +1714,33 @@ bool Query_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -1369,6 +1785,18 @@ void Query_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -1393,6 +1821,20 @@ void Query_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -1405,6 +1847,13 @@ int Query_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -1420,6 +1869,14 @@ int Query_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -1445,7 +1902,11 @@ void Query_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Query_Category::MergeFrom(const Query_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -1475,6 +1936,8 @@ bool Query_Category::IsInitialized() const {
 
 void Query_Category::Swap(Query_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -1495,6 +1958,8 @@ void Query_Category::Swap(Query_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Task_Category::kBESTNameFieldNumber;
+const int Task_Category::kInfoBlockFieldNumber;
 const int Task_Category::kGeneralFieldNumber;
 const int Task_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -1506,6 +1971,7 @@ Task_Category::Task_Category()
 }
 
 void Task_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Task_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Task_Sections::default_instance());
 }
@@ -1519,6 +1985,7 @@ Task_Category::Task_Category(const Task_Category& from)
 
 void Task_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -1531,6 +1998,7 @@ Task_Category::~Task_Category() {
 
 void Task_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -1558,7 +2026,10 @@ Task_Category* Task_Category::New() const {
 }
 
 void Task_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1566,6 +2037,7 @@ void Task_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Task_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -1598,6 +2070,33 @@ bool Task_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -1642,6 +2141,18 @@ void Task_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -1666,6 +2177,20 @@ void Task_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -1678,6 +2203,13 @@ int Task_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -1693,6 +2225,14 @@ int Task_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -1718,7 +2258,11 @@ void Task_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Task_Category::MergeFrom(const Task_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -1748,6 +2292,8 @@ bool Task_Category::IsInitialized() const {
 
 void Task_Category::Swap(Task_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -1768,6 +2314,8 @@ void Task_Category::Swap(Task_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Part_Category::kBESTNameFieldNumber;
+const int Part_Category::kInfoBlockFieldNumber;
 const int Part_Category::kGeneralFieldNumber;
 const int Part_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -1779,6 +2327,7 @@ Part_Category::Part_Category()
 }
 
 void Part_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Part_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Part_Sections::default_instance());
 }
@@ -1792,6 +2341,7 @@ Part_Category::Part_Category(const Part_Category& from)
 
 void Part_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -1804,6 +2354,7 @@ Part_Category::~Part_Category() {
 
 void Part_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -1831,7 +2382,10 @@ Part_Category* Part_Category::New() const {
 }
 
 void Part_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -1839,6 +2393,7 @@ void Part_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Part_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -1871,6 +2426,33 @@ bool Part_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -1915,6 +2497,18 @@ void Part_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -1939,6 +2533,20 @@ void Part_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -1951,6 +2559,13 @@ int Part_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -1966,6 +2581,14 @@ int Part_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -1991,7 +2614,11 @@ void Part_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Part_Category::MergeFrom(const Part_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -2021,6 +2648,8 @@ bool Part_Category::IsInitialized() const {
 
 void Part_Category::Swap(Part_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -2041,6 +2670,364 @@ void Part_Category::Swap(Part_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Compartment_Type::kBESTNameFieldNumber;
+const int Compartment_Type::kInfoBlockFieldNumber;
+const int Compartment_Type::kGeneralFieldNumber;
+const int Compartment_Type::kSpecificFieldNumber;
+#endif  // !_MSC_VER
+
+Compartment_Type::Compartment_Type()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+}
+
+void Compartment_Type::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
+  general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
+  specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment*>(&::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment::default_instance());
+}
+
+Compartment_Type::Compartment_Type(const Compartment_Type& from)
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  MergeFrom(from);
+  // @@protoc_insertion_point(copy_constructor:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+}
+
+void Compartment_Type::SharedCtor() {
+  _cached_size_ = 0;
+  best_name_ = NULL;
+  general_ = NULL;
+  specific_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+Compartment_Type::~Compartment_Type() {
+  // @@protoc_insertion_point(destructor:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  SharedDtor();
+}
+
+void Compartment_Type::SharedDtor() {
+  if (this != default_instance_) {
+    delete best_name_;
+    delete general_;
+    delete specific_;
+  }
+}
+
+void Compartment_Type::SetCachedSize(int size) const {
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+}
+const ::google::protobuf::Descriptor* Compartment_Type::descriptor() {
+  protobuf_AssignDescriptorsOnce();
+  return Compartment_Type_descriptor_;
+}
+
+const Compartment_Type& Compartment_Type::default_instance() {
+  if (default_instance_ == NULL) protobuf_AddDesc_Evolvix_5fProtobuf_5fFull_2eproto();
+  return *default_instance_;
+}
+
+Compartment_Type* Compartment_Type::default_instance_ = NULL;
+
+Compartment_Type* Compartment_Type::New() const {
+  return new Compartment_Type;
+}
+
+void Compartment_Type::Clear() {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
+    if (has_general()) {
+      if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
+    }
+    if (has_specific()) {
+      if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment::Clear();
+    }
+  }
+  infoblock_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+bool Compartment_Type::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_general()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_Specific;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_Specific:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  return false;
+#undef DO_
+}
+
+void Compartment_Type::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+  if (has_general()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->general(), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+  if (has_specific()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      2, this->specific(), output);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+}
+
+::google::protobuf::uint8* Compartment_Type::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+  if (has_general()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->general(), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+  if (has_specific()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->specific(), target);
+  }
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Evolvix.Internal_Rep.Protobuf.Compartment_Type)
+  return target;
+}
+
+int Compartment_Type::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
+    if (has_general()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->general());
+    }
+
+    // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Specific = 2;
+    if (has_specific()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->specific());
+    }
+
+  }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}
+
+void Compartment_Type::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const Compartment_Type* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const Compartment_Type*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}
+
+void Compartment_Type::MergeFrom(const Compartment_Type& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
+  if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
+    if (from.has_general()) {
+      mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
+    }
+    if (from.has_specific()) {
+      mutable_specific()->::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment::MergeFrom(from.specific());
+    }
+  }
+  mutable_unknown_fields()->MergeFrom(from.unknown_fields());
+}
+
+void Compartment_Type::CopyFrom(const ::google::protobuf::Message& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void Compartment_Type::CopyFrom(const Compartment_Type& from) {
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool Compartment_Type::IsInitialized() const {
+
+  return true;
+}
+
+void Compartment_Type::Swap(Compartment_Type* other) {
+  if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
+    std::swap(general_, other->general_);
+    std::swap(specific_, other->specific_);
+    std::swap(_has_bits_[0], other->_has_bits_[0]);
+    _unknown_fields_.Swap(&other->_unknown_fields_);
+    std::swap(_cached_size_, other->_cached_size_);
+  }
+}
+
+::google::protobuf::Metadata Compartment_Type::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Compartment_Type_descriptor_;
+  metadata.reflection = Compartment_Type_reflection_;
+  return metadata;
+}
+
+
+// ===================================================================
+
+#ifndef _MSC_VER
+const int Action_Category::kBESTNameFieldNumber;
+const int Action_Category::kInfoBlockFieldNumber;
 const int Action_Category::kGeneralFieldNumber;
 const int Action_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -2052,6 +3039,7 @@ Action_Category::Action_Category()
 }
 
 void Action_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Action_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Action_Sections::default_instance());
 }
@@ -2065,6 +3053,7 @@ Action_Category::Action_Category(const Action_Category& from)
 
 void Action_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -2077,6 +3066,7 @@ Action_Category::~Action_Category() {
 
 void Action_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -2104,7 +3094,10 @@ Action_Category* Action_Category::New() const {
 }
 
 void Action_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2112,6 +3105,7 @@ void Action_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Action_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2144,6 +3138,33 @@ bool Action_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -2188,6 +3209,18 @@ void Action_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -2212,6 +3245,20 @@ void Action_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -2224,6 +3271,13 @@ int Action_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -2239,6 +3293,14 @@ int Action_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -2264,7 +3326,11 @@ void Action_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Action_Category::MergeFrom(const Action_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -2294,6 +3360,8 @@ bool Action_Category::IsInitialized() const {
 
 void Action_Category::Swap(Action_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -2314,6 +3382,8 @@ void Action_Category::Swap(Action_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Rate_Category::kBESTNameFieldNumber;
+const int Rate_Category::kInfoBlockFieldNumber;
 const int Rate_Category::kGeneralFieldNumber;
 const int Rate_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -2325,6 +3395,7 @@ Rate_Category::Rate_Category()
 }
 
 void Rate_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Rate_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Rate_Sections::default_instance());
 }
@@ -2338,6 +3409,7 @@ Rate_Category::Rate_Category(const Rate_Category& from)
 
 void Rate_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -2350,6 +3422,7 @@ Rate_Category::~Rate_Category() {
 
 void Rate_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -2377,7 +3450,10 @@ Rate_Category* Rate_Category::New() const {
 }
 
 void Rate_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2385,6 +3461,7 @@ void Rate_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Rate_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2417,6 +3494,33 @@ bool Rate_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -2461,6 +3565,18 @@ void Rate_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -2485,6 +3601,20 @@ void Rate_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -2497,6 +3627,13 @@ int Rate_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -2512,6 +3649,14 @@ int Rate_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -2537,7 +3682,11 @@ void Rate_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Rate_Category::MergeFrom(const Rate_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -2567,6 +3716,8 @@ bool Rate_Category::IsInitialized() const {
 
 void Rate_Category::Swap(Rate_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -2587,6 +3738,8 @@ void Rate_Category::Swap(Rate_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int TimeSeries_Category::kBESTNameFieldNumber;
+const int TimeSeries_Category::kInfoBlockFieldNumber;
 const int TimeSeries_Category::kGeneralFieldNumber;
 const int TimeSeries_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -2598,6 +3751,7 @@ TimeSeries_Category::TimeSeries_Category()
 }
 
 void TimeSeries_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::TimeSeries_Sections*>(&::Evolvix::Internal_Rep::Protobuf::TimeSeries_Sections::default_instance());
 }
@@ -2611,6 +3765,7 @@ TimeSeries_Category::TimeSeries_Category(const TimeSeries_Category& from)
 
 void TimeSeries_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -2623,6 +3778,7 @@ TimeSeries_Category::~TimeSeries_Category() {
 
 void TimeSeries_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -2650,7 +3806,10 @@ TimeSeries_Category* TimeSeries_Category::New() const {
 }
 
 void TimeSeries_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2658,6 +3817,7 @@ void TimeSeries_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::TimeSeries_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2690,6 +3850,33 @@ bool TimeSeries_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -2734,6 +3921,18 @@ void TimeSeries_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -2758,6 +3957,20 @@ void TimeSeries_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -2770,6 +3983,13 @@ int TimeSeries_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -2785,6 +4005,14 @@ int TimeSeries_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -2810,7 +4038,11 @@ void TimeSeries_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void TimeSeries_Category::MergeFrom(const TimeSeries_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -2840,6 +4072,8 @@ bool TimeSeries_Category::IsInitialized() const {
 
 void TimeSeries_Category::Swap(TimeSeries_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);
@@ -2860,6 +4094,8 @@ void TimeSeries_Category::Swap(TimeSeries_Category* other) {
 // ===================================================================
 
 #ifndef _MSC_VER
+const int Simulation_Category::kBESTNameFieldNumber;
+const int Simulation_Category::kInfoBlockFieldNumber;
 const int Simulation_Category::kGeneralFieldNumber;
 const int Simulation_Category::kSpecificFieldNumber;
 #endif  // !_MSC_VER
@@ -2871,6 +4107,7 @@ Simulation_Category::Simulation_Category()
 }
 
 void Simulation_Category::InitAsDefaultInstance() {
+  best_name_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type*>(&::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::default_instance());
   general_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Item_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Item_Sections::default_instance());
   specific_ = const_cast< ::Evolvix::Internal_Rep::Protobuf::Simulation_Sections*>(&::Evolvix::Internal_Rep::Protobuf::Simulation_Sections::default_instance());
 }
@@ -2884,6 +4121,7 @@ Simulation_Category::Simulation_Category(const Simulation_Category& from)
 
 void Simulation_Category::SharedCtor() {
   _cached_size_ = 0;
+  best_name_ = NULL;
   general_ = NULL;
   specific_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
@@ -2896,6 +4134,7 @@ Simulation_Category::~Simulation_Category() {
 
 void Simulation_Category::SharedDtor() {
   if (this != default_instance_) {
+    delete best_name_;
     delete general_;
     delete specific_;
   }
@@ -2923,7 +4162,10 @@ Simulation_Category* Simulation_Category::New() const {
 }
 
 void Simulation_Category::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
+  if (_has_bits_[0 / 32] & 13) {
+    if (has_best_name()) {
+      if (best_name_ != NULL) best_name_->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::Clear();
+    }
     if (has_general()) {
       if (general_ != NULL) general_->::Evolvix::Internal_Rep::Protobuf::Item_Sections::Clear();
     }
@@ -2931,6 +4173,7 @@ void Simulation_Category::Clear() {
       if (specific_ != NULL) specific_->::Evolvix::Internal_Rep::Protobuf::Simulation_Sections::Clear();
     }
   }
+  infoblock_.Clear();
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
   mutable_unknown_fields()->Clear();
 }
@@ -2963,6 +4206,33 @@ bool Simulation_Category::MergePartialFromCodedStream(
          parse_Specific:
           DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
                input, mutable_specific()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        break;
+      }
+
+      // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_InfoBlock:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_infoblock()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(26)) goto parse_InfoBlock;
+        if (input->ExpectTag(34)) goto parse_BEST_Name;
+        break;
+      }
+
+      // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_BEST_Name:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_best_name()));
         } else {
           goto handle_unusual;
         }
@@ -3007,6 +4277,18 @@ void Simulation_Category::SerializeWithCachedSizes(
       2, this->specific(), output);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->infoblock(i), output);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      4, this->best_name(), output);
+  }
+
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
@@ -3031,6 +4313,20 @@ void Simulation_Category::SerializeWithCachedSizes(
         2, this->specific(), target);
   }
 
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->infoblock(i), target);
+  }
+
+  // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+  if (has_best_name()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->best_name(), target);
+  }
+
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
@@ -3043,6 +4339,13 @@ int Simulation_Category::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .Evolvix.Internal_Rep.Protobuf.BEST_Name_Type BEST_Name = 4;
+    if (has_best_name()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->best_name());
+    }
+
     // optional .Evolvix.Internal_Rep.Protobuf.Item_Sections General = 1;
     if (has_general()) {
       total_size += 1 +
@@ -3058,6 +4361,14 @@ int Simulation_Category::ByteSize() const {
     }
 
   }
+  // repeated .Evolvix.Internal_Rep.Protobuf.InfoBlock_Type InfoBlock = 3;
+  total_size += 1 * this->infoblock_size();
+  for (int i = 0; i < this->infoblock_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->infoblock(i));
+  }
+
   if (!unknown_fields().empty()) {
     total_size +=
       ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
@@ -3083,7 +4394,11 @@ void Simulation_Category::MergeFrom(const ::google::protobuf::Message& from) {
 
 void Simulation_Category::MergeFrom(const Simulation_Category& from) {
   GOOGLE_CHECK_NE(&from, this);
+  infoblock_.MergeFrom(from.infoblock_);
   if (from._has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    if (from.has_best_name()) {
+      mutable_best_name()->::Evolvix::Internal_Rep::Protobuf::BEST_Name_Type::MergeFrom(from.best_name());
+    }
     if (from.has_general()) {
       mutable_general()->::Evolvix::Internal_Rep::Protobuf::Item_Sections::MergeFrom(from.general());
     }
@@ -3113,6 +4428,8 @@ bool Simulation_Category::IsInitialized() const {
 
 void Simulation_Category::Swap(Simulation_Category* other) {
   if (other != this) {
+    std::swap(best_name_, other->best_name_);
+    infoblock_.Swap(&other->infoblock_);
     std::swap(general_, other->general_);
     std::swap(specific_, other->specific_);
     std::swap(_has_bits_[0], other->_has_bits_[0]);

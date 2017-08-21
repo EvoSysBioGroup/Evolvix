@@ -26,7 +26,6 @@
 #include <google/protobuf/generated_enum_reflection.h>
 #include <google/protobuf/unknown_field_set.h>
 #include "Evolvix_Protobuf_Basic.pb.h"
-#include "Evolvix_Protobuf_General.pb.h"
 // @@protoc_insertion_point(includes)
 
 namespace Evolvix {
@@ -38,12 +37,11 @@ void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
 void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
 void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
 
+class Task_Sections;
+class Query_Sections;
 class Model_Sections;
-class MassActionAlgebra_Model;
 class MassActionAlgebra_Compartment;
 class MassActionAlgebra_Part;
-class Query_Sections;
-class Task_Sections;
 class Part_Sections;
 class Part_Is_Section_Fields;
 class Part_Does_Section_Fields;
@@ -72,6 +70,10 @@ class Field_Rate_Equation_ExponentialWaitingTime_Rate_Equation_Parameter;
 class Field_TimeSeries_Amount_Details;
 class Field_TimeSeries_Amount_Details_Observed_Item;
 class Field_Simulation_Details_SSA_SDM;
+class Compute_Environment;
+class Limit_Compute_Type;
+class Limit_Enforceable_Type;
+class Compute_Resource_Manager_Type;
 class Field_Simulation_Details_DAE_IDAS_dense;
 
 enum Field_Part_Population_PopulationType_Enum {
@@ -104,14 +106,14 @@ inline bool Field_Part_Population_PopulationType_Enum_Parse(
 }
 // ===================================================================
 
-class Model_Sections : public ::google::protobuf::Message {
+class Task_Sections : public ::google::protobuf::Message {
  public:
-  Model_Sections();
-  virtual ~Model_Sections();
+  Task_Sections();
+  virtual ~Task_Sections();
 
-  Model_Sections(const Model_Sections& from);
+  Task_Sections(const Task_Sections& from);
 
-  inline Model_Sections& operator=(const Model_Sections& from) {
+  inline Task_Sections& operator=(const Task_Sections& from) {
     CopyFrom(from);
     return *this;
   }
@@ -125,17 +127,17 @@ class Model_Sections : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const Model_Sections& default_instance();
+  static const Task_Sections& default_instance();
 
-  void Swap(Model_Sections* other);
+  void Swap(Task_Sections* other);
 
   // implements Message ----------------------------------------------
 
-  Model_Sections* New() const;
+  Task_Sections* New() const;
   void CopyFrom(const ::google::protobuf::Message& from);
   void MergeFrom(const ::google::protobuf::Message& from);
-  void CopyFrom(const Model_Sections& from);
-  void MergeFrom(const Model_Sections& from);
+  void CopyFrom(const Task_Sections& from);
+  void MergeFrom(const Task_Sections& from);
   void Clear();
   bool IsInitialized() const;
 
@@ -157,1000 +159,49 @@ class Model_Sections : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
-  // optional string Model_Type = 1;
-  inline bool has_model_type() const;
-  inline void clear_model_type();
-  static const int kModelTypeFieldNumber = 1;
-  inline const ::std::string& model_type() const;
-  inline void set_model_type(const ::std::string& value);
-  inline void set_model_type(const char* value);
-  inline void set_model_type(const char* value, size_t size);
-  inline ::std::string* mutable_model_type();
-  inline ::std::string* release_model_type();
-  inline void set_allocated_model_type(::std::string* model_type);
+  // optional string Task_Type = 1;
+  inline bool has_task_type() const;
+  inline void clear_task_type();
+  static const int kTaskTypeFieldNumber = 1;
+  inline const ::std::string& task_type() const;
+  inline void set_task_type(const ::std::string& value);
+  inline void set_task_type(const char* value);
+  inline void set_task_type(const char* value, size_t size);
+  inline ::std::string* mutable_task_type();
+  inline ::std::string* release_task_type();
+  inline void set_allocated_task_type(::std::string* task_type);
 
-  // optional string Model_Definition_Error = 2;
-  inline bool has_model_definition_error() const;
-  inline void clear_model_definition_error();
-  static const int kModelDefinitionErrorFieldNumber = 2;
-  inline const ::std::string& model_definition_error() const;
-  inline void set_model_definition_error(const ::std::string& value);
-  inline void set_model_definition_error(const char* value);
-  inline void set_model_definition_error(const char* value, size_t size);
-  inline ::std::string* mutable_model_definition_error();
-  inline ::std::string* release_model_definition_error();
-  inline void set_allocated_model_definition_error(::std::string* model_definition_error);
+  // optional string Task_Definition_Error = 2;
+  inline bool has_task_definition_error() const;
+  inline void clear_task_definition_error();
+  static const int kTaskDefinitionErrorFieldNumber = 2;
+  inline const ::std::string& task_definition_error() const;
+  inline void set_task_definition_error(const ::std::string& value);
+  inline void set_task_definition_error(const char* value);
+  inline void set_task_definition_error(const char* value, size_t size);
+  inline ::std::string* mutable_task_definition_error();
+  inline ::std::string* release_task_definition_error();
+  inline void set_allocated_task_definition_error(::std::string* task_definition_error);
 
-  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Model_Sections)
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Task_Sections)
  private:
-  inline void set_has_model_type();
-  inline void clear_has_model_type();
-  inline void set_has_model_definition_error();
-  inline void clear_has_model_definition_error();
+  inline void set_has_task_type();
+  inline void clear_has_task_type();
+  inline void set_has_task_definition_error();
+  inline void clear_has_task_definition_error();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
-  ::std::string* model_type_;
-  ::std::string* model_definition_error_;
+  ::std::string* task_type_;
+  ::std::string* task_definition_error_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
 
   void InitAsDefaultInstance();
-  static Model_Sections* default_instance_;
-};
-// -------------------------------------------------------------------
-
-class MassActionAlgebra_Model : public ::google::protobuf::Message {
- public:
-  MassActionAlgebra_Model();
-  virtual ~MassActionAlgebra_Model();
-
-  MassActionAlgebra_Model(const MassActionAlgebra_Model& from);
-
-  inline MassActionAlgebra_Model& operator=(const MassActionAlgebra_Model& from) {
-    CopyFrom(from);
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
-    return _unknown_fields_;
-  }
-
-  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
-    return &_unknown_fields_;
-  }
-
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MassActionAlgebra_Model& default_instance();
-
-  void Swap(MassActionAlgebra_Model* other);
-
-  // implements Message ----------------------------------------------
-
-  MassActionAlgebra_Model* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
-  void CopyFrom(const MassActionAlgebra_Model& from);
-  void MergeFrom(const MassActionAlgebra_Model& from);
-  void Clear();
-  bool IsInitialized() const;
-
-  int ByteSize() const;
-  bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
-  void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }
-  private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  public:
-  ::google::protobuf::Metadata GetMetadata() const;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  // optional string Name_Brief = 31;
-  inline bool has_name_brief() const;
-  inline void clear_name_brief();
-  static const int kNameBriefFieldNumber = 31;
-  inline const ::std::string& name_brief() const;
-  inline void set_name_brief(const ::std::string& value);
-  inline void set_name_brief(const char* value);
-  inline void set_name_brief(const char* value, size_t size);
-  inline ::std::string* mutable_name_brief();
-  inline ::std::string* release_name_brief();
-  inline void set_allocated_name_brief(::std::string* name_brief);
-
-  // optional string Name_Explicit = 32;
-  inline bool has_name_explicit() const;
-  inline void clear_name_explicit();
-  static const int kNameExplicitFieldNumber = 32;
-  inline const ::std::string& name_explicit() const;
-  inline void set_name_explicit(const ::std::string& value);
-  inline void set_name_explicit(const char* value);
-  inline void set_name_explicit(const char* value, size_t size);
-  inline ::std::string* mutable_name_explicit();
-  inline ::std::string* release_name_explicit();
-  inline void set_allocated_name_explicit(::std::string* name_explicit);
-
-  // optional string Name_Summarizing = 33;
-  inline bool has_name_summarizing() const;
-  inline void clear_name_summarizing();
-  static const int kNameSummarizingFieldNumber = 33;
-  inline const ::std::string& name_summarizing() const;
-  inline void set_name_summarizing(const ::std::string& value);
-  inline void set_name_summarizing(const char* value);
-  inline void set_name_summarizing(const char* value, size_t size);
-  inline ::std::string* mutable_name_summarizing();
-  inline ::std::string* release_name_summarizing();
-  inline void set_allocated_name_summarizing(::std::string* name_summarizing);
-
-  // optional string Name_Technical = 34;
-  inline bool has_name_technical() const;
-  inline void clear_name_technical();
-  static const int kNameTechnicalFieldNumber = 34;
-  inline const ::std::string& name_technical() const;
-  inline void set_name_technical(const ::std::string& value);
-  inline void set_name_technical(const char* value);
-  inline void set_name_technical(const char* value, size_t size);
-  inline ::std::string* mutable_name_technical();
-  inline ::std::string* release_name_technical();
-  inline void set_allocated_name_technical(::std::string* name_technical);
-
-  // repeated string Name_Synonyms = 35;
-  inline int name_synonyms_size() const;
-  inline void clear_name_synonyms();
-  static const int kNameSynonymsFieldNumber = 35;
-  inline const ::std::string& name_synonyms(int index) const;
-  inline ::std::string* mutable_name_synonyms(int index);
-  inline void set_name_synonyms(int index, const ::std::string& value);
-  inline void set_name_synonyms(int index, const char* value);
-  inline void set_name_synonyms(int index, const char* value, size_t size);
-  inline ::std::string* add_name_synonyms();
-  inline void add_name_synonyms(const ::std::string& value);
-  inline void add_name_synonyms(const char* value);
-  inline void add_name_synonyms(const char* value, size_t size);
-  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& name_synonyms() const;
-  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_name_synonyms();
-
-  // optional string Model_InfoBlock = 1;
-  inline bool has_model_infoblock() const;
-  inline void clear_model_infoblock();
-  static const int kModelInfoBlockFieldNumber = 1;
-  inline const ::std::string& model_infoblock() const;
-  inline void set_model_infoblock(const ::std::string& value);
-  inline void set_model_infoblock(const char* value);
-  inline void set_model_infoblock(const char* value, size_t size);
-  inline ::std::string* mutable_model_infoblock();
-  inline ::std::string* release_model_infoblock();
-  inline void set_allocated_model_infoblock(::std::string* model_infoblock);
-
-  // optional string Model_Errors = 2;
-  inline bool has_model_errors() const;
-  inline void clear_model_errors();
-  static const int kModelErrorsFieldNumber = 2;
-  inline const ::std::string& model_errors() const;
-  inline void set_model_errors(const ::std::string& value);
-  inline void set_model_errors(const char* value);
-  inline void set_model_errors(const char* value, size_t size);
-  inline ::std::string* mutable_model_errors();
-  inline ::std::string* release_model_errors();
-  inline void set_allocated_model_errors(::std::string* model_errors);
-
-  // optional double Time_Current_Simulated = 3 [default = 0];
-  inline bool has_time_current_simulated() const;
-  inline void clear_time_current_simulated();
-  static const int kTimeCurrentSimulatedFieldNumber = 3;
-  inline double time_current_simulated() const;
-  inline void set_time_current_simulated(double value);
-
-  // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
-  inline int compartment_size() const;
-  inline void clear_compartment();
-  static const int kCompartmentFieldNumber = 4;
-  inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& compartment(int index) const;
-  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* mutable_compartment(int index);
-  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* add_compartment();
-  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >&
-      compartment() const;
-  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >*
-      mutable_compartment();
-
-  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model)
- private:
-  inline void set_has_name_brief();
-  inline void clear_has_name_brief();
-  inline void set_has_name_explicit();
-  inline void clear_has_name_explicit();
-  inline void set_has_name_summarizing();
-  inline void clear_has_name_summarizing();
-  inline void set_has_name_technical();
-  inline void clear_has_name_technical();
-  inline void set_has_model_infoblock();
-  inline void clear_has_model_infoblock();
-  inline void set_has_model_errors();
-  inline void clear_has_model_errors();
-  inline void set_has_time_current_simulated();
-  inline void clear_has_time_current_simulated();
-
-  ::google::protobuf::UnknownFieldSet _unknown_fields_;
-
-  ::google::protobuf::uint32 _has_bits_[1];
-  mutable int _cached_size_;
-  ::std::string* name_brief_;
-  ::std::string* name_explicit_;
-  ::std::string* name_summarizing_;
-  ::std::string* name_technical_;
-  ::google::protobuf::RepeatedPtrField< ::std::string> name_synonyms_;
-  ::std::string* model_infoblock_;
-  ::std::string* model_errors_;
-  double time_current_simulated_;
-  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment > compartment_;
-  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
-
-  void InitAsDefaultInstance();
-  static MassActionAlgebra_Model* default_instance_;
-};
-// -------------------------------------------------------------------
-
-class MassActionAlgebra_Compartment : public ::google::protobuf::Message {
- public:
-  MassActionAlgebra_Compartment();
-  virtual ~MassActionAlgebra_Compartment();
-
-  MassActionAlgebra_Compartment(const MassActionAlgebra_Compartment& from);
-
-  inline MassActionAlgebra_Compartment& operator=(const MassActionAlgebra_Compartment& from) {
-    CopyFrom(from);
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
-    return _unknown_fields_;
-  }
-
-  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
-    return &_unknown_fields_;
-  }
-
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MassActionAlgebra_Compartment& default_instance();
-
-  void Swap(MassActionAlgebra_Compartment* other);
-
-  // implements Message ----------------------------------------------
-
-  MassActionAlgebra_Compartment* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
-  void CopyFrom(const MassActionAlgebra_Compartment& from);
-  void MergeFrom(const MassActionAlgebra_Compartment& from);
-  void Clear();
-  bool IsInitialized() const;
-
-  int ByteSize() const;
-  bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
-  void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }
-  private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  public:
-  ::google::protobuf::Metadata GetMetadata() const;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  // optional string Name_Brief = 31;
-  inline bool has_name_brief() const;
-  inline void clear_name_brief();
-  static const int kNameBriefFieldNumber = 31;
-  inline const ::std::string& name_brief() const;
-  inline void set_name_brief(const ::std::string& value);
-  inline void set_name_brief(const char* value);
-  inline void set_name_brief(const char* value, size_t size);
-  inline ::std::string* mutable_name_brief();
-  inline ::std::string* release_name_brief();
-  inline void set_allocated_name_brief(::std::string* name_brief);
-
-  // optional string Name_Explicit = 32;
-  inline bool has_name_explicit() const;
-  inline void clear_name_explicit();
-  static const int kNameExplicitFieldNumber = 32;
-  inline const ::std::string& name_explicit() const;
-  inline void set_name_explicit(const ::std::string& value);
-  inline void set_name_explicit(const char* value);
-  inline void set_name_explicit(const char* value, size_t size);
-  inline ::std::string* mutable_name_explicit();
-  inline ::std::string* release_name_explicit();
-  inline void set_allocated_name_explicit(::std::string* name_explicit);
-
-  // optional string Name_Summarizing = 33;
-  inline bool has_name_summarizing() const;
-  inline void clear_name_summarizing();
-  static const int kNameSummarizingFieldNumber = 33;
-  inline const ::std::string& name_summarizing() const;
-  inline void set_name_summarizing(const ::std::string& value);
-  inline void set_name_summarizing(const char* value);
-  inline void set_name_summarizing(const char* value, size_t size);
-  inline ::std::string* mutable_name_summarizing();
-  inline ::std::string* release_name_summarizing();
-  inline void set_allocated_name_summarizing(::std::string* name_summarizing);
-
-  // optional string Name_Technical = 34;
-  inline bool has_name_technical() const;
-  inline void clear_name_technical();
-  static const int kNameTechnicalFieldNumber = 34;
-  inline const ::std::string& name_technical() const;
-  inline void set_name_technical(const ::std::string& value);
-  inline void set_name_technical(const char* value);
-  inline void set_name_technical(const char* value, size_t size);
-  inline ::std::string* mutable_name_technical();
-  inline ::std::string* release_name_technical();
-  inline void set_allocated_name_technical(::std::string* name_technical);
-
-  // repeated string Name_Synonyms = 35;
-  inline int name_synonyms_size() const;
-  inline void clear_name_synonyms();
-  static const int kNameSynonymsFieldNumber = 35;
-  inline const ::std::string& name_synonyms(int index) const;
-  inline ::std::string* mutable_name_synonyms(int index);
-  inline void set_name_synonyms(int index, const ::std::string& value);
-  inline void set_name_synonyms(int index, const char* value);
-  inline void set_name_synonyms(int index, const char* value, size_t size);
-  inline ::std::string* add_name_synonyms();
-  inline void add_name_synonyms(const ::std::string& value);
-  inline void add_name_synonyms(const char* value);
-  inline void add_name_synonyms(const char* value, size_t size);
-  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& name_synonyms() const;
-  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_name_synonyms();
-
-  // optional double Dimension = 1 [default = 0];
-  inline bool has_dimension() const;
-  inline void clear_dimension();
-  static const int kDimensionFieldNumber = 1;
-  inline double dimension() const;
-  inline void set_dimension(double value);
-
-  // optional double PlacesEach_Size_of_Core = 2 [default = 1];
-  inline bool has_placeseach_size_of_core() const;
-  inline void clear_placeseach_size_of_core();
-  static const int kPlacesEachSizeOfCoreFieldNumber = 2;
-  inline double placeseach_size_of_core() const;
-  inline void set_placeseach_size_of_core(double value);
-
-  // optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
-  inline bool has_placeseach_size_of_boundary() const;
-  inline void clear_placeseach_size_of_boundary();
-  static const int kPlacesEachSizeOfBoundaryFieldNumber = 3;
-  inline double placeseach_size_of_boundary() const;
-  inline void set_placeseach_size_of_boundary(double value);
-
-  // optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
-  inline bool has_placesshut_size_of_inactive_core() const;
-  inline void clear_placesshut_size_of_inactive_core();
-  static const int kPlacesShutSizeOfInactiveCoreFieldNumber = 4;
-  inline double placesshut_size_of_inactive_core() const;
-  inline void set_placesshut_size_of_inactive_core(double value);
-
-  // optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
-  inline bool has_placesshut_size_of_inactive_boundary() const;
-  inline void clear_placesshut_size_of_inactive_boundary();
-  static const int kPlacesShutSizeOfInactiveBoundaryFieldNumber = 5;
-  inline double placesshut_size_of_inactive_boundary() const;
-  inline void set_placesshut_size_of_inactive_boundary(double value);
-
-  // optional double PlacesOpen_Size_of_Core = 6 [default = 1];
-  inline bool has_placesopen_size_of_core() const;
-  inline void clear_placesopen_size_of_core();
-  static const int kPlacesOpenSizeOfCoreFieldNumber = 6;
-  inline double placesopen_size_of_core() const;
-  inline void set_placesopen_size_of_core(double value);
-
-  // optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
-  inline bool has_placesopen_size_of_boundary() const;
-  inline void clear_placesopen_size_of_boundary();
-  static const int kPlacesOpenSizeOfBoundaryFieldNumber = 7;
-  inline double placesopen_size_of_boundary() const;
-  inline void set_placesopen_size_of_boundary(double value);
-
-  // optional double PlacesFree_Size_of_Core = 8 [default = 1];
-  inline bool has_placesfree_size_of_core() const;
-  inline void clear_placesfree_size_of_core();
-  static const int kPlacesFreeSizeOfCoreFieldNumber = 8;
-  inline double placesfree_size_of_core() const;
-  inline void set_placesfree_size_of_core(double value);
-
-  // optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
-  inline bool has_placesfree_size_of_boundary() const;
-  inline void clear_placesfree_size_of_boundary();
-  static const int kPlacesFreeSizeOfBoundaryFieldNumber = 9;
-  inline double placesfree_size_of_boundary() const;
-  inline void set_placesfree_size_of_boundary(double value);
-
-  // optional double PlacesUsed_Size_of_Core = 10 [default = 1];
-  inline bool has_placesused_size_of_core() const;
-  inline void clear_placesused_size_of_core();
-  static const int kPlacesUsedSizeOfCoreFieldNumber = 10;
-  inline double placesused_size_of_core() const;
-  inline void set_placesused_size_of_core(double value);
-
-  // optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
-  inline bool has_placesused_size_of_boundary() const;
-  inline void clear_placesused_size_of_boundary();
-  static const int kPlacesUsedSizeOfBoundaryFieldNumber = 11;
-  inline double placesused_size_of_boundary() const;
-  inline void set_placesused_size_of_boundary(double value);
-
-  // optional double PlacerDice_Size_of_Core = 12 [default = 1];
-  inline bool has_placerdice_size_of_core() const;
-  inline void clear_placerdice_size_of_core();
-  static const int kPlacerDiceSizeOfCoreFieldNumber = 12;
-  inline double placerdice_size_of_core() const;
-  inline void set_placerdice_size_of_core(double value);
-
-  // optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
-  inline bool has_placerdice_size_of_boundary() const;
-  inline void clear_placerdice_size_of_boundary();
-  static const int kPlacerDiceSizeOfBoundaryFieldNumber = 13;
-  inline double placerdice_size_of_boundary() const;
-  inline void set_placerdice_size_of_boundary(double value);
-
-  // optional double Temperature_Core = 14 [default = 1];
-  inline bool has_temperature_core() const;
-  inline void clear_temperature_core();
-  static const int kTemperatureCoreFieldNumber = 14;
-  inline double temperature_core() const;
-  inline void set_temperature_core(double value);
-
-  // optional double Temperature_Boundary = 15 [default = 1];
-  inline bool has_temperature_boundary() const;
-  inline void clear_temperature_boundary();
-  static const int kTemperatureBoundaryFieldNumber = 15;
-  inline double temperature_boundary() const;
-  inline void set_temperature_boundary(double value);
-
-  // optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
-  inline bool has_speed_meanof_allparticlesin_core() const;
-  inline void clear_speed_meanof_allparticlesin_core();
-  static const int kSpeedMeanOfAllParticlesInCoreFieldNumber = 16;
-  inline double speed_meanof_allparticlesin_core() const;
-  inline void set_speed_meanof_allparticlesin_core(double value);
-
-  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
-  inline bool has_speed_meanof_allparticlesin_boundary() const;
-  inline void clear_speed_meanof_allparticlesin_boundary();
-  static const int kSpeedMeanOfAllParticlesInBoundaryFieldNumber = 17;
-  inline double speed_meanof_allparticlesin_boundary() const;
-  inline void set_speed_meanof_allparticlesin_boundary(double value);
-
-  // optional double Pressure_in_Core = 18 [default = 1];
-  inline bool has_pressure_in_core() const;
-  inline void clear_pressure_in_core();
-  static const int kPressureInCoreFieldNumber = 18;
-  inline double pressure_in_core() const;
-  inline void set_pressure_in_core(double value);
-
-  // optional double Pressure_in_Boundary = 19 [default = 1];
-  inline bool has_pressure_in_boundary() const;
-  inline void clear_pressure_in_boundary();
-  static const int kPressureInBoundaryFieldNumber = 19;
-  inline double pressure_in_boundary() const;
-  inline void set_pressure_in_boundary(double value);
-
-  // optional double Pressure_on_InsideBoundary = 20 [default = 1];
-  inline bool has_pressure_on_insideboundary() const;
-  inline void clear_pressure_on_insideboundary();
-  static const int kPressureOnInsideBoundaryFieldNumber = 20;
-  inline double pressure_on_insideboundary() const;
-  inline void set_pressure_on_insideboundary(double value);
-
-  // optional double Pressure_on_OutsideBoundary = 21 [default = 1];
-  inline bool has_pressure_on_outsideboundary() const;
-  inline void clear_pressure_on_outsideboundary();
-  static const int kPressureOnOutsideBoundaryFieldNumber = 21;
-  inline double pressure_on_outsideboundary() const;
-  inline void set_pressure_on_outsideboundary(double value);
-
-  // optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
-  inline bool has_particledensity_per_sizeofcore() const;
-  inline void clear_particledensity_per_sizeofcore();
-  static const int kParticleDensityPerSizeOfCoreFieldNumber = 22;
-  inline double particledensity_per_sizeofcore() const;
-  inline void set_particledensity_per_sizeofcore(double value);
-
-  // optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
-  inline bool has_particledensity_per_sizeofboundary() const;
-  inline void clear_particledensity_per_sizeofboundary();
-  static const int kParticleDensityPerSizeOfBoundaryFieldNumber = 23;
-  inline double particledensity_per_sizeofboundary() const;
-  inline void set_particledensity_per_sizeofboundary(double value);
-
-  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment)
- private:
-  inline void set_has_name_brief();
-  inline void clear_has_name_brief();
-  inline void set_has_name_explicit();
-  inline void clear_has_name_explicit();
-  inline void set_has_name_summarizing();
-  inline void clear_has_name_summarizing();
-  inline void set_has_name_technical();
-  inline void clear_has_name_technical();
-  inline void set_has_dimension();
-  inline void clear_has_dimension();
-  inline void set_has_placeseach_size_of_core();
-  inline void clear_has_placeseach_size_of_core();
-  inline void set_has_placeseach_size_of_boundary();
-  inline void clear_has_placeseach_size_of_boundary();
-  inline void set_has_placesshut_size_of_inactive_core();
-  inline void clear_has_placesshut_size_of_inactive_core();
-  inline void set_has_placesshut_size_of_inactive_boundary();
-  inline void clear_has_placesshut_size_of_inactive_boundary();
-  inline void set_has_placesopen_size_of_core();
-  inline void clear_has_placesopen_size_of_core();
-  inline void set_has_placesopen_size_of_boundary();
-  inline void clear_has_placesopen_size_of_boundary();
-  inline void set_has_placesfree_size_of_core();
-  inline void clear_has_placesfree_size_of_core();
-  inline void set_has_placesfree_size_of_boundary();
-  inline void clear_has_placesfree_size_of_boundary();
-  inline void set_has_placesused_size_of_core();
-  inline void clear_has_placesused_size_of_core();
-  inline void set_has_placesused_size_of_boundary();
-  inline void clear_has_placesused_size_of_boundary();
-  inline void set_has_placerdice_size_of_core();
-  inline void clear_has_placerdice_size_of_core();
-  inline void set_has_placerdice_size_of_boundary();
-  inline void clear_has_placerdice_size_of_boundary();
-  inline void set_has_temperature_core();
-  inline void clear_has_temperature_core();
-  inline void set_has_temperature_boundary();
-  inline void clear_has_temperature_boundary();
-  inline void set_has_speed_meanof_allparticlesin_core();
-  inline void clear_has_speed_meanof_allparticlesin_core();
-  inline void set_has_speed_meanof_allparticlesin_boundary();
-  inline void clear_has_speed_meanof_allparticlesin_boundary();
-  inline void set_has_pressure_in_core();
-  inline void clear_has_pressure_in_core();
-  inline void set_has_pressure_in_boundary();
-  inline void clear_has_pressure_in_boundary();
-  inline void set_has_pressure_on_insideboundary();
-  inline void clear_has_pressure_on_insideboundary();
-  inline void set_has_pressure_on_outsideboundary();
-  inline void clear_has_pressure_on_outsideboundary();
-  inline void set_has_particledensity_per_sizeofcore();
-  inline void clear_has_particledensity_per_sizeofcore();
-  inline void set_has_particledensity_per_sizeofboundary();
-  inline void clear_has_particledensity_per_sizeofboundary();
-
-  ::google::protobuf::UnknownFieldSet _unknown_fields_;
-
-  ::google::protobuf::uint32 _has_bits_[1];
-  mutable int _cached_size_;
-  ::std::string* name_brief_;
-  ::std::string* name_explicit_;
-  ::std::string* name_summarizing_;
-  ::std::string* name_technical_;
-  ::google::protobuf::RepeatedPtrField< ::std::string> name_synonyms_;
-  double dimension_;
-  double placeseach_size_of_core_;
-  double placeseach_size_of_boundary_;
-  double placesshut_size_of_inactive_core_;
-  double placesshut_size_of_inactive_boundary_;
-  double placesopen_size_of_core_;
-  double placesopen_size_of_boundary_;
-  double placesfree_size_of_core_;
-  double placesfree_size_of_boundary_;
-  double placesused_size_of_core_;
-  double placesused_size_of_boundary_;
-  double placerdice_size_of_core_;
-  double placerdice_size_of_boundary_;
-  double temperature_core_;
-  double temperature_boundary_;
-  double speed_meanof_allparticlesin_core_;
-  double speed_meanof_allparticlesin_boundary_;
-  double pressure_in_core_;
-  double pressure_in_boundary_;
-  double pressure_on_insideboundary_;
-  double pressure_on_outsideboundary_;
-  double particledensity_per_sizeofcore_;
-  double particledensity_per_sizeofboundary_;
-  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
-
-  void InitAsDefaultInstance();
-  static MassActionAlgebra_Compartment* default_instance_;
-};
-// -------------------------------------------------------------------
-
-class MassActionAlgebra_Part : public ::google::protobuf::Message {
- public:
-  MassActionAlgebra_Part();
-  virtual ~MassActionAlgebra_Part();
-
-  MassActionAlgebra_Part(const MassActionAlgebra_Part& from);
-
-  inline MassActionAlgebra_Part& operator=(const MassActionAlgebra_Part& from) {
-    CopyFrom(from);
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
-    return _unknown_fields_;
-  }
-
-  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
-    return &_unknown_fields_;
-  }
-
-  static const ::google::protobuf::Descriptor* descriptor();
-  static const MassActionAlgebra_Part& default_instance();
-
-  void Swap(MassActionAlgebra_Part* other);
-
-  // implements Message ----------------------------------------------
-
-  MassActionAlgebra_Part* New() const;
-  void CopyFrom(const ::google::protobuf::Message& from);
-  void MergeFrom(const ::google::protobuf::Message& from);
-  void CopyFrom(const MassActionAlgebra_Part& from);
-  void MergeFrom(const MassActionAlgebra_Part& from);
-  void Clear();
-  bool IsInitialized() const;
-
-  int ByteSize() const;
-  bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);
-  void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
-  int GetCachedSize() const { return _cached_size_; }
-  private:
-  void SharedCtor();
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  public:
-  ::google::protobuf::Metadata GetMetadata() const;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  // optional string Name_Brief = 31;
-  inline bool has_name_brief() const;
-  inline void clear_name_brief();
-  static const int kNameBriefFieldNumber = 31;
-  inline const ::std::string& name_brief() const;
-  inline void set_name_brief(const ::std::string& value);
-  inline void set_name_brief(const char* value);
-  inline void set_name_brief(const char* value, size_t size);
-  inline ::std::string* mutable_name_brief();
-  inline ::std::string* release_name_brief();
-  inline void set_allocated_name_brief(::std::string* name_brief);
-
-  // optional string Name_Explicit = 32;
-  inline bool has_name_explicit() const;
-  inline void clear_name_explicit();
-  static const int kNameExplicitFieldNumber = 32;
-  inline const ::std::string& name_explicit() const;
-  inline void set_name_explicit(const ::std::string& value);
-  inline void set_name_explicit(const char* value);
-  inline void set_name_explicit(const char* value, size_t size);
-  inline ::std::string* mutable_name_explicit();
-  inline ::std::string* release_name_explicit();
-  inline void set_allocated_name_explicit(::std::string* name_explicit);
-
-  // optional string Name_Summarizing = 33;
-  inline bool has_name_summarizing() const;
-  inline void clear_name_summarizing();
-  static const int kNameSummarizingFieldNumber = 33;
-  inline const ::std::string& name_summarizing() const;
-  inline void set_name_summarizing(const ::std::string& value);
-  inline void set_name_summarizing(const char* value);
-  inline void set_name_summarizing(const char* value, size_t size);
-  inline ::std::string* mutable_name_summarizing();
-  inline ::std::string* release_name_summarizing();
-  inline void set_allocated_name_summarizing(::std::string* name_summarizing);
-
-  // optional string Name_Technical = 34;
-  inline bool has_name_technical() const;
-  inline void clear_name_technical();
-  static const int kNameTechnicalFieldNumber = 34;
-  inline const ::std::string& name_technical() const;
-  inline void set_name_technical(const ::std::string& value);
-  inline void set_name_technical(const char* value);
-  inline void set_name_technical(const char* value, size_t size);
-  inline ::std::string* mutable_name_technical();
-  inline ::std::string* release_name_technical();
-  inline void set_allocated_name_technical(::std::string* name_technical);
-
-  // repeated string Name_Synonyms = 35;
-  inline int name_synonyms_size() const;
-  inline void clear_name_synonyms();
-  static const int kNameSynonymsFieldNumber = 35;
-  inline const ::std::string& name_synonyms(int index) const;
-  inline ::std::string* mutable_name_synonyms(int index);
-  inline void set_name_synonyms(int index, const ::std::string& value);
-  inline void set_name_synonyms(int index, const char* value);
-  inline void set_name_synonyms(int index, const char* value, size_t size);
-  inline ::std::string* add_name_synonyms();
-  inline void add_name_synonyms(const ::std::string& value);
-  inline void add_name_synonyms(const char* value);
-  inline void add_name_synonyms(const char* value, size_t size);
-  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& name_synonyms() const;
-  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_name_synonyms();
-
-  // optional double Dimension = 1 [default = 0];
-  inline bool has_dimension() const;
-  inline void clear_dimension();
-  static const int kDimensionFieldNumber = 1;
-  inline double dimension() const;
-  inline void set_dimension(double value);
-
-  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
-  inline bool has_outside_placesused_in_size_of_outercompartmentcore() const;
-  inline void clear_outside_placesused_in_size_of_outercompartmentcore();
-  static const int kOutsidePlacesUsedInSizeOfOuterCompartmentCoreFieldNumber = 2;
-  inline double outside_placesused_in_size_of_outercompartmentcore() const;
-  inline void set_outside_placesused_in_size_of_outercompartmentcore(double value);
-
-  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
-  inline bool has_outside_placesused_in_size_of_outercompartmentboundary() const;
-  inline void clear_outside_placesused_in_size_of_outercompartmentboundary();
-  static const int kOutsidePlacesUsedInSizeOfOuterCompartmentBoundaryFieldNumber = 3;
-  inline double outside_placesused_in_size_of_outercompartmentboundary() const;
-  inline void set_outside_placesused_in_size_of_outercompartmentboundary(double value);
-
-  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
-  inline bool has_inside_boundary_placeseach_size_of_boundary_core() const;
-  inline void clear_inside_boundary_placeseach_size_of_boundary_core();
-  static const int kInsideBoundaryPlacesEachSizeOfBoundaryCoreFieldNumber = 6;
-  inline double inside_boundary_placeseach_size_of_boundary_core() const;
-  inline void set_inside_boundary_placeseach_size_of_boundary_core(double value);
-
-  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
-  inline bool has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const;
-  inline void clear_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
-  static const int kInsideBoundaryPlacesEachSizeOfBoundaryOuterDeepBoundaryFieldNumber = 7;
-  inline double inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const;
-  inline void set_inside_boundary_placeseach_size_of_boundary_outerdeepboundary(double value);
-
-  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
-  inline bool has_deepinside_compartment_placeseach_size_of_deepinnercore() const;
-  inline void clear_deepinside_compartment_placeseach_size_of_deepinnercore();
-  static const int kDeepInsideCompartmentPlacesEachSizeOfDeepInnerCoreFieldNumber = 4;
-  inline double deepinside_compartment_placeseach_size_of_deepinnercore() const;
-  inline void set_deepinside_compartment_placeseach_size_of_deepinnercore(double value);
-
-  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
-  inline bool has_deepinside_compartment_placeseach_size_of_deepinnerboundary() const;
-  inline void clear_deepinside_compartment_placeseach_size_of_deepinnerboundary();
-  static const int kDeepInsideCompartmentPlacesEachSizeOfDeepInnerBoundaryFieldNumber = 5;
-  inline double deepinside_compartment_placeseach_size_of_deepinnerboundary() const;
-  inline void set_deepinside_compartment_placeseach_size_of_deepinnerboundary(double value);
-
-  // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
-  inline bool has_inside_boundary_of_boundary_core_spacename() const;
-  inline void clear_inside_boundary_of_boundary_core_spacename();
-  static const int kInsideBoundaryOfBoundaryCoreSpaceNameFieldNumber = 8;
-  inline const ::std::string& inside_boundary_of_boundary_core_spacename() const;
-  inline void set_inside_boundary_of_boundary_core_spacename(const ::std::string& value);
-  inline void set_inside_boundary_of_boundary_core_spacename(const char* value);
-  inline void set_inside_boundary_of_boundary_core_spacename(const char* value, size_t size);
-  inline ::std::string* mutable_inside_boundary_of_boundary_core_spacename();
-  inline ::std::string* release_inside_boundary_of_boundary_core_spacename();
-  inline void set_allocated_inside_boundary_of_boundary_core_spacename(::std::string* inside_boundary_of_boundary_core_spacename);
-
-  // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
-  inline bool has_inside_boundary_of_boundary_outerdeepboundary_spacename() const;
-  inline void clear_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  static const int kInsideBoundaryOfBoundaryOuterDeepBoundarySpaceNameFieldNumber = 9;
-  inline const ::std::string& inside_boundary_of_boundary_outerdeepboundary_spacename() const;
-  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const ::std::string& value);
-  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value);
-  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value, size_t size);
-  inline ::std::string* mutable_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  inline ::std::string* release_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  inline void set_allocated_inside_boundary_of_boundary_outerdeepboundary_spacename(::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename);
-
-  // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
-  inline bool has_deepinside_compartment_of_deepinnercore_spacename() const;
-  inline void clear_deepinside_compartment_of_deepinnercore_spacename();
-  static const int kDeepInsideCompartmentOfDeepInnerCoreSpaceNameFieldNumber = 10;
-  inline const ::std::string& deepinside_compartment_of_deepinnercore_spacename() const;
-  inline void set_deepinside_compartment_of_deepinnercore_spacename(const ::std::string& value);
-  inline void set_deepinside_compartment_of_deepinnercore_spacename(const char* value);
-  inline void set_deepinside_compartment_of_deepinnercore_spacename(const char* value, size_t size);
-  inline ::std::string* mutable_deepinside_compartment_of_deepinnercore_spacename();
-  inline ::std::string* release_deepinside_compartment_of_deepinnercore_spacename();
-  inline void set_allocated_deepinside_compartment_of_deepinnercore_spacename(::std::string* deepinside_compartment_of_deepinnercore_spacename);
-
-  // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
-  inline bool has_deepinside_compartment_of_deepinnerboundary_spacename() const;
-  inline void clear_deepinside_compartment_of_deepinnerboundary_spacename();
-  static const int kDeepInsideCompartmentOfDeepInnerBoundarySpaceNameFieldNumber = 11;
-  inline const ::std::string& deepinside_compartment_of_deepinnerboundary_spacename() const;
-  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const ::std::string& value);
-  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value);
-  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value, size_t size);
-  inline ::std::string* mutable_deepinside_compartment_of_deepinnerboundary_spacename();
-  inline ::std::string* release_deepinside_compartment_of_deepinnerboundary_spacename();
-  inline void set_allocated_deepinside_compartment_of_deepinnerboundary_spacename(::std::string* deepinside_compartment_of_deepinnerboundary_spacename);
-
-  // optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
-  inline bool has_temperatureof_particlesin_core() const;
-  inline void clear_temperatureof_particlesin_core();
-  static const int kTemperatureOfParticlesInCoreFieldNumber = 12;
-  inline double temperatureof_particlesin_core() const;
-  inline void set_temperatureof_particlesin_core(double value);
-
-  // optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
-  inline bool has_temperatureof_particlesin_boundary() const;
-  inline void clear_temperatureof_particlesin_boundary();
-  static const int kTemperatureOfParticlesInBoundaryFieldNumber = 13;
-  inline double temperatureof_particlesin_boundary() const;
-  inline void set_temperatureof_particlesin_boundary(double value);
-
-  // optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
-  inline bool has_speed_meanof_particlesin_core() const;
-  inline void clear_speed_meanof_particlesin_core();
-  static const int kSpeedMeanOfParticlesInCoreFieldNumber = 14;
-  inline double speed_meanof_particlesin_core() const;
-  inline void set_speed_meanof_particlesin_core(double value);
-
-  // optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
-  inline bool has_speed_meanof_particlesin_boundary() const;
-  inline void clear_speed_meanof_particlesin_boundary();
-  static const int kSpeedMeanOfParticlesInBoundaryFieldNumber = 15;
-  inline double speed_meanof_particlesin_boundary() const;
-  inline void set_speed_meanof_particlesin_boundary(double value);
-
-  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
-  inline bool has_speed_meanof_particles_hitting_boundary_to_outside() const;
-  inline void clear_speed_meanof_particles_hitting_boundary_to_outside();
-  static const int kSpeedMeanOfParticlesHittingBoundaryToOutsideFieldNumber = 16;
-  inline double speed_meanof_particles_hitting_boundary_to_outside() const;
-  inline void set_speed_meanof_particles_hitting_boundary_to_outside(double value);
-
-  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
-  inline bool has_speed_meanof_particles_hitting_boundary_to_inside() const;
-  inline void clear_speed_meanof_particles_hitting_boundary_to_inside();
-  static const int kSpeedMeanOfParticlesHittingBoundaryToInsideFieldNumber = 17;
-  inline double speed_meanof_particles_hitting_boundary_to_inside() const;
-  inline void set_speed_meanof_particles_hitting_boundary_to_inside(double value);
-
-  // optional double Pressure_in_Core = 18 [default = 1];
-  inline bool has_pressure_in_core() const;
-  inline void clear_pressure_in_core();
-  static const int kPressureInCoreFieldNumber = 18;
-  inline double pressure_in_core() const;
-  inline void set_pressure_in_core(double value);
-
-  // optional double Pressure_in_Boundary = 19 [default = 1];
-  inline bool has_pressure_in_boundary() const;
-  inline void clear_pressure_in_boundary();
-  static const int kPressureInBoundaryFieldNumber = 19;
-  inline double pressure_in_boundary() const;
-  inline void set_pressure_in_boundary(double value);
-
-  // optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
-  inline bool has_pressure_on_boundary_to_outside() const;
-  inline void clear_pressure_on_boundary_to_outside();
-  static const int kPressureOnBoundaryToOutsideFieldNumber = 20;
-  inline double pressure_on_boundary_to_outside() const;
-  inline void set_pressure_on_boundary_to_outside(double value);
-
-  // optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
-  inline bool has_pressure_on_boundary_to_inside() const;
-  inline void clear_pressure_on_boundary_to_inside();
-  static const int kPressureOnBoundaryToInsideFieldNumber = 21;
-  inline double pressure_on_boundary_to_inside() const;
-  inline void set_pressure_on_boundary_to_inside(double value);
-
-  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part)
- private:
-  inline void set_has_name_brief();
-  inline void clear_has_name_brief();
-  inline void set_has_name_explicit();
-  inline void clear_has_name_explicit();
-  inline void set_has_name_summarizing();
-  inline void clear_has_name_summarizing();
-  inline void set_has_name_technical();
-  inline void clear_has_name_technical();
-  inline void set_has_dimension();
-  inline void clear_has_dimension();
-  inline void set_has_outside_placesused_in_size_of_outercompartmentcore();
-  inline void clear_has_outside_placesused_in_size_of_outercompartmentcore();
-  inline void set_has_outside_placesused_in_size_of_outercompartmentboundary();
-  inline void clear_has_outside_placesused_in_size_of_outercompartmentboundary();
-  inline void set_has_inside_boundary_placeseach_size_of_boundary_core();
-  inline void clear_has_inside_boundary_placeseach_size_of_boundary_core();
-  inline void set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
-  inline void clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
-  inline void set_has_deepinside_compartment_placeseach_size_of_deepinnercore();
-  inline void clear_has_deepinside_compartment_placeseach_size_of_deepinnercore();
-  inline void set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
-  inline void clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
-  inline void set_has_inside_boundary_of_boundary_core_spacename();
-  inline void clear_has_inside_boundary_of_boundary_core_spacename();
-  inline void set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  inline void clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  inline void set_has_deepinside_compartment_of_deepinnercore_spacename();
-  inline void clear_has_deepinside_compartment_of_deepinnercore_spacename();
-  inline void set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  inline void clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  inline void set_has_temperatureof_particlesin_core();
-  inline void clear_has_temperatureof_particlesin_core();
-  inline void set_has_temperatureof_particlesin_boundary();
-  inline void clear_has_temperatureof_particlesin_boundary();
-  inline void set_has_speed_meanof_particlesin_core();
-  inline void clear_has_speed_meanof_particlesin_core();
-  inline void set_has_speed_meanof_particlesin_boundary();
-  inline void clear_has_speed_meanof_particlesin_boundary();
-  inline void set_has_speed_meanof_particles_hitting_boundary_to_outside();
-  inline void clear_has_speed_meanof_particles_hitting_boundary_to_outside();
-  inline void set_has_speed_meanof_particles_hitting_boundary_to_inside();
-  inline void clear_has_speed_meanof_particles_hitting_boundary_to_inside();
-  inline void set_has_pressure_in_core();
-  inline void clear_has_pressure_in_core();
-  inline void set_has_pressure_in_boundary();
-  inline void clear_has_pressure_in_boundary();
-  inline void set_has_pressure_on_boundary_to_outside();
-  inline void clear_has_pressure_on_boundary_to_outside();
-  inline void set_has_pressure_on_boundary_to_inside();
-  inline void clear_has_pressure_on_boundary_to_inside();
-
-  ::google::protobuf::UnknownFieldSet _unknown_fields_;
-
-  ::google::protobuf::uint32 _has_bits_[1];
-  mutable int _cached_size_;
-  ::std::string* name_brief_;
-  ::std::string* name_explicit_;
-  ::std::string* name_summarizing_;
-  ::std::string* name_technical_;
-  ::google::protobuf::RepeatedPtrField< ::std::string> name_synonyms_;
-  double dimension_;
-  double outside_placesused_in_size_of_outercompartmentcore_;
-  double outside_placesused_in_size_of_outercompartmentboundary_;
-  double inside_boundary_placeseach_size_of_boundary_core_;
-  double inside_boundary_placeseach_size_of_boundary_outerdeepboundary_;
-  double deepinside_compartment_placeseach_size_of_deepinnercore_;
-  double deepinside_compartment_placeseach_size_of_deepinnerboundary_;
-  ::std::string* inside_boundary_of_boundary_core_spacename_;
-  ::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename_;
-  ::std::string* deepinside_compartment_of_deepinnercore_spacename_;
-  ::std::string* deepinside_compartment_of_deepinnerboundary_spacename_;
-  double temperatureof_particlesin_core_;
-  double temperatureof_particlesin_boundary_;
-  double speed_meanof_particlesin_core_;
-  double speed_meanof_particlesin_boundary_;
-  double speed_meanof_particles_hitting_boundary_to_outside_;
-  double speed_meanof_particles_hitting_boundary_to_inside_;
-  double pressure_in_core_;
-  double pressure_in_boundary_;
-  double pressure_on_boundary_to_outside_;
-  double pressure_on_boundary_to_inside_;
-  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
-  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
-
-  void InitAsDefaultInstance();
-  static MassActionAlgebra_Part* default_instance_;
+  static Task_Sections* default_instance_;
 };
 // -------------------------------------------------------------------
 
@@ -1253,14 +304,14 @@ class Query_Sections : public ::google::protobuf::Message {
 };
 // -------------------------------------------------------------------
 
-class Task_Sections : public ::google::protobuf::Message {
+class Model_Sections : public ::google::protobuf::Message {
  public:
-  Task_Sections();
-  virtual ~Task_Sections();
+  Model_Sections();
+  virtual ~Model_Sections();
 
-  Task_Sections(const Task_Sections& from);
+  Model_Sections(const Model_Sections& from);
 
-  inline Task_Sections& operator=(const Task_Sections& from) {
+  inline Model_Sections& operator=(const Model_Sections& from) {
     CopyFrom(from);
     return *this;
   }
@@ -1274,17 +325,17 @@ class Task_Sections : public ::google::protobuf::Message {
   }
 
   static const ::google::protobuf::Descriptor* descriptor();
-  static const Task_Sections& default_instance();
+  static const Model_Sections& default_instance();
 
-  void Swap(Task_Sections* other);
+  void Swap(Model_Sections* other);
 
   // implements Message ----------------------------------------------
 
-  Task_Sections* New() const;
+  Model_Sections* New() const;
   void CopyFrom(const ::google::protobuf::Message& from);
   void MergeFrom(const ::google::protobuf::Message& from);
-  void CopyFrom(const Task_Sections& from);
-  void MergeFrom(const Task_Sections& from);
+  void CopyFrom(const Model_Sections& from);
+  void MergeFrom(const Model_Sections& from);
   void Clear();
   bool IsInitialized() const;
 
@@ -1306,49 +357,703 @@ class Task_Sections : public ::google::protobuf::Message {
 
   // accessors -------------------------------------------------------
 
-  // optional string Task_Type = 1;
-  inline bool has_task_type() const;
-  inline void clear_task_type();
-  static const int kTaskTypeFieldNumber = 1;
-  inline const ::std::string& task_type() const;
-  inline void set_task_type(const ::std::string& value);
-  inline void set_task_type(const char* value);
-  inline void set_task_type(const char* value, size_t size);
-  inline ::std::string* mutable_task_type();
-  inline ::std::string* release_task_type();
-  inline void set_allocated_task_type(::std::string* task_type);
+  // repeated string Model_Type = 1;
+  inline int model_type_size() const;
+  inline void clear_model_type();
+  static const int kModelTypeFieldNumber = 1;
+  inline const ::std::string& model_type(int index) const;
+  inline ::std::string* mutable_model_type(int index);
+  inline void set_model_type(int index, const ::std::string& value);
+  inline void set_model_type(int index, const char* value);
+  inline void set_model_type(int index, const char* value, size_t size);
+  inline ::std::string* add_model_type();
+  inline void add_model_type(const ::std::string& value);
+  inline void add_model_type(const char* value);
+  inline void add_model_type(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& model_type() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_model_type();
 
-  // optional string Task_Definition_Error = 2;
-  inline bool has_task_definition_error() const;
-  inline void clear_task_definition_error();
-  static const int kTaskDefinitionErrorFieldNumber = 2;
-  inline const ::std::string& task_definition_error() const;
-  inline void set_task_definition_error(const ::std::string& value);
-  inline void set_task_definition_error(const char* value);
-  inline void set_task_definition_error(const char* value, size_t size);
-  inline ::std::string* mutable_task_definition_error();
-  inline ::std::string* release_task_definition_error();
-  inline void set_allocated_task_definition_error(::std::string* task_definition_error);
+  // repeated string Model_Definition_Error = 2;
+  inline int model_definition_error_size() const;
+  inline void clear_model_definition_error();
+  static const int kModelDefinitionErrorFieldNumber = 2;
+  inline const ::std::string& model_definition_error(int index) const;
+  inline ::std::string* mutable_model_definition_error(int index);
+  inline void set_model_definition_error(int index, const ::std::string& value);
+  inline void set_model_definition_error(int index, const char* value);
+  inline void set_model_definition_error(int index, const char* value, size_t size);
+  inline ::std::string* add_model_definition_error();
+  inline void add_model_definition_error(const ::std::string& value);
+  inline void add_model_definition_error(const char* value);
+  inline void add_model_definition_error(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& model_definition_error() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_model_definition_error();
 
-  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Task_Sections)
+  // repeated string Model_Simulation_Error = 3;
+  inline int model_simulation_error_size() const;
+  inline void clear_model_simulation_error();
+  static const int kModelSimulationErrorFieldNumber = 3;
+  inline const ::std::string& model_simulation_error(int index) const;
+  inline ::std::string* mutable_model_simulation_error(int index);
+  inline void set_model_simulation_error(int index, const ::std::string& value);
+  inline void set_model_simulation_error(int index, const char* value);
+  inline void set_model_simulation_error(int index, const char* value, size_t size);
+  inline ::std::string* add_model_simulation_error();
+  inline void add_model_simulation_error(const ::std::string& value);
+  inline void add_model_simulation_error(const char* value);
+  inline void add_model_simulation_error(const char* value, size_t size);
+  inline const ::google::protobuf::RepeatedPtrField< ::std::string>& model_simulation_error() const;
+  inline ::google::protobuf::RepeatedPtrField< ::std::string>* mutable_model_simulation_error();
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 4;
+  inline bool has_compute_resource_manager() const;
+  inline void clear_compute_resource_manager();
+  static const int kComputeResourceManagerFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type& compute_resource_manager() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* mutable_compute_resource_manager();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* release_compute_resource_manager();
+  inline void set_allocated_compute_resource_manager(::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager);
+
+  // optional double Time_Current_Simulated = 10 [default = 0];
+  inline bool has_time_current_simulated() const;
+  inline void clear_time_current_simulated();
+  static const int kTimeCurrentSimulatedFieldNumber = 10;
+  inline double time_current_simulated() const;
+  inline void set_time_current_simulated(double value);
+
+  // repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 11;
+  inline int compartment_size() const;
+  inline void clear_compartment();
+  static const int kCompartmentFieldNumber = 11;
+  inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& compartment(int index) const;
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* mutable_compartment(int index);
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* add_compartment();
+  inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >&
+      compartment() const;
+  inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >*
+      mutable_compartment();
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Model_Sections)
  private:
-  inline void set_has_task_type();
-  inline void clear_has_task_type();
-  inline void set_has_task_definition_error();
-  inline void clear_has_task_definition_error();
+  inline void set_has_compute_resource_manager();
+  inline void clear_has_compute_resource_manager();
+  inline void set_has_time_current_simulated();
+  inline void clear_has_time_current_simulated();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
-  ::std::string* task_type_;
-  ::std::string* task_definition_error_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> model_type_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> model_definition_error_;
+  ::google::protobuf::RepeatedPtrField< ::std::string> model_simulation_error_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager_;
+  double time_current_simulated_;
+  ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment > compartment_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
 
   void InitAsDefaultInstance();
-  static Task_Sections* default_instance_;
+  static Model_Sections* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class MassActionAlgebra_Compartment : public ::google::protobuf::Message {
+ public:
+  MassActionAlgebra_Compartment();
+  virtual ~MassActionAlgebra_Compartment();
+
+  MassActionAlgebra_Compartment(const MassActionAlgebra_Compartment& from);
+
+  inline MassActionAlgebra_Compartment& operator=(const MassActionAlgebra_Compartment& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const MassActionAlgebra_Compartment& default_instance();
+
+  void Swap(MassActionAlgebra_Compartment* other);
+
+  // implements Message ----------------------------------------------
+
+  MassActionAlgebra_Compartment* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const MassActionAlgebra_Compartment& from);
+  void MergeFrom(const MassActionAlgebra_Compartment& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional double Dimension = 1;
+  inline bool has_dimension() const;
+  inline void clear_dimension();
+  static const int kDimensionFieldNumber = 1;
+  inline double dimension() const;
+  inline void set_dimension(double value);
+
+  // optional double PlacesEach_Size_of_Core = 2;
+  inline bool has_placeseach_size_of_core() const;
+  inline void clear_placeseach_size_of_core();
+  static const int kPlacesEachSizeOfCoreFieldNumber = 2;
+  inline double placeseach_size_of_core() const;
+  inline void set_placeseach_size_of_core(double value);
+
+  // optional double PlacesEach_Size_of_Boundary = 3;
+  inline bool has_placeseach_size_of_boundary() const;
+  inline void clear_placeseach_size_of_boundary();
+  static const int kPlacesEachSizeOfBoundaryFieldNumber = 3;
+  inline double placeseach_size_of_boundary() const;
+  inline void set_placeseach_size_of_boundary(double value);
+
+  // optional double PlacesShut_Size_of_Inactive_Core = 4;
+  inline bool has_placesshut_size_of_inactive_core() const;
+  inline void clear_placesshut_size_of_inactive_core();
+  static const int kPlacesShutSizeOfInactiveCoreFieldNumber = 4;
+  inline double placesshut_size_of_inactive_core() const;
+  inline void set_placesshut_size_of_inactive_core(double value);
+
+  // optional double PlacesShut_Size_of_Inactive_Boundary = 5;
+  inline bool has_placesshut_size_of_inactive_boundary() const;
+  inline void clear_placesshut_size_of_inactive_boundary();
+  static const int kPlacesShutSizeOfInactiveBoundaryFieldNumber = 5;
+  inline double placesshut_size_of_inactive_boundary() const;
+  inline void set_placesshut_size_of_inactive_boundary(double value);
+
+  // optional double PlacesOpen_Size_of_Core = 6;
+  inline bool has_placesopen_size_of_core() const;
+  inline void clear_placesopen_size_of_core();
+  static const int kPlacesOpenSizeOfCoreFieldNumber = 6;
+  inline double placesopen_size_of_core() const;
+  inline void set_placesopen_size_of_core(double value);
+
+  // optional double PlacesOpen_Size_of_Boundary = 7;
+  inline bool has_placesopen_size_of_boundary() const;
+  inline void clear_placesopen_size_of_boundary();
+  static const int kPlacesOpenSizeOfBoundaryFieldNumber = 7;
+  inline double placesopen_size_of_boundary() const;
+  inline void set_placesopen_size_of_boundary(double value);
+
+  // optional double PlacesFree_Size_of_Core = 8;
+  inline bool has_placesfree_size_of_core() const;
+  inline void clear_placesfree_size_of_core();
+  static const int kPlacesFreeSizeOfCoreFieldNumber = 8;
+  inline double placesfree_size_of_core() const;
+  inline void set_placesfree_size_of_core(double value);
+
+  // optional double PlacesFree_Size_of_Boundary = 9;
+  inline bool has_placesfree_size_of_boundary() const;
+  inline void clear_placesfree_size_of_boundary();
+  static const int kPlacesFreeSizeOfBoundaryFieldNumber = 9;
+  inline double placesfree_size_of_boundary() const;
+  inline void set_placesfree_size_of_boundary(double value);
+
+  // optional double PlacesUsed_Size_of_Core = 10;
+  inline bool has_placesused_size_of_core() const;
+  inline void clear_placesused_size_of_core();
+  static const int kPlacesUsedSizeOfCoreFieldNumber = 10;
+  inline double placesused_size_of_core() const;
+  inline void set_placesused_size_of_core(double value);
+
+  // optional double PlacesUsed_Size_of_Boundary = 11;
+  inline bool has_placesused_size_of_boundary() const;
+  inline void clear_placesused_size_of_boundary();
+  static const int kPlacesUsedSizeOfBoundaryFieldNumber = 11;
+  inline double placesused_size_of_boundary() const;
+  inline void set_placesused_size_of_boundary(double value);
+
+  // optional double PlacerDice_Size_of_Core = 12;
+  inline bool has_placerdice_size_of_core() const;
+  inline void clear_placerdice_size_of_core();
+  static const int kPlacerDiceSizeOfCoreFieldNumber = 12;
+  inline double placerdice_size_of_core() const;
+  inline void set_placerdice_size_of_core(double value);
+
+  // optional double PlacerDice_Size_of_Boundary = 13;
+  inline bool has_placerdice_size_of_boundary() const;
+  inline void clear_placerdice_size_of_boundary();
+  static const int kPlacerDiceSizeOfBoundaryFieldNumber = 13;
+  inline double placerdice_size_of_boundary() const;
+  inline void set_placerdice_size_of_boundary(double value);
+
+  // optional double Temperature_Core = 14;
+  inline bool has_temperature_core() const;
+  inline void clear_temperature_core();
+  static const int kTemperatureCoreFieldNumber = 14;
+  inline double temperature_core() const;
+  inline void set_temperature_core(double value);
+
+  // optional double Temperature_Boundary = 15;
+  inline bool has_temperature_boundary() const;
+  inline void clear_temperature_boundary();
+  static const int kTemperatureBoundaryFieldNumber = 15;
+  inline double temperature_boundary() const;
+  inline void set_temperature_boundary(double value);
+
+  // optional double Speed_MeanOf_AllParticlesIn_Core = 16;
+  inline bool has_speed_meanof_allparticlesin_core() const;
+  inline void clear_speed_meanof_allparticlesin_core();
+  static const int kSpeedMeanOfAllParticlesInCoreFieldNumber = 16;
+  inline double speed_meanof_allparticlesin_core() const;
+  inline void set_speed_meanof_allparticlesin_core(double value);
+
+  // optional double Speed_MeanOf_AllParticlesIn_Boundary = 17;
+  inline bool has_speed_meanof_allparticlesin_boundary() const;
+  inline void clear_speed_meanof_allparticlesin_boundary();
+  static const int kSpeedMeanOfAllParticlesInBoundaryFieldNumber = 17;
+  inline double speed_meanof_allparticlesin_boundary() const;
+  inline void set_speed_meanof_allparticlesin_boundary(double value);
+
+  // optional double Pressure_in_Core = 18;
+  inline bool has_pressure_in_core() const;
+  inline void clear_pressure_in_core();
+  static const int kPressureInCoreFieldNumber = 18;
+  inline double pressure_in_core() const;
+  inline void set_pressure_in_core(double value);
+
+  // optional double Pressure_in_Boundary = 19;
+  inline bool has_pressure_in_boundary() const;
+  inline void clear_pressure_in_boundary();
+  static const int kPressureInBoundaryFieldNumber = 19;
+  inline double pressure_in_boundary() const;
+  inline void set_pressure_in_boundary(double value);
+
+  // optional double Pressure_on_InsideBoundary = 20;
+  inline bool has_pressure_on_insideboundary() const;
+  inline void clear_pressure_on_insideboundary();
+  static const int kPressureOnInsideBoundaryFieldNumber = 20;
+  inline double pressure_on_insideboundary() const;
+  inline void set_pressure_on_insideboundary(double value);
+
+  // optional double Pressure_on_OutsideBoundary = 21;
+  inline bool has_pressure_on_outsideboundary() const;
+  inline void clear_pressure_on_outsideboundary();
+  static const int kPressureOnOutsideBoundaryFieldNumber = 21;
+  inline double pressure_on_outsideboundary() const;
+  inline void set_pressure_on_outsideboundary(double value);
+
+  // optional double ParticleDensity_per_SizeOfCore = 22;
+  inline bool has_particledensity_per_sizeofcore() const;
+  inline void clear_particledensity_per_sizeofcore();
+  static const int kParticleDensityPerSizeOfCoreFieldNumber = 22;
+  inline double particledensity_per_sizeofcore() const;
+  inline void set_particledensity_per_sizeofcore(double value);
+
+  // optional double ParticleDensity_per_SizeOfBoundary = 23;
+  inline bool has_particledensity_per_sizeofboundary() const;
+  inline void clear_particledensity_per_sizeofboundary();
+  static const int kParticleDensityPerSizeOfBoundaryFieldNumber = 23;
+  inline double particledensity_per_sizeofboundary() const;
+  inline void set_particledensity_per_sizeofboundary(double value);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment)
+ private:
+  inline void set_has_dimension();
+  inline void clear_has_dimension();
+  inline void set_has_placeseach_size_of_core();
+  inline void clear_has_placeseach_size_of_core();
+  inline void set_has_placeseach_size_of_boundary();
+  inline void clear_has_placeseach_size_of_boundary();
+  inline void set_has_placesshut_size_of_inactive_core();
+  inline void clear_has_placesshut_size_of_inactive_core();
+  inline void set_has_placesshut_size_of_inactive_boundary();
+  inline void clear_has_placesshut_size_of_inactive_boundary();
+  inline void set_has_placesopen_size_of_core();
+  inline void clear_has_placesopen_size_of_core();
+  inline void set_has_placesopen_size_of_boundary();
+  inline void clear_has_placesopen_size_of_boundary();
+  inline void set_has_placesfree_size_of_core();
+  inline void clear_has_placesfree_size_of_core();
+  inline void set_has_placesfree_size_of_boundary();
+  inline void clear_has_placesfree_size_of_boundary();
+  inline void set_has_placesused_size_of_core();
+  inline void clear_has_placesused_size_of_core();
+  inline void set_has_placesused_size_of_boundary();
+  inline void clear_has_placesused_size_of_boundary();
+  inline void set_has_placerdice_size_of_core();
+  inline void clear_has_placerdice_size_of_core();
+  inline void set_has_placerdice_size_of_boundary();
+  inline void clear_has_placerdice_size_of_boundary();
+  inline void set_has_temperature_core();
+  inline void clear_has_temperature_core();
+  inline void set_has_temperature_boundary();
+  inline void clear_has_temperature_boundary();
+  inline void set_has_speed_meanof_allparticlesin_core();
+  inline void clear_has_speed_meanof_allparticlesin_core();
+  inline void set_has_speed_meanof_allparticlesin_boundary();
+  inline void clear_has_speed_meanof_allparticlesin_boundary();
+  inline void set_has_pressure_in_core();
+  inline void clear_has_pressure_in_core();
+  inline void set_has_pressure_in_boundary();
+  inline void clear_has_pressure_in_boundary();
+  inline void set_has_pressure_on_insideboundary();
+  inline void clear_has_pressure_on_insideboundary();
+  inline void set_has_pressure_on_outsideboundary();
+  inline void clear_has_pressure_on_outsideboundary();
+  inline void set_has_particledensity_per_sizeofcore();
+  inline void clear_has_particledensity_per_sizeofcore();
+  inline void set_has_particledensity_per_sizeofboundary();
+  inline void clear_has_particledensity_per_sizeofboundary();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  double dimension_;
+  double placeseach_size_of_core_;
+  double placeseach_size_of_boundary_;
+  double placesshut_size_of_inactive_core_;
+  double placesshut_size_of_inactive_boundary_;
+  double placesopen_size_of_core_;
+  double placesopen_size_of_boundary_;
+  double placesfree_size_of_core_;
+  double placesfree_size_of_boundary_;
+  double placesused_size_of_core_;
+  double placesused_size_of_boundary_;
+  double placerdice_size_of_core_;
+  double placerdice_size_of_boundary_;
+  double temperature_core_;
+  double temperature_boundary_;
+  double speed_meanof_allparticlesin_core_;
+  double speed_meanof_allparticlesin_boundary_;
+  double pressure_in_core_;
+  double pressure_in_boundary_;
+  double pressure_on_insideboundary_;
+  double pressure_on_outsideboundary_;
+  double particledensity_per_sizeofcore_;
+  double particledensity_per_sizeofboundary_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static MassActionAlgebra_Compartment* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class MassActionAlgebra_Part : public ::google::protobuf::Message {
+ public:
+  MassActionAlgebra_Part();
+  virtual ~MassActionAlgebra_Part();
+
+  MassActionAlgebra_Part(const MassActionAlgebra_Part& from);
+
+  inline MassActionAlgebra_Part& operator=(const MassActionAlgebra_Part& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const MassActionAlgebra_Part& default_instance();
+
+  void Swap(MassActionAlgebra_Part* other);
+
+  // implements Message ----------------------------------------------
+
+  MassActionAlgebra_Part* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const MassActionAlgebra_Part& from);
+  void MergeFrom(const MassActionAlgebra_Part& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional double Dimension = 1;
+  inline bool has_dimension() const;
+  inline void clear_dimension();
+  static const int kDimensionFieldNumber = 1;
+  inline double dimension() const;
+  inline void set_dimension(double value);
+
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2;
+  inline bool has_outside_placesused_in_size_of_outercompartmentcore() const;
+  inline void clear_outside_placesused_in_size_of_outercompartmentcore();
+  static const int kOutsidePlacesUsedInSizeOfOuterCompartmentCoreFieldNumber = 2;
+  inline double outside_placesused_in_size_of_outercompartmentcore() const;
+  inline void set_outside_placesused_in_size_of_outercompartmentcore(double value);
+
+  // optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3;
+  inline bool has_outside_placesused_in_size_of_outercompartmentboundary() const;
+  inline void clear_outside_placesused_in_size_of_outercompartmentboundary();
+  static const int kOutsidePlacesUsedInSizeOfOuterCompartmentBoundaryFieldNumber = 3;
+  inline double outside_placesused_in_size_of_outercompartmentboundary() const;
+  inline void set_outside_placesused_in_size_of_outercompartmentboundary(double value);
+
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6;
+  inline bool has_inside_boundary_placeseach_size_of_boundary_core() const;
+  inline void clear_inside_boundary_placeseach_size_of_boundary_core();
+  static const int kInsideBoundaryPlacesEachSizeOfBoundaryCoreFieldNumber = 6;
+  inline double inside_boundary_placeseach_size_of_boundary_core() const;
+  inline void set_inside_boundary_placeseach_size_of_boundary_core(double value);
+
+  // optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7;
+  inline bool has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const;
+  inline void clear_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
+  static const int kInsideBoundaryPlacesEachSizeOfBoundaryOuterDeepBoundaryFieldNumber = 7;
+  inline double inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const;
+  inline void set_inside_boundary_placeseach_size_of_boundary_outerdeepboundary(double value);
+
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4;
+  inline bool has_deepinside_compartment_placeseach_size_of_deepinnercore() const;
+  inline void clear_deepinside_compartment_placeseach_size_of_deepinnercore();
+  static const int kDeepInsideCompartmentPlacesEachSizeOfDeepInnerCoreFieldNumber = 4;
+  inline double deepinside_compartment_placeseach_size_of_deepinnercore() const;
+  inline void set_deepinside_compartment_placeseach_size_of_deepinnercore(double value);
+
+  // optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5;
+  inline bool has_deepinside_compartment_placeseach_size_of_deepinnerboundary() const;
+  inline void clear_deepinside_compartment_placeseach_size_of_deepinnerboundary();
+  static const int kDeepInsideCompartmentPlacesEachSizeOfDeepInnerBoundaryFieldNumber = 5;
+  inline double deepinside_compartment_placeseach_size_of_deepinnerboundary() const;
+  inline void set_deepinside_compartment_placeseach_size_of_deepinnerboundary(double value);
+
+  // optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8;
+  inline bool has_inside_boundary_of_boundary_core_spacename() const;
+  inline void clear_inside_boundary_of_boundary_core_spacename();
+  static const int kInsideBoundaryOfBoundaryCoreSpaceNameFieldNumber = 8;
+  inline const ::std::string& inside_boundary_of_boundary_core_spacename() const;
+  inline void set_inside_boundary_of_boundary_core_spacename(const ::std::string& value);
+  inline void set_inside_boundary_of_boundary_core_spacename(const char* value);
+  inline void set_inside_boundary_of_boundary_core_spacename(const char* value, size_t size);
+  inline ::std::string* mutable_inside_boundary_of_boundary_core_spacename();
+  inline ::std::string* release_inside_boundary_of_boundary_core_spacename();
+  inline void set_allocated_inside_boundary_of_boundary_core_spacename(::std::string* inside_boundary_of_boundary_core_spacename);
+
+  // optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9;
+  inline bool has_inside_boundary_of_boundary_outerdeepboundary_spacename() const;
+  inline void clear_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  static const int kInsideBoundaryOfBoundaryOuterDeepBoundarySpaceNameFieldNumber = 9;
+  inline const ::std::string& inside_boundary_of_boundary_outerdeepboundary_spacename() const;
+  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const ::std::string& value);
+  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value);
+  inline void set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value, size_t size);
+  inline ::std::string* mutable_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  inline ::std::string* release_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  inline void set_allocated_inside_boundary_of_boundary_outerdeepboundary_spacename(::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename);
+
+  // optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10;
+  inline bool has_deepinside_compartment_of_deepinnercore_spacename() const;
+  inline void clear_deepinside_compartment_of_deepinnercore_spacename();
+  static const int kDeepInsideCompartmentOfDeepInnerCoreSpaceNameFieldNumber = 10;
+  inline const ::std::string& deepinside_compartment_of_deepinnercore_spacename() const;
+  inline void set_deepinside_compartment_of_deepinnercore_spacename(const ::std::string& value);
+  inline void set_deepinside_compartment_of_deepinnercore_spacename(const char* value);
+  inline void set_deepinside_compartment_of_deepinnercore_spacename(const char* value, size_t size);
+  inline ::std::string* mutable_deepinside_compartment_of_deepinnercore_spacename();
+  inline ::std::string* release_deepinside_compartment_of_deepinnercore_spacename();
+  inline void set_allocated_deepinside_compartment_of_deepinnercore_spacename(::std::string* deepinside_compartment_of_deepinnercore_spacename);
+
+  // optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11;
+  inline bool has_deepinside_compartment_of_deepinnerboundary_spacename() const;
+  inline void clear_deepinside_compartment_of_deepinnerboundary_spacename();
+  static const int kDeepInsideCompartmentOfDeepInnerBoundarySpaceNameFieldNumber = 11;
+  inline const ::std::string& deepinside_compartment_of_deepinnerboundary_spacename() const;
+  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const ::std::string& value);
+  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value);
+  inline void set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value, size_t size);
+  inline ::std::string* mutable_deepinside_compartment_of_deepinnerboundary_spacename();
+  inline ::std::string* release_deepinside_compartment_of_deepinnerboundary_spacename();
+  inline void set_allocated_deepinside_compartment_of_deepinnerboundary_spacename(::std::string* deepinside_compartment_of_deepinnerboundary_spacename);
+
+  // optional double TemperatureOf_ParticlesIn_Core = 12;
+  inline bool has_temperatureof_particlesin_core() const;
+  inline void clear_temperatureof_particlesin_core();
+  static const int kTemperatureOfParticlesInCoreFieldNumber = 12;
+  inline double temperatureof_particlesin_core() const;
+  inline void set_temperatureof_particlesin_core(double value);
+
+  // optional double TemperatureOf_ParticlesIn_Boundary = 13;
+  inline bool has_temperatureof_particlesin_boundary() const;
+  inline void clear_temperatureof_particlesin_boundary();
+  static const int kTemperatureOfParticlesInBoundaryFieldNumber = 13;
+  inline double temperatureof_particlesin_boundary() const;
+  inline void set_temperatureof_particlesin_boundary(double value);
+
+  // optional double Speed_MeanOf_ParticlesIn_Core = 14;
+  inline bool has_speed_meanof_particlesin_core() const;
+  inline void clear_speed_meanof_particlesin_core();
+  static const int kSpeedMeanOfParticlesInCoreFieldNumber = 14;
+  inline double speed_meanof_particlesin_core() const;
+  inline void set_speed_meanof_particlesin_core(double value);
+
+  // optional double Speed_MeanOf_ParticlesIn_Boundary = 15;
+  inline bool has_speed_meanof_particlesin_boundary() const;
+  inline void clear_speed_meanof_particlesin_boundary();
+  static const int kSpeedMeanOfParticlesInBoundaryFieldNumber = 15;
+  inline double speed_meanof_particlesin_boundary() const;
+  inline void set_speed_meanof_particlesin_boundary(double value);
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16;
+  inline bool has_speed_meanof_particles_hitting_boundary_to_outside() const;
+  inline void clear_speed_meanof_particles_hitting_boundary_to_outside();
+  static const int kSpeedMeanOfParticlesHittingBoundaryToOutsideFieldNumber = 16;
+  inline double speed_meanof_particles_hitting_boundary_to_outside() const;
+  inline void set_speed_meanof_particles_hitting_boundary_to_outside(double value);
+
+  // optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17;
+  inline bool has_speed_meanof_particles_hitting_boundary_to_inside() const;
+  inline void clear_speed_meanof_particles_hitting_boundary_to_inside();
+  static const int kSpeedMeanOfParticlesHittingBoundaryToInsideFieldNumber = 17;
+  inline double speed_meanof_particles_hitting_boundary_to_inside() const;
+  inline void set_speed_meanof_particles_hitting_boundary_to_inside(double value);
+
+  // optional double Pressure_in_Core = 18;
+  inline bool has_pressure_in_core() const;
+  inline void clear_pressure_in_core();
+  static const int kPressureInCoreFieldNumber = 18;
+  inline double pressure_in_core() const;
+  inline void set_pressure_in_core(double value);
+
+  // optional double Pressure_in_Boundary = 19;
+  inline bool has_pressure_in_boundary() const;
+  inline void clear_pressure_in_boundary();
+  static const int kPressureInBoundaryFieldNumber = 19;
+  inline double pressure_in_boundary() const;
+  inline void set_pressure_in_boundary(double value);
+
+  // optional double Pressure_on_Boundary_to_Outside = 20;
+  inline bool has_pressure_on_boundary_to_outside() const;
+  inline void clear_pressure_on_boundary_to_outside();
+  static const int kPressureOnBoundaryToOutsideFieldNumber = 20;
+  inline double pressure_on_boundary_to_outside() const;
+  inline void set_pressure_on_boundary_to_outside(double value);
+
+  // optional double Pressure_on_Boundary_to_Inside = 21;
+  inline bool has_pressure_on_boundary_to_inside() const;
+  inline void clear_pressure_on_boundary_to_inside();
+  static const int kPressureOnBoundaryToInsideFieldNumber = 21;
+  inline double pressure_on_boundary_to_inside() const;
+  inline void set_pressure_on_boundary_to_inside(double value);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part)
+ private:
+  inline void set_has_dimension();
+  inline void clear_has_dimension();
+  inline void set_has_outside_placesused_in_size_of_outercompartmentcore();
+  inline void clear_has_outside_placesused_in_size_of_outercompartmentcore();
+  inline void set_has_outside_placesused_in_size_of_outercompartmentboundary();
+  inline void clear_has_outside_placesused_in_size_of_outercompartmentboundary();
+  inline void set_has_inside_boundary_placeseach_size_of_boundary_core();
+  inline void clear_has_inside_boundary_placeseach_size_of_boundary_core();
+  inline void set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
+  inline void clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
+  inline void set_has_deepinside_compartment_placeseach_size_of_deepinnercore();
+  inline void clear_has_deepinside_compartment_placeseach_size_of_deepinnercore();
+  inline void set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
+  inline void clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
+  inline void set_has_inside_boundary_of_boundary_core_spacename();
+  inline void clear_has_inside_boundary_of_boundary_core_spacename();
+  inline void set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  inline void clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  inline void set_has_deepinside_compartment_of_deepinnercore_spacename();
+  inline void clear_has_deepinside_compartment_of_deepinnercore_spacename();
+  inline void set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  inline void clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  inline void set_has_temperatureof_particlesin_core();
+  inline void clear_has_temperatureof_particlesin_core();
+  inline void set_has_temperatureof_particlesin_boundary();
+  inline void clear_has_temperatureof_particlesin_boundary();
+  inline void set_has_speed_meanof_particlesin_core();
+  inline void clear_has_speed_meanof_particlesin_core();
+  inline void set_has_speed_meanof_particlesin_boundary();
+  inline void clear_has_speed_meanof_particlesin_boundary();
+  inline void set_has_speed_meanof_particles_hitting_boundary_to_outside();
+  inline void clear_has_speed_meanof_particles_hitting_boundary_to_outside();
+  inline void set_has_speed_meanof_particles_hitting_boundary_to_inside();
+  inline void clear_has_speed_meanof_particles_hitting_boundary_to_inside();
+  inline void set_has_pressure_in_core();
+  inline void clear_has_pressure_in_core();
+  inline void set_has_pressure_in_boundary();
+  inline void clear_has_pressure_in_boundary();
+  inline void set_has_pressure_on_boundary_to_outside();
+  inline void clear_has_pressure_on_boundary_to_outside();
+  inline void set_has_pressure_on_boundary_to_inside();
+  inline void clear_has_pressure_on_boundary_to_inside();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  double dimension_;
+  double outside_placesused_in_size_of_outercompartmentcore_;
+  double outside_placesused_in_size_of_outercompartmentboundary_;
+  double inside_boundary_placeseach_size_of_boundary_core_;
+  double inside_boundary_placeseach_size_of_boundary_outerdeepboundary_;
+  double deepinside_compartment_placeseach_size_of_deepinnercore_;
+  double deepinside_compartment_placeseach_size_of_deepinnerboundary_;
+  ::std::string* inside_boundary_of_boundary_core_spacename_;
+  ::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename_;
+  ::std::string* deepinside_compartment_of_deepinnercore_spacename_;
+  ::std::string* deepinside_compartment_of_deepinnerboundary_spacename_;
+  double temperatureof_particlesin_core_;
+  double temperatureof_particlesin_boundary_;
+  double speed_meanof_particlesin_core_;
+  double speed_meanof_particlesin_boundary_;
+  double speed_meanof_particles_hitting_boundary_to_outside_;
+  double speed_meanof_particles_hitting_boundary_to_inside_;
+  double pressure_in_core_;
+  double pressure_in_boundary_;
+  double pressure_on_boundary_to_outside_;
+  double pressure_on_boundary_to_inside_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static MassActionAlgebra_Part* default_instance_;
 };
 // -------------------------------------------------------------------
 
@@ -1606,16 +1311,28 @@ class Part_Does_Section_Fields : public ::google::protobuf::Message {
   inline ::Evolvix::Internal_Rep::Protobuf::Field_Part_Population* release_population();
   inline void set_allocated_population(::Evolvix::Internal_Rep::Protobuf::Field_Part_Population* population);
 
+  // optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part MAA_Part_Properties = 2;
+  inline bool has_maa_part_properties() const;
+  inline void clear_maa_part_properties();
+  static const int kMAAPartPropertiesFieldNumber = 2;
+  inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part& maa_part_properties() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* mutable_maa_part_properties();
+  inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* release_maa_part_properties();
+  inline void set_allocated_maa_part_properties(::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* maa_part_properties);
+
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Part_Does_Section_Fields)
  private:
   inline void set_has_population();
   inline void clear_has_population();
+  inline void set_has_maa_part_properties();
+  inline void clear_has_maa_part_properties();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
   ::Evolvix::Internal_Rep::Protobuf::Field_Part_Population* population_;
+  ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* maa_part_properties_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
@@ -2417,16 +2134,36 @@ class TimeSeries_Does_Section_Fields : public ::google::protobuf::Message {
   inline ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details* release_amount_details();
   inline void set_allocated_amount_details(::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details* amount_details);
 
+  // optional int64 TimeSeries_ObservationRecordings2disk_MaxCount = 7 [default = 1000000];
+  inline bool has_timeseries_observationrecordings2disk_maxcount() const;
+  inline void clear_timeseries_observationrecordings2disk_maxcount();
+  static const int kTimeSeriesObservationRecordings2DiskMaxCountFieldNumber = 7;
+  inline ::google::protobuf::int64 timeseries_observationrecordings2disk_maxcount() const;
+  inline void set_timeseries_observationrecordings2disk_maxcount(::google::protobuf::int64 value);
+
+  // optional int64 TimeSeries_ObservationRecordings2disk_UsedCount = 8 [default = 0];
+  inline bool has_timeseries_observationrecordings2disk_usedcount() const;
+  inline void clear_timeseries_observationrecordings2disk_usedcount();
+  static const int kTimeSeriesObservationRecordings2DiskUsedCountFieldNumber = 8;
+  inline ::google::protobuf::int64 timeseries_observationrecordings2disk_usedcount() const;
+  inline void set_timeseries_observationrecordings2disk_usedcount(::google::protobuf::int64 value);
+
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields)
  private:
   inline void set_has_amount_details();
   inline void clear_has_amount_details();
+  inline void set_has_timeseries_observationrecordings2disk_maxcount();
+  inline void clear_has_timeseries_observationrecordings2disk_maxcount();
+  inline void set_has_timeseries_observationrecordings2disk_usedcount();
+  inline void clear_has_timeseries_observationrecordings2disk_usedcount();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
   ::google::protobuf::uint32 _has_bits_[1];
   mutable int _cached_size_;
   ::Evolvix::Internal_Rep::Protobuf::Field_TimeSeries_Amount_Details* amount_details_;
+  ::google::protobuf::int64 timeseries_observationrecordings2disk_maxcount_;
+  ::google::protobuf::int64 timeseries_observationrecordings2disk_usedcount_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
@@ -2796,24 +2533,21 @@ class Simulation_Does_Section_Fields : public ::google::protobuf::Message {
   inline ::std::string* release_simulation_type_precise_approximation();
   inline void set_allocated_simulation_type_precise_approximation(::std::string* simulation_type_precise_approximation);
 
-  // optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
-  inline bool has_computing_time_maxmum_expression_in_sec() const;
-  inline void clear_computing_time_maxmum_expression_in_sec();
-  static const int kComputingTimeMaxmumExpressionInSecFieldNumber = 11;
-  inline const ::std::string& computing_time_maxmum_expression_in_sec() const;
-  inline void set_computing_time_maxmum_expression_in_sec(const ::std::string& value);
-  inline void set_computing_time_maxmum_expression_in_sec(const char* value);
-  inline void set_computing_time_maxmum_expression_in_sec(const char* value, size_t size);
-  inline ::std::string* mutable_computing_time_maxmum_expression_in_sec();
-  inline ::std::string* release_computing_time_maxmum_expression_in_sec();
-  inline void set_allocated_computing_time_maxmum_expression_in_sec(::std::string* computing_time_maxmum_expression_in_sec);
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Compute_Environment_Active_Simulating = 11;
+  inline bool has_compute_environment_active_simulating() const;
+  inline void clear_compute_environment_active_simulating();
+  static const int kComputeEnvironmentActiveSimulatingFieldNumber = 11;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& compute_environment_active_simulating() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* mutable_compute_environment_active_simulating();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* release_compute_environment_active_simulating();
+  inline void set_allocated_compute_environment_active_simulating(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_simulating);
 
-  // optional double Computing_Time_Maxmum_in_Sec = 12;
-  inline bool has_computing_time_maxmum_in_sec() const;
-  inline void clear_computing_time_maxmum_in_sec();
-  static const int kComputingTimeMaxmumInSecFieldNumber = 12;
-  inline double computing_time_maxmum_in_sec() const;
-  inline void set_computing_time_maxmum_in_sec(double value);
+  // optional int64 DebugVerbosity_Current = 50 [default = 1000];
+  inline bool has_debugverbosity_current() const;
+  inline void clear_debugverbosity_current();
+  static const int kDebugVerbosityCurrentFieldNumber = 50;
+  inline ::google::protobuf::int64 debugverbosity_current() const;
+  inline void set_debugverbosity_current(::google::protobuf::int64 value);
 
   // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields)
  private:
@@ -2837,10 +2571,10 @@ class Simulation_Does_Section_Fields : public ::google::protobuf::Message {
   inline void clear_has_simulation_type_stochastic_deterministic();
   inline void set_has_simulation_type_precise_approximation();
   inline void clear_has_simulation_type_precise_approximation();
-  inline void set_has_computing_time_maxmum_expression_in_sec();
-  inline void clear_has_computing_time_maxmum_expression_in_sec();
-  inline void set_has_computing_time_maxmum_in_sec();
-  inline void clear_has_computing_time_maxmum_in_sec();
+  inline void set_has_compute_environment_active_simulating();
+  inline void clear_has_compute_environment_active_simulating();
+  inline void set_has_debugverbosity_current();
+  inline void clear_has_debugverbosity_current();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
 
@@ -2856,8 +2590,8 @@ class Simulation_Does_Section_Fields : public ::google::protobuf::Message {
   ::std::string* method_of_simulation_;
   ::std::string* simulation_type_stochastic_deterministic_;
   ::std::string* simulation_type_precise_approximation_;
-  ::std::string* computing_time_maxmum_expression_in_sec_;
-  double computing_time_maxmum_in_sec_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_simulating_;
+  ::google::protobuf::int64 debugverbosity_current_;
   friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
   friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
@@ -5260,6 +4994,521 @@ class Field_Simulation_Details_SSA_SDM : public ::google::protobuf::Message {
 };
 // -------------------------------------------------------------------
 
+class Compute_Environment : public ::google::protobuf::Message {
+ public:
+  Compute_Environment();
+  virtual ~Compute_Environment();
+
+  Compute_Environment(const Compute_Environment& from);
+
+  inline Compute_Environment& operator=(const Compute_Environment& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Compute_Environment& default_instance();
+
+  void Swap(Compute_Environment* other);
+
+  // implements Message ----------------------------------------------
+
+  Compute_Environment* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Compute_Environment& from);
+  void MergeFrom(const Compute_Environment& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional string Type_Name = 1;
+  inline bool has_type_name() const;
+  inline void clear_type_name();
+  static const int kTypeNameFieldNumber = 1;
+  inline const ::std::string& type_name() const;
+  inline void set_type_name(const ::std::string& value);
+  inline void set_type_name(const char* value);
+  inline void set_type_name(const char* value, size_t size);
+  inline ::std::string* mutable_type_name();
+  inline ::std::string* release_type_name();
+  inline void set_allocated_type_name(::std::string* type_name);
+
+  // optional string Item_Name = 2;
+  inline bool has_item_name() const;
+  inline void clear_item_name();
+  static const int kItemNameFieldNumber = 2;
+  inline const ::std::string& item_name() const;
+  inline void set_item_name(const ::std::string& value);
+  inline void set_item_name(const char* value);
+  inline void set_item_name(const char* value, size_t size);
+  inline ::std::string* mutable_item_name();
+  inline ::std::string* release_item_name();
+  inline void set_allocated_item_name(::std::string* item_name);
+
+  // optional string WorkUnit_Type_Name = 6;
+  inline bool has_workunit_type_name() const;
+  inline void clear_workunit_type_name();
+  static const int kWorkUnitTypeNameFieldNumber = 6;
+  inline const ::std::string& workunit_type_name() const;
+  inline void set_workunit_type_name(const ::std::string& value);
+  inline void set_workunit_type_name(const char* value);
+  inline void set_workunit_type_name(const char* value, size_t size);
+  inline ::std::string* mutable_workunit_type_name();
+  inline ::std::string* release_workunit_type_name();
+  inline void set_allocated_workunit_type_name(::std::string* workunit_type_name);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Limit_Enforceable = 3;
+  inline bool has_limit_enforceable() const;
+  inline void clear_limit_enforceable();
+  static const int kLimitEnforceableFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& limit_enforceable() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* mutable_limit_enforceable();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* release_limit_enforceable();
+  inline void set_allocated_limit_enforceable(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* limit_enforceable);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Resources_Used = 4;
+  inline bool has_resources_used() const;
+  inline void clear_resources_used();
+  static const int kResourcesUsedFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& resources_used() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* mutable_resources_used();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* release_resources_used();
+  inline void set_allocated_resources_used(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_used);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Resources_Have = 5;
+  inline bool has_resources_have() const;
+  inline void clear_resources_have();
+  static const int kResourcesHaveFieldNumber = 5;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& resources_have() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* mutable_resources_have();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* release_resources_have();
+  inline void set_allocated_resources_have(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_have);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Compute_Environment)
+ private:
+  inline void set_has_type_name();
+  inline void clear_has_type_name();
+  inline void set_has_item_name();
+  inline void clear_has_item_name();
+  inline void set_has_workunit_type_name();
+  inline void clear_has_workunit_type_name();
+  inline void set_has_limit_enforceable();
+  inline void clear_has_limit_enforceable();
+  inline void set_has_resources_used();
+  inline void clear_has_resources_used();
+  inline void set_has_resources_have();
+  inline void clear_has_resources_have();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::std::string* type_name_;
+  ::std::string* item_name_;
+  ::std::string* workunit_type_name_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* limit_enforceable_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_used_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_have_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static Compute_Environment* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Limit_Compute_Type : public ::google::protobuf::Message {
+ public:
+  Limit_Compute_Type();
+  virtual ~Limit_Compute_Type();
+
+  Limit_Compute_Type(const Limit_Compute_Type& from);
+
+  inline Limit_Compute_Type& operator=(const Limit_Compute_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Limit_Compute_Type& default_instance();
+
+  void Swap(Limit_Compute_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  Limit_Compute_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Limit_Compute_Type& from);
+  void MergeFrom(const Limit_Compute_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type CPUtime_SumSec = 1;
+  inline bool has_cputime_sumsec() const;
+  inline void clear_cputime_sumsec();
+  static const int kCPUtimeSumSecFieldNumber = 1;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& cputime_sumsec() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* mutable_cputime_sumsec();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* release_cputime_sumsec();
+  inline void set_allocated_cputime_sumsec(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* cputime_sumsec);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type MemoryPeak_Bytes = 2;
+  inline bool has_memorypeak_bytes() const;
+  inline void clear_memorypeak_bytes();
+  static const int kMemoryPeakBytesFieldNumber = 2;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& memorypeak_bytes() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* mutable_memorypeak_bytes();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* release_memorypeak_bytes();
+  inline void set_allocated_memorypeak_bytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* memorypeak_bytes);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type StorageKeep_Bytes = 3;
+  inline bool has_storagekeep_bytes() const;
+  inline void clear_storagekeep_bytes();
+  static const int kStorageKeepBytesFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& storagekeep_bytes() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* mutable_storagekeep_bytes();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* release_storagekeep_bytes();
+  inline void set_allocated_storagekeep_bytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* storagekeep_bytes);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type Transfer_SumBytes = 4;
+  inline bool has_transfer_sumbytes() const;
+  inline void clear_transfer_sumbytes();
+  static const int kTransferSumBytesFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& transfer_sumbytes() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* mutable_transfer_sumbytes();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* release_transfer_sumbytes();
+  inline void set_allocated_transfer_sumbytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* transfer_sumbytes);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type TrafficPeak_BytePerSec = 5;
+  inline bool has_trafficpeak_bytepersec() const;
+  inline void clear_trafficpeak_bytepersec();
+  static const int kTrafficPeakBytePerSecFieldNumber = 5;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& trafficpeak_bytepersec() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* mutable_trafficpeak_bytepersec();
+  inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* release_trafficpeak_bytepersec();
+  inline void set_allocated_trafficpeak_bytepersec(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* trafficpeak_bytepersec);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type)
+ private:
+  inline void set_has_cputime_sumsec();
+  inline void clear_has_cputime_sumsec();
+  inline void set_has_memorypeak_bytes();
+  inline void clear_has_memorypeak_bytes();
+  inline void set_has_storagekeep_bytes();
+  inline void clear_has_storagekeep_bytes();
+  inline void set_has_transfer_sumbytes();
+  inline void clear_has_transfer_sumbytes();
+  inline void set_has_trafficpeak_bytepersec();
+  inline void clear_has_trafficpeak_bytepersec();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* cputime_sumsec_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* memorypeak_bytes_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* storagekeep_bytes_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* transfer_sumbytes_;
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* trafficpeak_bytepersec_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static Limit_Compute_Type* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Limit_Enforceable_Type : public ::google::protobuf::Message {
+ public:
+  Limit_Enforceable_Type();
+  virtual ~Limit_Enforceable_Type();
+
+  Limit_Enforceable_Type(const Limit_Enforceable_Type& from);
+
+  inline Limit_Enforceable_Type& operator=(const Limit_Enforceable_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Limit_Enforceable_Type& default_instance();
+
+  void Swap(Limit_Enforceable_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  Limit_Enforceable_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Limit_Enforceable_Type& from);
+  void MergeFrom(const Limit_Enforceable_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional double MaxHard = 1;
+  inline bool has_maxhard() const;
+  inline void clear_maxhard();
+  static const int kMaxHardFieldNumber = 1;
+  inline double maxhard() const;
+  inline void set_maxhard(double value);
+
+  // optional double MaxSoft = 2;
+  inline bool has_maxsoft() const;
+  inline void clear_maxsoft();
+  static const int kMaxSoftFieldNumber = 2;
+  inline double maxsoft() const;
+  inline void set_maxsoft(double value);
+
+  // optional double Ideal = 3;
+  inline bool has_ideal() const;
+  inline void clear_ideal();
+  static const int kIdealFieldNumber = 3;
+  inline double ideal() const;
+  inline void set_ideal(double value);
+
+  // optional double MinSoft = 4;
+  inline bool has_minsoft() const;
+  inline void clear_minsoft();
+  static const int kMinSoftFieldNumber = 4;
+  inline double minsoft() const;
+  inline void set_minsoft(double value);
+
+  // optional double MinHard = 5;
+  inline bool has_minhard() const;
+  inline void clear_minhard();
+  static const int kMinHardFieldNumber = 5;
+  inline double minhard() const;
+  inline void set_minhard(double value);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type)
+ private:
+  inline void set_has_maxhard();
+  inline void clear_has_maxhard();
+  inline void set_has_maxsoft();
+  inline void clear_has_maxsoft();
+  inline void set_has_ideal();
+  inline void clear_has_ideal();
+  inline void set_has_minsoft();
+  inline void clear_has_minsoft();
+  inline void set_has_minhard();
+  inline void clear_has_minhard();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  double maxhard_;
+  double maxsoft_;
+  double ideal_;
+  double minsoft_;
+  double minhard_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static Limit_Enforceable_Type* default_instance_;
+};
+// -------------------------------------------------------------------
+
+class Compute_Resource_Manager_Type : public ::google::protobuf::Message {
+ public:
+  Compute_Resource_Manager_Type();
+  virtual ~Compute_Resource_Manager_Type();
+
+  Compute_Resource_Manager_Type(const Compute_Resource_Manager_Type& from);
+
+  inline Compute_Resource_Manager_Type& operator=(const Compute_Resource_Manager_Type& from) {
+    CopyFrom(from);
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const {
+    return _unknown_fields_;
+  }
+
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() {
+    return &_unknown_fields_;
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor();
+  static const Compute_Resource_Manager_Type& default_instance();
+
+  void Swap(Compute_Resource_Manager_Type* other);
+
+  // implements Message ----------------------------------------------
+
+  Compute_Resource_Manager_Type* New() const;
+  void CopyFrom(const ::google::protobuf::Message& from);
+  void MergeFrom(const ::google::protobuf::Message& from);
+  void CopyFrom(const Compute_Resource_Manager_Type& from);
+  void MergeFrom(const Compute_Resource_Manager_Type& from);
+  void Clear();
+  bool IsInitialized() const;
+
+  int ByteSize() const;
+  bool MergePartialFromCodedStream(
+      ::google::protobuf::io::CodedInputStream* input);
+  void SerializeWithCachedSizes(
+      ::google::protobuf::io::CodedOutputStream* output) const;
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;
+  int GetCachedSize() const { return _cached_size_; }
+  private:
+  void SharedCtor();
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  public:
+  ::google::protobuf::Metadata GetMetadata() const;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Compute_Environment_Active_Scheduling = 1;
+  inline bool has_compute_environment_active_scheduling() const;
+  inline void clear_compute_environment_active_scheduling();
+  static const int kComputeEnvironmentActiveSchedulingFieldNumber = 1;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& compute_environment_active_scheduling() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* mutable_compute_environment_active_scheduling();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* release_compute_environment_active_scheduling();
+  inline void set_allocated_compute_environment_active_scheduling(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_scheduling);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Watch_LiveRuns = 2;
+  inline bool has_watch_liveruns() const;
+  inline void clear_watch_liveruns();
+  static const int kWatchLiveRunsFieldNumber = 2;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& watch_liveruns() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* mutable_watch_liveruns();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* release_watch_liveruns();
+  inline void set_allocated_watch_liveruns(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* watch_liveruns);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment BatchRuns_MyComputer = 3;
+  inline bool has_batchruns_mycomputer() const;
+  inline void clear_batchruns_mycomputer();
+  static const int kBatchRunsMyComputerFieldNumber = 3;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& batchruns_mycomputer() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* mutable_batchruns_mycomputer();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* release_batchruns_mycomputer();
+  inline void set_allocated_batchruns_mycomputer(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_mycomputer);
+
+  // optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment BatchRuns_CloudServer = 4;
+  inline bool has_batchruns_cloudserver() const;
+  inline void clear_batchruns_cloudserver();
+  static const int kBatchRunsCloudServerFieldNumber = 4;
+  inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& batchruns_cloudserver() const;
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* mutable_batchruns_cloudserver();
+  inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* release_batchruns_cloudserver();
+  inline void set_allocated_batchruns_cloudserver(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_cloudserver);
+
+  // @@protoc_insertion_point(class_scope:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type)
+ private:
+  inline void set_has_compute_environment_active_scheduling();
+  inline void clear_has_compute_environment_active_scheduling();
+  inline void set_has_watch_liveruns();
+  inline void clear_has_watch_liveruns();
+  inline void set_has_batchruns_mycomputer();
+  inline void clear_has_batchruns_mycomputer();
+  inline void set_has_batchruns_cloudserver();
+  inline void clear_has_batchruns_cloudserver();
+
+  ::google::protobuf::UnknownFieldSet _unknown_fields_;
+
+  ::google::protobuf::uint32 _has_bits_[1];
+  mutable int _cached_size_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_scheduling_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* watch_liveruns_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_mycomputer_;
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_cloudserver_;
+  friend void  protobuf_AddDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_AssignDesc_Evolvix_5fProtobuf_5fSpecial_2eproto();
+  friend void protobuf_ShutdownFile_Evolvix_5fProtobuf_5fSpecial_2eproto();
+
+  void InitAsDefaultInstance();
+  static Compute_Resource_Manager_Type* default_instance_;
+};
+// -------------------------------------------------------------------
+
 class Field_Simulation_Details_DAE_IDAS_dense : public ::google::protobuf::Message {
  public:
   Field_Simulation_Details_DAE_IDAS_dense();
@@ -5406,2714 +5655,158 @@ class Field_Simulation_Details_DAE_IDAS_dense : public ::google::protobuf::Messa
 
 // ===================================================================
 
-// Model_Sections
+// Task_Sections
 
-// optional string Model_Type = 1;
-inline bool Model_Sections::has_model_type() const {
+// optional string Task_Type = 1;
+inline bool Task_Sections::has_task_type() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Model_Sections::set_has_model_type() {
+inline void Task_Sections::set_has_task_type() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Model_Sections::clear_has_model_type() {
+inline void Task_Sections::clear_has_task_type() {
   _has_bits_[0] &= ~0x00000001u;
 }
-inline void Model_Sections::clear_model_type() {
-  if (model_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_type_->clear();
+inline void Task_Sections::clear_task_type() {
+  if (task_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_type_->clear();
   }
-  clear_has_model_type();
+  clear_has_task_type();
 }
-inline const ::std::string& Model_Sections::model_type() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
-  return *model_type_;
+inline const ::std::string& Task_Sections::task_type() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
+  return *task_type_;
 }
-inline void Model_Sections::set_model_type(const ::std::string& value) {
-  set_has_model_type();
-  if (model_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_type_ = new ::std::string;
+inline void Task_Sections::set_task_type(const ::std::string& value) {
+  set_has_task_type();
+  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_type_ = new ::std::string;
   }
-  model_type_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  task_type_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
 }
-inline void Model_Sections::set_model_type(const char* value) {
-  set_has_model_type();
-  if (model_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_type_ = new ::std::string;
+inline void Task_Sections::set_task_type(const char* value) {
+  set_has_task_type();
+  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_type_ = new ::std::string;
   }
-  model_type_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  task_type_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
 }
-inline void Model_Sections::set_model_type(const char* value, size_t size) {
-  set_has_model_type();
-  if (model_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_type_ = new ::std::string;
+inline void Task_Sections::set_task_type(const char* value, size_t size) {
+  set_has_task_type();
+  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_type_ = new ::std::string;
   }
-  model_type_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  task_type_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
 }
-inline ::std::string* Model_Sections::mutable_model_type() {
-  set_has_model_type();
-  if (model_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_type_ = new ::std::string;
+inline ::std::string* Task_Sections::mutable_task_type() {
+  set_has_task_type();
+  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_type_ = new ::std::string;
   }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
-  return model_type_;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
+  return task_type_;
 }
-inline ::std::string* Model_Sections::release_model_type() {
-  clear_has_model_type();
-  if (model_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+inline ::std::string* Task_Sections::release_task_type() {
+  clear_has_task_type();
+  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     return NULL;
   } else {
-    ::std::string* temp = model_type_;
-    model_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    ::std::string* temp = task_type_;
+    task_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
     return temp;
   }
 }
-inline void Model_Sections::set_allocated_model_type(::std::string* model_type) {
-  if (model_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete model_type_;
+inline void Task_Sections::set_allocated_task_type(::std::string* task_type) {
+  if (task_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete task_type_;
   }
-  if (model_type) {
-    set_has_model_type();
-    model_type_ = model_type;
+  if (task_type) {
+    set_has_task_type();
+    task_type_ = task_type;
   } else {
-    clear_has_model_type();
-    model_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    clear_has_task_type();
+    task_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
 }
 
-// optional string Model_Definition_Error = 2;
-inline bool Model_Sections::has_model_definition_error() const {
+// optional string Task_Definition_Error = 2;
+inline bool Task_Sections::has_task_definition_error() const {
   return (_has_bits_[0] & 0x00000002u) != 0;
 }
-inline void Model_Sections::set_has_model_definition_error() {
+inline void Task_Sections::set_has_task_definition_error() {
   _has_bits_[0] |= 0x00000002u;
 }
-inline void Model_Sections::clear_has_model_definition_error() {
+inline void Task_Sections::clear_has_task_definition_error() {
   _has_bits_[0] &= ~0x00000002u;
 }
-inline void Model_Sections::clear_model_definition_error() {
-  if (model_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_definition_error_->clear();
+inline void Task_Sections::clear_task_definition_error() {
+  if (task_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_definition_error_->clear();
   }
-  clear_has_model_definition_error();
+  clear_has_task_definition_error();
 }
-inline const ::std::string& Model_Sections::model_definition_error() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
-  return *model_definition_error_;
+inline const ::std::string& Task_Sections::task_definition_error() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  return *task_definition_error_;
 }
-inline void Model_Sections::set_model_definition_error(const ::std::string& value) {
-  set_has_model_definition_error();
-  if (model_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_definition_error_ = new ::std::string;
+inline void Task_Sections::set_task_definition_error(const ::std::string& value) {
+  set_has_task_definition_error();
+  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_definition_error_ = new ::std::string;
   }
-  model_definition_error_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  task_definition_error_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
 }
-inline void Model_Sections::set_model_definition_error(const char* value) {
-  set_has_model_definition_error();
-  if (model_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_definition_error_ = new ::std::string;
+inline void Task_Sections::set_task_definition_error(const char* value) {
+  set_has_task_definition_error();
+  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_definition_error_ = new ::std::string;
   }
-  model_definition_error_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  task_definition_error_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
 }
-inline void Model_Sections::set_model_definition_error(const char* value, size_t size) {
-  set_has_model_definition_error();
-  if (model_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_definition_error_ = new ::std::string;
+inline void Task_Sections::set_task_definition_error(const char* value, size_t size) {
+  set_has_task_definition_error();
+  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_definition_error_ = new ::std::string;
   }
-  model_definition_error_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  task_definition_error_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
 }
-inline ::std::string* Model_Sections::mutable_model_definition_error() {
-  set_has_model_definition_error();
-  if (model_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_definition_error_ = new ::std::string;
+inline ::std::string* Task_Sections::mutable_task_definition_error() {
+  set_has_task_definition_error();
+  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    task_definition_error_ = new ::std::string;
   }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
-  return model_definition_error_;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  return task_definition_error_;
 }
-inline ::std::string* Model_Sections::release_model_definition_error() {
-  clear_has_model_definition_error();
-  if (model_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+inline ::std::string* Task_Sections::release_task_definition_error() {
+  clear_has_task_definition_error();
+  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     return NULL;
   } else {
-    ::std::string* temp = model_definition_error_;
-    model_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    ::std::string* temp = task_definition_error_;
+    task_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
     return temp;
   }
 }
-inline void Model_Sections::set_allocated_model_definition_error(::std::string* model_definition_error) {
-  if (model_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete model_definition_error_;
+inline void Task_Sections::set_allocated_task_definition_error(::std::string* task_definition_error) {
+  if (task_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete task_definition_error_;
   }
-  if (model_definition_error) {
-    set_has_model_definition_error();
-    model_definition_error_ = model_definition_error;
+  if (task_definition_error) {
+    set_has_task_definition_error();
+    task_definition_error_ = task_definition_error;
   } else {
-    clear_has_model_definition_error();
-    model_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    clear_has_task_definition_error();
+    task_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
-}
-
-// -------------------------------------------------------------------
-
-// MassActionAlgebra_Model
-
-// optional string Name_Brief = 31;
-inline bool MassActionAlgebra_Model::has_name_brief() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_name_brief() {
-  _has_bits_[0] |= 0x00000001u;
-}
-inline void MassActionAlgebra_Model::clear_has_name_brief() {
-  _has_bits_[0] &= ~0x00000001u;
-}
-inline void MassActionAlgebra_Model::clear_name_brief() {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_->clear();
-  }
-  clear_has_name_brief();
-}
-inline const ::std::string& MassActionAlgebra_Model::name_brief() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-  return *name_brief_;
-}
-inline void MassActionAlgebra_Model::set_name_brief(const ::std::string& value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-}
-inline void MassActionAlgebra_Model::set_name_brief(const char* value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-}
-inline void MassActionAlgebra_Model::set_name_brief(const char* value, size_t size) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_name_brief() {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-  return name_brief_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_name_brief() {
-  clear_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_brief_;
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_name_brief(::std::string* name_brief) {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_brief_;
-  }
-  if (name_brief) {
-    set_has_name_brief();
-    name_brief_ = name_brief;
-  } else {
-    clear_has_name_brief();
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Brief)
-}
-
-// optional string Name_Explicit = 32;
-inline bool MassActionAlgebra_Model::has_name_explicit() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_name_explicit() {
-  _has_bits_[0] |= 0x00000002u;
-}
-inline void MassActionAlgebra_Model::clear_has_name_explicit() {
-  _has_bits_[0] &= ~0x00000002u;
-}
-inline void MassActionAlgebra_Model::clear_name_explicit() {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_->clear();
-  }
-  clear_has_name_explicit();
-}
-inline const ::std::string& MassActionAlgebra_Model::name_explicit() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-  return *name_explicit_;
-}
-inline void MassActionAlgebra_Model::set_name_explicit(const ::std::string& value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-}
-inline void MassActionAlgebra_Model::set_name_explicit(const char* value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-}
-inline void MassActionAlgebra_Model::set_name_explicit(const char* value, size_t size) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_name_explicit() {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-  return name_explicit_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_name_explicit() {
-  clear_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_explicit_;
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_name_explicit(::std::string* name_explicit) {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_explicit_;
-  }
-  if (name_explicit) {
-    set_has_name_explicit();
-    name_explicit_ = name_explicit;
-  } else {
-    clear_has_name_explicit();
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Explicit)
-}
-
-// optional string Name_Summarizing = 33;
-inline bool MassActionAlgebra_Model::has_name_summarizing() const {
-  return (_has_bits_[0] & 0x00000004u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_name_summarizing() {
-  _has_bits_[0] |= 0x00000004u;
-}
-inline void MassActionAlgebra_Model::clear_has_name_summarizing() {
-  _has_bits_[0] &= ~0x00000004u;
-}
-inline void MassActionAlgebra_Model::clear_name_summarizing() {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_->clear();
-  }
-  clear_has_name_summarizing();
-}
-inline const ::std::string& MassActionAlgebra_Model::name_summarizing() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-  return *name_summarizing_;
-}
-inline void MassActionAlgebra_Model::set_name_summarizing(const ::std::string& value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-}
-inline void MassActionAlgebra_Model::set_name_summarizing(const char* value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-}
-inline void MassActionAlgebra_Model::set_name_summarizing(const char* value, size_t size) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_name_summarizing() {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-  return name_summarizing_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_name_summarizing() {
-  clear_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_summarizing_;
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_name_summarizing(::std::string* name_summarizing) {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_summarizing_;
-  }
-  if (name_summarizing) {
-    set_has_name_summarizing();
-    name_summarizing_ = name_summarizing;
-  } else {
-    clear_has_name_summarizing();
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Summarizing)
-}
-
-// optional string Name_Technical = 34;
-inline bool MassActionAlgebra_Model::has_name_technical() const {
-  return (_has_bits_[0] & 0x00000008u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_name_technical() {
-  _has_bits_[0] |= 0x00000008u;
-}
-inline void MassActionAlgebra_Model::clear_has_name_technical() {
-  _has_bits_[0] &= ~0x00000008u;
-}
-inline void MassActionAlgebra_Model::clear_name_technical() {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_->clear();
-  }
-  clear_has_name_technical();
-}
-inline const ::std::string& MassActionAlgebra_Model::name_technical() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-  return *name_technical_;
-}
-inline void MassActionAlgebra_Model::set_name_technical(const ::std::string& value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-}
-inline void MassActionAlgebra_Model::set_name_technical(const char* value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-}
-inline void MassActionAlgebra_Model::set_name_technical(const char* value, size_t size) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_name_technical() {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-  return name_technical_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_name_technical() {
-  clear_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_technical_;
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_name_technical(::std::string* name_technical) {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_technical_;
-  }
-  if (name_technical) {
-    set_has_name_technical();
-    name_technical_ = name_technical;
-  } else {
-    clear_has_name_technical();
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Technical)
-}
-
-// repeated string Name_Synonyms = 35;
-inline int MassActionAlgebra_Model::name_synonyms_size() const {
-  return name_synonyms_.size();
-}
-inline void MassActionAlgebra_Model::clear_name_synonyms() {
-  name_synonyms_.Clear();
-}
-inline const ::std::string& MassActionAlgebra_Model::name_synonyms(int index) const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-  return name_synonyms_.Get(index);
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_name_synonyms(int index) {
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-  return name_synonyms_.Mutable(index);
-}
-inline void MassActionAlgebra_Model::set_name_synonyms(int index, const ::std::string& value) {
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-  name_synonyms_.Mutable(index)->assign(value);
-}
-inline void MassActionAlgebra_Model::set_name_synonyms(int index, const char* value) {
-  name_synonyms_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-}
-inline void MassActionAlgebra_Model::set_name_synonyms(int index, const char* value, size_t size) {
-  name_synonyms_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-}
-inline ::std::string* MassActionAlgebra_Model::add_name_synonyms() {
-  return name_synonyms_.Add();
-}
-inline void MassActionAlgebra_Model::add_name_synonyms(const ::std::string& value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-}
-inline void MassActionAlgebra_Model::add_name_synonyms(const char* value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-}
-inline void MassActionAlgebra_Model::add_name_synonyms(const char* value, size_t size) {
-  name_synonyms_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-}
-inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
-MassActionAlgebra_Model::name_synonyms() const {
-  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-  return name_synonyms_;
-}
-inline ::google::protobuf::RepeatedPtrField< ::std::string>*
-MassActionAlgebra_Model::mutable_name_synonyms() {
-  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Name_Synonyms)
-  return &name_synonyms_;
-}
-
-// optional string Model_InfoBlock = 1;
-inline bool MassActionAlgebra_Model::has_model_infoblock() const {
-  return (_has_bits_[0] & 0x00000020u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_model_infoblock() {
-  _has_bits_[0] |= 0x00000020u;
-}
-inline void MassActionAlgebra_Model::clear_has_model_infoblock() {
-  _has_bits_[0] &= ~0x00000020u;
-}
-inline void MassActionAlgebra_Model::clear_model_infoblock() {
-  if (model_infoblock_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_infoblock_->clear();
-  }
-  clear_has_model_infoblock();
-}
-inline const ::std::string& MassActionAlgebra_Model::model_infoblock() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-  return *model_infoblock_;
-}
-inline void MassActionAlgebra_Model::set_model_infoblock(const ::std::string& value) {
-  set_has_model_infoblock();
-  if (model_infoblock_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_infoblock_ = new ::std::string;
-  }
-  model_infoblock_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-}
-inline void MassActionAlgebra_Model::set_model_infoblock(const char* value) {
-  set_has_model_infoblock();
-  if (model_infoblock_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_infoblock_ = new ::std::string;
-  }
-  model_infoblock_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-}
-inline void MassActionAlgebra_Model::set_model_infoblock(const char* value, size_t size) {
-  set_has_model_infoblock();
-  if (model_infoblock_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_infoblock_ = new ::std::string;
-  }
-  model_infoblock_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_model_infoblock() {
-  set_has_model_infoblock();
-  if (model_infoblock_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_infoblock_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-  return model_infoblock_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_model_infoblock() {
-  clear_has_model_infoblock();
-  if (model_infoblock_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = model_infoblock_;
-    model_infoblock_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_model_infoblock(::std::string* model_infoblock) {
-  if (model_infoblock_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete model_infoblock_;
-  }
-  if (model_infoblock) {
-    set_has_model_infoblock();
-    model_infoblock_ = model_infoblock;
-  } else {
-    clear_has_model_infoblock();
-    model_infoblock_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_InfoBlock)
-}
-
-// optional string Model_Errors = 2;
-inline bool MassActionAlgebra_Model::has_model_errors() const {
-  return (_has_bits_[0] & 0x00000040u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_model_errors() {
-  _has_bits_[0] |= 0x00000040u;
-}
-inline void MassActionAlgebra_Model::clear_has_model_errors() {
-  _has_bits_[0] &= ~0x00000040u;
-}
-inline void MassActionAlgebra_Model::clear_model_errors() {
-  if (model_errors_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_errors_->clear();
-  }
-  clear_has_model_errors();
-}
-inline const ::std::string& MassActionAlgebra_Model::model_errors() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-  return *model_errors_;
-}
-inline void MassActionAlgebra_Model::set_model_errors(const ::std::string& value) {
-  set_has_model_errors();
-  if (model_errors_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_errors_ = new ::std::string;
-  }
-  model_errors_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-}
-inline void MassActionAlgebra_Model::set_model_errors(const char* value) {
-  set_has_model_errors();
-  if (model_errors_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_errors_ = new ::std::string;
-  }
-  model_errors_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-}
-inline void MassActionAlgebra_Model::set_model_errors(const char* value, size_t size) {
-  set_has_model_errors();
-  if (model_errors_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_errors_ = new ::std::string;
-  }
-  model_errors_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-}
-inline ::std::string* MassActionAlgebra_Model::mutable_model_errors() {
-  set_has_model_errors();
-  if (model_errors_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    model_errors_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-  return model_errors_;
-}
-inline ::std::string* MassActionAlgebra_Model::release_model_errors() {
-  clear_has_model_errors();
-  if (model_errors_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = model_errors_;
-    model_errors_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Model::set_allocated_model_errors(::std::string* model_errors) {
-  if (model_errors_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete model_errors_;
-  }
-  if (model_errors) {
-    set_has_model_errors();
-    model_errors_ = model_errors;
-  } else {
-    clear_has_model_errors();
-    model_errors_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Model_Errors)
-}
-
-// optional double Time_Current_Simulated = 3 [default = 0];
-inline bool MassActionAlgebra_Model::has_time_current_simulated() const {
-  return (_has_bits_[0] & 0x00000080u) != 0;
-}
-inline void MassActionAlgebra_Model::set_has_time_current_simulated() {
-  _has_bits_[0] |= 0x00000080u;
-}
-inline void MassActionAlgebra_Model::clear_has_time_current_simulated() {
-  _has_bits_[0] &= ~0x00000080u;
-}
-inline void MassActionAlgebra_Model::clear_time_current_simulated() {
-  time_current_simulated_ = 0;
-  clear_has_time_current_simulated();
-}
-inline double MassActionAlgebra_Model::time_current_simulated() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Time_Current_Simulated)
-  return time_current_simulated_;
-}
-inline void MassActionAlgebra_Model::set_time_current_simulated(double value) {
-  set_has_time_current_simulated();
-  time_current_simulated_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Time_Current_Simulated)
-}
-
-// repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 4;
-inline int MassActionAlgebra_Model::compartment_size() const {
-  return compartment_.size();
-}
-inline void MassActionAlgebra_Model::clear_compartment() {
-  compartment_.Clear();
-}
-inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& MassActionAlgebra_Model::compartment(int index) const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Compartment)
-  return compartment_.Get(index);
-}
-inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* MassActionAlgebra_Model::mutable_compartment(int index) {
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Compartment)
-  return compartment_.Mutable(index);
-}
-inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* MassActionAlgebra_Model::add_compartment() {
-  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Compartment)
-  return compartment_.Add();
-}
-inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >&
-MassActionAlgebra_Model::compartment() const {
-  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Compartment)
-  return compartment_;
-}
-inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >*
-MassActionAlgebra_Model::mutable_compartment() {
-  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Model.Compartment)
-  return &compartment_;
-}
-
-// -------------------------------------------------------------------
-
-// MassActionAlgebra_Compartment
-
-// optional string Name_Brief = 31;
-inline bool MassActionAlgebra_Compartment::has_name_brief() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_name_brief() {
-  _has_bits_[0] |= 0x00000001u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_name_brief() {
-  _has_bits_[0] &= ~0x00000001u;
-}
-inline void MassActionAlgebra_Compartment::clear_name_brief() {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_->clear();
-  }
-  clear_has_name_brief();
-}
-inline const ::std::string& MassActionAlgebra_Compartment::name_brief() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-  return *name_brief_;
-}
-inline void MassActionAlgebra_Compartment::set_name_brief(const ::std::string& value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-}
-inline void MassActionAlgebra_Compartment::set_name_brief(const char* value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-}
-inline void MassActionAlgebra_Compartment::set_name_brief(const char* value, size_t size) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-}
-inline ::std::string* MassActionAlgebra_Compartment::mutable_name_brief() {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-  return name_brief_;
-}
-inline ::std::string* MassActionAlgebra_Compartment::release_name_brief() {
-  clear_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_brief_;
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Compartment::set_allocated_name_brief(::std::string* name_brief) {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_brief_;
-  }
-  if (name_brief) {
-    set_has_name_brief();
-    name_brief_ = name_brief;
-  } else {
-    clear_has_name_brief();
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Brief)
-}
-
-// optional string Name_Explicit = 32;
-inline bool MassActionAlgebra_Compartment::has_name_explicit() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_name_explicit() {
-  _has_bits_[0] |= 0x00000002u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_name_explicit() {
-  _has_bits_[0] &= ~0x00000002u;
-}
-inline void MassActionAlgebra_Compartment::clear_name_explicit() {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_->clear();
-  }
-  clear_has_name_explicit();
-}
-inline const ::std::string& MassActionAlgebra_Compartment::name_explicit() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-  return *name_explicit_;
-}
-inline void MassActionAlgebra_Compartment::set_name_explicit(const ::std::string& value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-}
-inline void MassActionAlgebra_Compartment::set_name_explicit(const char* value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-}
-inline void MassActionAlgebra_Compartment::set_name_explicit(const char* value, size_t size) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-}
-inline ::std::string* MassActionAlgebra_Compartment::mutable_name_explicit() {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-  return name_explicit_;
-}
-inline ::std::string* MassActionAlgebra_Compartment::release_name_explicit() {
-  clear_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_explicit_;
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Compartment::set_allocated_name_explicit(::std::string* name_explicit) {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_explicit_;
-  }
-  if (name_explicit) {
-    set_has_name_explicit();
-    name_explicit_ = name_explicit;
-  } else {
-    clear_has_name_explicit();
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Explicit)
-}
-
-// optional string Name_Summarizing = 33;
-inline bool MassActionAlgebra_Compartment::has_name_summarizing() const {
-  return (_has_bits_[0] & 0x00000004u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_name_summarizing() {
-  _has_bits_[0] |= 0x00000004u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_name_summarizing() {
-  _has_bits_[0] &= ~0x00000004u;
-}
-inline void MassActionAlgebra_Compartment::clear_name_summarizing() {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_->clear();
-  }
-  clear_has_name_summarizing();
-}
-inline const ::std::string& MassActionAlgebra_Compartment::name_summarizing() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-  return *name_summarizing_;
-}
-inline void MassActionAlgebra_Compartment::set_name_summarizing(const ::std::string& value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-}
-inline void MassActionAlgebra_Compartment::set_name_summarizing(const char* value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-}
-inline void MassActionAlgebra_Compartment::set_name_summarizing(const char* value, size_t size) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-}
-inline ::std::string* MassActionAlgebra_Compartment::mutable_name_summarizing() {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-  return name_summarizing_;
-}
-inline ::std::string* MassActionAlgebra_Compartment::release_name_summarizing() {
-  clear_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_summarizing_;
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Compartment::set_allocated_name_summarizing(::std::string* name_summarizing) {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_summarizing_;
-  }
-  if (name_summarizing) {
-    set_has_name_summarizing();
-    name_summarizing_ = name_summarizing;
-  } else {
-    clear_has_name_summarizing();
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Summarizing)
-}
-
-// optional string Name_Technical = 34;
-inline bool MassActionAlgebra_Compartment::has_name_technical() const {
-  return (_has_bits_[0] & 0x00000008u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_name_technical() {
-  _has_bits_[0] |= 0x00000008u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_name_technical() {
-  _has_bits_[0] &= ~0x00000008u;
-}
-inline void MassActionAlgebra_Compartment::clear_name_technical() {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_->clear();
-  }
-  clear_has_name_technical();
-}
-inline const ::std::string& MassActionAlgebra_Compartment::name_technical() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-  return *name_technical_;
-}
-inline void MassActionAlgebra_Compartment::set_name_technical(const ::std::string& value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-}
-inline void MassActionAlgebra_Compartment::set_name_technical(const char* value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-}
-inline void MassActionAlgebra_Compartment::set_name_technical(const char* value, size_t size) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-}
-inline ::std::string* MassActionAlgebra_Compartment::mutable_name_technical() {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-  return name_technical_;
-}
-inline ::std::string* MassActionAlgebra_Compartment::release_name_technical() {
-  clear_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_technical_;
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Compartment::set_allocated_name_technical(::std::string* name_technical) {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_technical_;
-  }
-  if (name_technical) {
-    set_has_name_technical();
-    name_technical_ = name_technical;
-  } else {
-    clear_has_name_technical();
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Technical)
-}
-
-// repeated string Name_Synonyms = 35;
-inline int MassActionAlgebra_Compartment::name_synonyms_size() const {
-  return name_synonyms_.size();
-}
-inline void MassActionAlgebra_Compartment::clear_name_synonyms() {
-  name_synonyms_.Clear();
-}
-inline const ::std::string& MassActionAlgebra_Compartment::name_synonyms(int index) const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-  return name_synonyms_.Get(index);
-}
-inline ::std::string* MassActionAlgebra_Compartment::mutable_name_synonyms(int index) {
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-  return name_synonyms_.Mutable(index);
-}
-inline void MassActionAlgebra_Compartment::set_name_synonyms(int index, const ::std::string& value) {
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-  name_synonyms_.Mutable(index)->assign(value);
-}
-inline void MassActionAlgebra_Compartment::set_name_synonyms(int index, const char* value) {
-  name_synonyms_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-}
-inline void MassActionAlgebra_Compartment::set_name_synonyms(int index, const char* value, size_t size) {
-  name_synonyms_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-}
-inline ::std::string* MassActionAlgebra_Compartment::add_name_synonyms() {
-  return name_synonyms_.Add();
-}
-inline void MassActionAlgebra_Compartment::add_name_synonyms(const ::std::string& value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-}
-inline void MassActionAlgebra_Compartment::add_name_synonyms(const char* value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-}
-inline void MassActionAlgebra_Compartment::add_name_synonyms(const char* value, size_t size) {
-  name_synonyms_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-}
-inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
-MassActionAlgebra_Compartment::name_synonyms() const {
-  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-  return name_synonyms_;
-}
-inline ::google::protobuf::RepeatedPtrField< ::std::string>*
-MassActionAlgebra_Compartment::mutable_name_synonyms() {
-  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Name_Synonyms)
-  return &name_synonyms_;
-}
-
-// optional double Dimension = 1 [default = 0];
-inline bool MassActionAlgebra_Compartment::has_dimension() const {
-  return (_has_bits_[0] & 0x00000020u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_dimension() {
-  _has_bits_[0] |= 0x00000020u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_dimension() {
-  _has_bits_[0] &= ~0x00000020u;
-}
-inline void MassActionAlgebra_Compartment::clear_dimension() {
-  dimension_ = 0;
-  clear_has_dimension();
-}
-inline double MassActionAlgebra_Compartment::dimension() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Dimension)
-  return dimension_;
-}
-inline void MassActionAlgebra_Compartment::set_dimension(double value) {
-  set_has_dimension();
-  dimension_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Dimension)
-}
-
-// optional double PlacesEach_Size_of_Core = 2 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placeseach_size_of_core() const {
-  return (_has_bits_[0] & 0x00000040u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placeseach_size_of_core() {
-  _has_bits_[0] |= 0x00000040u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placeseach_size_of_core() {
-  _has_bits_[0] &= ~0x00000040u;
-}
-inline void MassActionAlgebra_Compartment::clear_placeseach_size_of_core() {
-  placeseach_size_of_core_ = 1;
-  clear_has_placeseach_size_of_core();
-}
-inline double MassActionAlgebra_Compartment::placeseach_size_of_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Core)
-  return placeseach_size_of_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placeseach_size_of_core(double value) {
-  set_has_placeseach_size_of_core();
-  placeseach_size_of_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Core)
-}
-
-// optional double PlacesEach_Size_of_Boundary = 3 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placeseach_size_of_boundary() const {
-  return (_has_bits_[0] & 0x00000080u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placeseach_size_of_boundary() {
-  _has_bits_[0] |= 0x00000080u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placeseach_size_of_boundary() {
-  _has_bits_[0] &= ~0x00000080u;
-}
-inline void MassActionAlgebra_Compartment::clear_placeseach_size_of_boundary() {
-  placeseach_size_of_boundary_ = 1;
-  clear_has_placeseach_size_of_boundary();
-}
-inline double MassActionAlgebra_Compartment::placeseach_size_of_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Boundary)
-  return placeseach_size_of_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placeseach_size_of_boundary(double value) {
-  set_has_placeseach_size_of_boundary();
-  placeseach_size_of_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Boundary)
-}
-
-// optional double PlacesShut_Size_of_Inactive_Core = 4 [default = 0];
-inline bool MassActionAlgebra_Compartment::has_placesshut_size_of_inactive_core() const {
-  return (_has_bits_[0] & 0x00000100u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesshut_size_of_inactive_core() {
-  _has_bits_[0] |= 0x00000100u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesshut_size_of_inactive_core() {
-  _has_bits_[0] &= ~0x00000100u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesshut_size_of_inactive_core() {
-  placesshut_size_of_inactive_core_ = 0;
-  clear_has_placesshut_size_of_inactive_core();
-}
-inline double MassActionAlgebra_Compartment::placesshut_size_of_inactive_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Core)
-  return placesshut_size_of_inactive_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placesshut_size_of_inactive_core(double value) {
-  set_has_placesshut_size_of_inactive_core();
-  placesshut_size_of_inactive_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Core)
-}
-
-// optional double PlacesShut_Size_of_Inactive_Boundary = 5 [default = 0];
-inline bool MassActionAlgebra_Compartment::has_placesshut_size_of_inactive_boundary() const {
-  return (_has_bits_[0] & 0x00000200u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesshut_size_of_inactive_boundary() {
-  _has_bits_[0] |= 0x00000200u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesshut_size_of_inactive_boundary() {
-  _has_bits_[0] &= ~0x00000200u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesshut_size_of_inactive_boundary() {
-  placesshut_size_of_inactive_boundary_ = 0;
-  clear_has_placesshut_size_of_inactive_boundary();
-}
-inline double MassActionAlgebra_Compartment::placesshut_size_of_inactive_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Boundary)
-  return placesshut_size_of_inactive_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placesshut_size_of_inactive_boundary(double value) {
-  set_has_placesshut_size_of_inactive_boundary();
-  placesshut_size_of_inactive_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Boundary)
-}
-
-// optional double PlacesOpen_Size_of_Core = 6 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesopen_size_of_core() const {
-  return (_has_bits_[0] & 0x00000400u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesopen_size_of_core() {
-  _has_bits_[0] |= 0x00000400u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesopen_size_of_core() {
-  _has_bits_[0] &= ~0x00000400u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesopen_size_of_core() {
-  placesopen_size_of_core_ = 1;
-  clear_has_placesopen_size_of_core();
-}
-inline double MassActionAlgebra_Compartment::placesopen_size_of_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Core)
-  return placesopen_size_of_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placesopen_size_of_core(double value) {
-  set_has_placesopen_size_of_core();
-  placesopen_size_of_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Core)
-}
-
-// optional double PlacesOpen_Size_of_Boundary = 7 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesopen_size_of_boundary() const {
-  return (_has_bits_[0] & 0x00000800u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesopen_size_of_boundary() {
-  _has_bits_[0] |= 0x00000800u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesopen_size_of_boundary() {
-  _has_bits_[0] &= ~0x00000800u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesopen_size_of_boundary() {
-  placesopen_size_of_boundary_ = 1;
-  clear_has_placesopen_size_of_boundary();
-}
-inline double MassActionAlgebra_Compartment::placesopen_size_of_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Boundary)
-  return placesopen_size_of_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placesopen_size_of_boundary(double value) {
-  set_has_placesopen_size_of_boundary();
-  placesopen_size_of_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Boundary)
-}
-
-// optional double PlacesFree_Size_of_Core = 8 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesfree_size_of_core() const {
-  return (_has_bits_[0] & 0x00001000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesfree_size_of_core() {
-  _has_bits_[0] |= 0x00001000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesfree_size_of_core() {
-  _has_bits_[0] &= ~0x00001000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesfree_size_of_core() {
-  placesfree_size_of_core_ = 1;
-  clear_has_placesfree_size_of_core();
-}
-inline double MassActionAlgebra_Compartment::placesfree_size_of_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Core)
-  return placesfree_size_of_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placesfree_size_of_core(double value) {
-  set_has_placesfree_size_of_core();
-  placesfree_size_of_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Core)
-}
-
-// optional double PlacesFree_Size_of_Boundary = 9 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesfree_size_of_boundary() const {
-  return (_has_bits_[0] & 0x00002000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesfree_size_of_boundary() {
-  _has_bits_[0] |= 0x00002000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesfree_size_of_boundary() {
-  _has_bits_[0] &= ~0x00002000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesfree_size_of_boundary() {
-  placesfree_size_of_boundary_ = 1;
-  clear_has_placesfree_size_of_boundary();
-}
-inline double MassActionAlgebra_Compartment::placesfree_size_of_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Boundary)
-  return placesfree_size_of_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placesfree_size_of_boundary(double value) {
-  set_has_placesfree_size_of_boundary();
-  placesfree_size_of_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Boundary)
-}
-
-// optional double PlacesUsed_Size_of_Core = 10 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesused_size_of_core() const {
-  return (_has_bits_[0] & 0x00004000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesused_size_of_core() {
-  _has_bits_[0] |= 0x00004000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesused_size_of_core() {
-  _has_bits_[0] &= ~0x00004000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesused_size_of_core() {
-  placesused_size_of_core_ = 1;
-  clear_has_placesused_size_of_core();
-}
-inline double MassActionAlgebra_Compartment::placesused_size_of_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Core)
-  return placesused_size_of_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placesused_size_of_core(double value) {
-  set_has_placesused_size_of_core();
-  placesused_size_of_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Core)
-}
-
-// optional double PlacesUsed_Size_of_Boundary = 11 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placesused_size_of_boundary() const {
-  return (_has_bits_[0] & 0x00008000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placesused_size_of_boundary() {
-  _has_bits_[0] |= 0x00008000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placesused_size_of_boundary() {
-  _has_bits_[0] &= ~0x00008000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placesused_size_of_boundary() {
-  placesused_size_of_boundary_ = 1;
-  clear_has_placesused_size_of_boundary();
-}
-inline double MassActionAlgebra_Compartment::placesused_size_of_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Boundary)
-  return placesused_size_of_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placesused_size_of_boundary(double value) {
-  set_has_placesused_size_of_boundary();
-  placesused_size_of_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Boundary)
-}
-
-// optional double PlacerDice_Size_of_Core = 12 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placerdice_size_of_core() const {
-  return (_has_bits_[0] & 0x00010000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placerdice_size_of_core() {
-  _has_bits_[0] |= 0x00010000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placerdice_size_of_core() {
-  _has_bits_[0] &= ~0x00010000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placerdice_size_of_core() {
-  placerdice_size_of_core_ = 1;
-  clear_has_placerdice_size_of_core();
-}
-inline double MassActionAlgebra_Compartment::placerdice_size_of_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Core)
-  return placerdice_size_of_core_;
-}
-inline void MassActionAlgebra_Compartment::set_placerdice_size_of_core(double value) {
-  set_has_placerdice_size_of_core();
-  placerdice_size_of_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Core)
-}
-
-// optional double PlacerDice_Size_of_Boundary = 13 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_placerdice_size_of_boundary() const {
-  return (_has_bits_[0] & 0x00020000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_placerdice_size_of_boundary() {
-  _has_bits_[0] |= 0x00020000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_placerdice_size_of_boundary() {
-  _has_bits_[0] &= ~0x00020000u;
-}
-inline void MassActionAlgebra_Compartment::clear_placerdice_size_of_boundary() {
-  placerdice_size_of_boundary_ = 1;
-  clear_has_placerdice_size_of_boundary();
-}
-inline double MassActionAlgebra_Compartment::placerdice_size_of_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Boundary)
-  return placerdice_size_of_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_placerdice_size_of_boundary(double value) {
-  set_has_placerdice_size_of_boundary();
-  placerdice_size_of_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Boundary)
-}
-
-// optional double Temperature_Core = 14 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_temperature_core() const {
-  return (_has_bits_[0] & 0x00040000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_temperature_core() {
-  _has_bits_[0] |= 0x00040000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_temperature_core() {
-  _has_bits_[0] &= ~0x00040000u;
-}
-inline void MassActionAlgebra_Compartment::clear_temperature_core() {
-  temperature_core_ = 1;
-  clear_has_temperature_core();
-}
-inline double MassActionAlgebra_Compartment::temperature_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Core)
-  return temperature_core_;
-}
-inline void MassActionAlgebra_Compartment::set_temperature_core(double value) {
-  set_has_temperature_core();
-  temperature_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Core)
-}
-
-// optional double Temperature_Boundary = 15 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_temperature_boundary() const {
-  return (_has_bits_[0] & 0x00080000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_temperature_boundary() {
-  _has_bits_[0] |= 0x00080000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_temperature_boundary() {
-  _has_bits_[0] &= ~0x00080000u;
-}
-inline void MassActionAlgebra_Compartment::clear_temperature_boundary() {
-  temperature_boundary_ = 1;
-  clear_has_temperature_boundary();
-}
-inline double MassActionAlgebra_Compartment::temperature_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Boundary)
-  return temperature_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_temperature_boundary(double value) {
-  set_has_temperature_boundary();
-  temperature_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Boundary)
-}
-
-// optional double Speed_MeanOf_AllParticlesIn_Core = 16 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_speed_meanof_allparticlesin_core() const {
-  return (_has_bits_[0] & 0x00100000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_speed_meanof_allparticlesin_core() {
-  _has_bits_[0] |= 0x00100000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_speed_meanof_allparticlesin_core() {
-  _has_bits_[0] &= ~0x00100000u;
-}
-inline void MassActionAlgebra_Compartment::clear_speed_meanof_allparticlesin_core() {
-  speed_meanof_allparticlesin_core_ = 1;
-  clear_has_speed_meanof_allparticlesin_core();
-}
-inline double MassActionAlgebra_Compartment::speed_meanof_allparticlesin_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Core)
-  return speed_meanof_allparticlesin_core_;
-}
-inline void MassActionAlgebra_Compartment::set_speed_meanof_allparticlesin_core(double value) {
-  set_has_speed_meanof_allparticlesin_core();
-  speed_meanof_allparticlesin_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Core)
-}
-
-// optional double Speed_MeanOf_AllParticlesIn_Boundary = 17 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_speed_meanof_allparticlesin_boundary() const {
-  return (_has_bits_[0] & 0x00200000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_speed_meanof_allparticlesin_boundary() {
-  _has_bits_[0] |= 0x00200000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_speed_meanof_allparticlesin_boundary() {
-  _has_bits_[0] &= ~0x00200000u;
-}
-inline void MassActionAlgebra_Compartment::clear_speed_meanof_allparticlesin_boundary() {
-  speed_meanof_allparticlesin_boundary_ = 1;
-  clear_has_speed_meanof_allparticlesin_boundary();
-}
-inline double MassActionAlgebra_Compartment::speed_meanof_allparticlesin_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Boundary)
-  return speed_meanof_allparticlesin_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_speed_meanof_allparticlesin_boundary(double value) {
-  set_has_speed_meanof_allparticlesin_boundary();
-  speed_meanof_allparticlesin_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Boundary)
-}
-
-// optional double Pressure_in_Core = 18 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_pressure_in_core() const {
-  return (_has_bits_[0] & 0x00400000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_pressure_in_core() {
-  _has_bits_[0] |= 0x00400000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_pressure_in_core() {
-  _has_bits_[0] &= ~0x00400000u;
-}
-inline void MassActionAlgebra_Compartment::clear_pressure_in_core() {
-  pressure_in_core_ = 1;
-  clear_has_pressure_in_core();
-}
-inline double MassActionAlgebra_Compartment::pressure_in_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Core)
-  return pressure_in_core_;
-}
-inline void MassActionAlgebra_Compartment::set_pressure_in_core(double value) {
-  set_has_pressure_in_core();
-  pressure_in_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Core)
-}
-
-// optional double Pressure_in_Boundary = 19 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_pressure_in_boundary() const {
-  return (_has_bits_[0] & 0x00800000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_pressure_in_boundary() {
-  _has_bits_[0] |= 0x00800000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_pressure_in_boundary() {
-  _has_bits_[0] &= ~0x00800000u;
-}
-inline void MassActionAlgebra_Compartment::clear_pressure_in_boundary() {
-  pressure_in_boundary_ = 1;
-  clear_has_pressure_in_boundary();
-}
-inline double MassActionAlgebra_Compartment::pressure_in_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Boundary)
-  return pressure_in_boundary_;
-}
-inline void MassActionAlgebra_Compartment::set_pressure_in_boundary(double value) {
-  set_has_pressure_in_boundary();
-  pressure_in_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Boundary)
-}
-
-// optional double Pressure_on_InsideBoundary = 20 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_pressure_on_insideboundary() const {
-  return (_has_bits_[0] & 0x01000000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_pressure_on_insideboundary() {
-  _has_bits_[0] |= 0x01000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_pressure_on_insideboundary() {
-  _has_bits_[0] &= ~0x01000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_pressure_on_insideboundary() {
-  pressure_on_insideboundary_ = 1;
-  clear_has_pressure_on_insideboundary();
-}
-inline double MassActionAlgebra_Compartment::pressure_on_insideboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_InsideBoundary)
-  return pressure_on_insideboundary_;
-}
-inline void MassActionAlgebra_Compartment::set_pressure_on_insideboundary(double value) {
-  set_has_pressure_on_insideboundary();
-  pressure_on_insideboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_InsideBoundary)
-}
-
-// optional double Pressure_on_OutsideBoundary = 21 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_pressure_on_outsideboundary() const {
-  return (_has_bits_[0] & 0x02000000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_pressure_on_outsideboundary() {
-  _has_bits_[0] |= 0x02000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_pressure_on_outsideboundary() {
-  _has_bits_[0] &= ~0x02000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_pressure_on_outsideboundary() {
-  pressure_on_outsideboundary_ = 1;
-  clear_has_pressure_on_outsideboundary();
-}
-inline double MassActionAlgebra_Compartment::pressure_on_outsideboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_OutsideBoundary)
-  return pressure_on_outsideboundary_;
-}
-inline void MassActionAlgebra_Compartment::set_pressure_on_outsideboundary(double value) {
-  set_has_pressure_on_outsideboundary();
-  pressure_on_outsideboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_OutsideBoundary)
-}
-
-// optional double ParticleDensity_per_SizeOfCore = 22 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_particledensity_per_sizeofcore() const {
-  return (_has_bits_[0] & 0x04000000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_particledensity_per_sizeofcore() {
-  _has_bits_[0] |= 0x04000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_particledensity_per_sizeofcore() {
-  _has_bits_[0] &= ~0x04000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_particledensity_per_sizeofcore() {
-  particledensity_per_sizeofcore_ = 1;
-  clear_has_particledensity_per_sizeofcore();
-}
-inline double MassActionAlgebra_Compartment::particledensity_per_sizeofcore() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfCore)
-  return particledensity_per_sizeofcore_;
-}
-inline void MassActionAlgebra_Compartment::set_particledensity_per_sizeofcore(double value) {
-  set_has_particledensity_per_sizeofcore();
-  particledensity_per_sizeofcore_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfCore)
-}
-
-// optional double ParticleDensity_per_SizeOfBoundary = 23 [default = 1];
-inline bool MassActionAlgebra_Compartment::has_particledensity_per_sizeofboundary() const {
-  return (_has_bits_[0] & 0x08000000u) != 0;
-}
-inline void MassActionAlgebra_Compartment::set_has_particledensity_per_sizeofboundary() {
-  _has_bits_[0] |= 0x08000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_has_particledensity_per_sizeofboundary() {
-  _has_bits_[0] &= ~0x08000000u;
-}
-inline void MassActionAlgebra_Compartment::clear_particledensity_per_sizeofboundary() {
-  particledensity_per_sizeofboundary_ = 1;
-  clear_has_particledensity_per_sizeofboundary();
-}
-inline double MassActionAlgebra_Compartment::particledensity_per_sizeofboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfBoundary)
-  return particledensity_per_sizeofboundary_;
-}
-inline void MassActionAlgebra_Compartment::set_particledensity_per_sizeofboundary(double value) {
-  set_has_particledensity_per_sizeofboundary();
-  particledensity_per_sizeofboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfBoundary)
-}
-
-// -------------------------------------------------------------------
-
-// MassActionAlgebra_Part
-
-// optional string Name_Brief = 31;
-inline bool MassActionAlgebra_Part::has_name_brief() const {
-  return (_has_bits_[0] & 0x00000001u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_name_brief() {
-  _has_bits_[0] |= 0x00000001u;
-}
-inline void MassActionAlgebra_Part::clear_has_name_brief() {
-  _has_bits_[0] &= ~0x00000001u;
-}
-inline void MassActionAlgebra_Part::clear_name_brief() {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_->clear();
-  }
-  clear_has_name_brief();
-}
-inline const ::std::string& MassActionAlgebra_Part::name_brief() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-  return *name_brief_;
-}
-inline void MassActionAlgebra_Part::set_name_brief(const ::std::string& value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-}
-inline void MassActionAlgebra_Part::set_name_brief(const char* value) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-}
-inline void MassActionAlgebra_Part::set_name_brief(const char* value, size_t size) {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  name_brief_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_name_brief() {
-  set_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_brief_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-  return name_brief_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_name_brief() {
-  clear_has_name_brief();
-  if (name_brief_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_brief_;
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_name_brief(::std::string* name_brief) {
-  if (name_brief_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_brief_;
-  }
-  if (name_brief) {
-    set_has_name_brief();
-    name_brief_ = name_brief;
-  } else {
-    clear_has_name_brief();
-    name_brief_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Brief)
-}
-
-// optional string Name_Explicit = 32;
-inline bool MassActionAlgebra_Part::has_name_explicit() const {
-  return (_has_bits_[0] & 0x00000002u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_name_explicit() {
-  _has_bits_[0] |= 0x00000002u;
-}
-inline void MassActionAlgebra_Part::clear_has_name_explicit() {
-  _has_bits_[0] &= ~0x00000002u;
-}
-inline void MassActionAlgebra_Part::clear_name_explicit() {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_->clear();
-  }
-  clear_has_name_explicit();
-}
-inline const ::std::string& MassActionAlgebra_Part::name_explicit() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-  return *name_explicit_;
-}
-inline void MassActionAlgebra_Part::set_name_explicit(const ::std::string& value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-}
-inline void MassActionAlgebra_Part::set_name_explicit(const char* value) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-}
-inline void MassActionAlgebra_Part::set_name_explicit(const char* value, size_t size) {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  name_explicit_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_name_explicit() {
-  set_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_explicit_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-  return name_explicit_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_name_explicit() {
-  clear_has_name_explicit();
-  if (name_explicit_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_explicit_;
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_name_explicit(::std::string* name_explicit) {
-  if (name_explicit_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_explicit_;
-  }
-  if (name_explicit) {
-    set_has_name_explicit();
-    name_explicit_ = name_explicit;
-  } else {
-    clear_has_name_explicit();
-    name_explicit_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Explicit)
-}
-
-// optional string Name_Summarizing = 33;
-inline bool MassActionAlgebra_Part::has_name_summarizing() const {
-  return (_has_bits_[0] & 0x00000004u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_name_summarizing() {
-  _has_bits_[0] |= 0x00000004u;
-}
-inline void MassActionAlgebra_Part::clear_has_name_summarizing() {
-  _has_bits_[0] &= ~0x00000004u;
-}
-inline void MassActionAlgebra_Part::clear_name_summarizing() {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_->clear();
-  }
-  clear_has_name_summarizing();
-}
-inline const ::std::string& MassActionAlgebra_Part::name_summarizing() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-  return *name_summarizing_;
-}
-inline void MassActionAlgebra_Part::set_name_summarizing(const ::std::string& value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-}
-inline void MassActionAlgebra_Part::set_name_summarizing(const char* value) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-}
-inline void MassActionAlgebra_Part::set_name_summarizing(const char* value, size_t size) {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  name_summarizing_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_name_summarizing() {
-  set_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_summarizing_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-  return name_summarizing_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_name_summarizing() {
-  clear_has_name_summarizing();
-  if (name_summarizing_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_summarizing_;
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_name_summarizing(::std::string* name_summarizing) {
-  if (name_summarizing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_summarizing_;
-  }
-  if (name_summarizing) {
-    set_has_name_summarizing();
-    name_summarizing_ = name_summarizing;
-  } else {
-    clear_has_name_summarizing();
-    name_summarizing_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Summarizing)
-}
-
-// optional string Name_Technical = 34;
-inline bool MassActionAlgebra_Part::has_name_technical() const {
-  return (_has_bits_[0] & 0x00000008u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_name_technical() {
-  _has_bits_[0] |= 0x00000008u;
-}
-inline void MassActionAlgebra_Part::clear_has_name_technical() {
-  _has_bits_[0] &= ~0x00000008u;
-}
-inline void MassActionAlgebra_Part::clear_name_technical() {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_->clear();
-  }
-  clear_has_name_technical();
-}
-inline const ::std::string& MassActionAlgebra_Part::name_technical() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-  return *name_technical_;
-}
-inline void MassActionAlgebra_Part::set_name_technical(const ::std::string& value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-}
-inline void MassActionAlgebra_Part::set_name_technical(const char* value) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-}
-inline void MassActionAlgebra_Part::set_name_technical(const char* value, size_t size) {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  name_technical_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_name_technical() {
-  set_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    name_technical_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-  return name_technical_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_name_technical() {
-  clear_has_name_technical();
-  if (name_technical_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = name_technical_;
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_name_technical(::std::string* name_technical) {
-  if (name_technical_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_technical_;
-  }
-  if (name_technical) {
-    set_has_name_technical();
-    name_technical_ = name_technical;
-  } else {
-    clear_has_name_technical();
-    name_technical_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Technical)
-}
-
-// repeated string Name_Synonyms = 35;
-inline int MassActionAlgebra_Part::name_synonyms_size() const {
-  return name_synonyms_.size();
-}
-inline void MassActionAlgebra_Part::clear_name_synonyms() {
-  name_synonyms_.Clear();
-}
-inline const ::std::string& MassActionAlgebra_Part::name_synonyms(int index) const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-  return name_synonyms_.Get(index);
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_name_synonyms(int index) {
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-  return name_synonyms_.Mutable(index);
-}
-inline void MassActionAlgebra_Part::set_name_synonyms(int index, const ::std::string& value) {
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-  name_synonyms_.Mutable(index)->assign(value);
-}
-inline void MassActionAlgebra_Part::set_name_synonyms(int index, const char* value) {
-  name_synonyms_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-}
-inline void MassActionAlgebra_Part::set_name_synonyms(int index, const char* value, size_t size) {
-  name_synonyms_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-}
-inline ::std::string* MassActionAlgebra_Part::add_name_synonyms() {
-  return name_synonyms_.Add();
-}
-inline void MassActionAlgebra_Part::add_name_synonyms(const ::std::string& value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-}
-inline void MassActionAlgebra_Part::add_name_synonyms(const char* value) {
-  name_synonyms_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-}
-inline void MassActionAlgebra_Part::add_name_synonyms(const char* value, size_t size) {
-  name_synonyms_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-}
-inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
-MassActionAlgebra_Part::name_synonyms() const {
-  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-  return name_synonyms_;
-}
-inline ::google::protobuf::RepeatedPtrField< ::std::string>*
-MassActionAlgebra_Part::mutable_name_synonyms() {
-  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Name_Synonyms)
-  return &name_synonyms_;
-}
-
-// optional double Dimension = 1 [default = 0];
-inline bool MassActionAlgebra_Part::has_dimension() const {
-  return (_has_bits_[0] & 0x00000020u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_dimension() {
-  _has_bits_[0] |= 0x00000020u;
-}
-inline void MassActionAlgebra_Part::clear_has_dimension() {
-  _has_bits_[0] &= ~0x00000020u;
-}
-inline void MassActionAlgebra_Part::clear_dimension() {
-  dimension_ = 0;
-  clear_has_dimension();
-}
-inline double MassActionAlgebra_Part::dimension() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Dimension)
-  return dimension_;
-}
-inline void MassActionAlgebra_Part::set_dimension(double value) {
-  set_has_dimension();
-  dimension_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Dimension)
-}
-
-// optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2 [default = 1];
-inline bool MassActionAlgebra_Part::has_outside_placesused_in_size_of_outercompartmentcore() const {
-  return (_has_bits_[0] & 0x00000040u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_outside_placesused_in_size_of_outercompartmentcore() {
-  _has_bits_[0] |= 0x00000040u;
-}
-inline void MassActionAlgebra_Part::clear_has_outside_placesused_in_size_of_outercompartmentcore() {
-  _has_bits_[0] &= ~0x00000040u;
-}
-inline void MassActionAlgebra_Part::clear_outside_placesused_in_size_of_outercompartmentcore() {
-  outside_placesused_in_size_of_outercompartmentcore_ = 1;
-  clear_has_outside_placesused_in_size_of_outercompartmentcore();
-}
-inline double MassActionAlgebra_Part::outside_placesused_in_size_of_outercompartmentcore() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentCore)
-  return outside_placesused_in_size_of_outercompartmentcore_;
-}
-inline void MassActionAlgebra_Part::set_outside_placesused_in_size_of_outercompartmentcore(double value) {
-  set_has_outside_placesused_in_size_of_outercompartmentcore();
-  outside_placesused_in_size_of_outercompartmentcore_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentCore)
-}
-
-// optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3 [default = 1];
-inline bool MassActionAlgebra_Part::has_outside_placesused_in_size_of_outercompartmentboundary() const {
-  return (_has_bits_[0] & 0x00000080u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_outside_placesused_in_size_of_outercompartmentboundary() {
-  _has_bits_[0] |= 0x00000080u;
-}
-inline void MassActionAlgebra_Part::clear_has_outside_placesused_in_size_of_outercompartmentboundary() {
-  _has_bits_[0] &= ~0x00000080u;
-}
-inline void MassActionAlgebra_Part::clear_outside_placesused_in_size_of_outercompartmentboundary() {
-  outside_placesused_in_size_of_outercompartmentboundary_ = 1;
-  clear_has_outside_placesused_in_size_of_outercompartmentboundary();
-}
-inline double MassActionAlgebra_Part::outside_placesused_in_size_of_outercompartmentboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary)
-  return outside_placesused_in_size_of_outercompartmentboundary_;
-}
-inline void MassActionAlgebra_Part::set_outside_placesused_in_size_of_outercompartmentboundary(double value) {
-  set_has_outside_placesused_in_size_of_outercompartmentboundary();
-  outside_placesused_in_size_of_outercompartmentboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary)
-}
-
-// optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6 [default = 1];
-inline bool MassActionAlgebra_Part::has_inside_boundary_placeseach_size_of_boundary_core() const {
-  return (_has_bits_[0] & 0x00000100u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_inside_boundary_placeseach_size_of_boundary_core() {
-  _has_bits_[0] |= 0x00000100u;
-}
-inline void MassActionAlgebra_Part::clear_has_inside_boundary_placeseach_size_of_boundary_core() {
-  _has_bits_[0] &= ~0x00000100u;
-}
-inline void MassActionAlgebra_Part::clear_inside_boundary_placeseach_size_of_boundary_core() {
-  inside_boundary_placeseach_size_of_boundary_core_ = 1;
-  clear_has_inside_boundary_placeseach_size_of_boundary_core();
-}
-inline double MassActionAlgebra_Part::inside_boundary_placeseach_size_of_boundary_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_Core)
-  return inside_boundary_placeseach_size_of_boundary_core_;
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_placeseach_size_of_boundary_core(double value) {
-  set_has_inside_boundary_placeseach_size_of_boundary_core();
-  inside_boundary_placeseach_size_of_boundary_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_Core)
-}
-
-// optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7 [default = 1];
-inline bool MassActionAlgebra_Part::has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const {
-  return (_has_bits_[0] & 0x00000200u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
-  _has_bits_[0] |= 0x00000200u;
-}
-inline void MassActionAlgebra_Part::clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
-  _has_bits_[0] &= ~0x00000200u;
-}
-inline void MassActionAlgebra_Part::clear_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
-  inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = 1;
-  clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
-}
-inline double MassActionAlgebra_Part::inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary)
-  return inside_boundary_placeseach_size_of_boundary_outerdeepboundary_;
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_placeseach_size_of_boundary_outerdeepboundary(double value) {
-  set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
-  inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary)
-}
-
-// optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4 [default = 1];
-inline bool MassActionAlgebra_Part::has_deepinside_compartment_placeseach_size_of_deepinnercore() const {
-  return (_has_bits_[0] & 0x00000400u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_deepinside_compartment_placeseach_size_of_deepinnercore() {
-  _has_bits_[0] |= 0x00000400u;
-}
-inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_placeseach_size_of_deepinnercore() {
-  _has_bits_[0] &= ~0x00000400u;
-}
-inline void MassActionAlgebra_Part::clear_deepinside_compartment_placeseach_size_of_deepinnercore() {
-  deepinside_compartment_placeseach_size_of_deepinnercore_ = 1;
-  clear_has_deepinside_compartment_placeseach_size_of_deepinnercore();
-}
-inline double MassActionAlgebra_Part::deepinside_compartment_placeseach_size_of_deepinnercore() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore)
-  return deepinside_compartment_placeseach_size_of_deepinnercore_;
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_placeseach_size_of_deepinnercore(double value) {
-  set_has_deepinside_compartment_placeseach_size_of_deepinnercore();
-  deepinside_compartment_placeseach_size_of_deepinnercore_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore)
-}
-
-// optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5 [default = 1];
-inline bool MassActionAlgebra_Part::has_deepinside_compartment_placeseach_size_of_deepinnerboundary() const {
-  return (_has_bits_[0] & 0x00000800u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
-  _has_bits_[0] |= 0x00000800u;
-}
-inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
-  _has_bits_[0] &= ~0x00000800u;
-}
-inline void MassActionAlgebra_Part::clear_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
-  deepinside_compartment_placeseach_size_of_deepinnerboundary_ = 1;
-  clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
-}
-inline double MassActionAlgebra_Part::deepinside_compartment_placeseach_size_of_deepinnerboundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary)
-  return deepinside_compartment_placeseach_size_of_deepinnerboundary_;
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_placeseach_size_of_deepinnerboundary(double value) {
-  set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
-  deepinside_compartment_placeseach_size_of_deepinnerboundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary)
-}
-
-// optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8 [default = ""];
-inline bool MassActionAlgebra_Part::has_inside_boundary_of_boundary_core_spacename() const {
-  return (_has_bits_[0] & 0x00001000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_inside_boundary_of_boundary_core_spacename() {
-  _has_bits_[0] |= 0x00001000u;
-}
-inline void MassActionAlgebra_Part::clear_has_inside_boundary_of_boundary_core_spacename() {
-  _has_bits_[0] &= ~0x00001000u;
-}
-inline void MassActionAlgebra_Part::clear_inside_boundary_of_boundary_core_spacename() {
-  if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_core_spacename_->clear();
-  }
-  clear_has_inside_boundary_of_boundary_core_spacename();
-}
-inline const ::std::string& MassActionAlgebra_Part::inside_boundary_of_boundary_core_spacename() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-  return *inside_boundary_of_boundary_core_spacename_;
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const ::std::string& value) {
-  set_has_inside_boundary_of_boundary_core_spacename();
-  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_core_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const char* value) {
-  set_has_inside_boundary_of_boundary_core_spacename();
-  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_core_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const char* value, size_t size) {
-  set_has_inside_boundary_of_boundary_core_spacename();
-  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_core_spacename_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_inside_boundary_of_boundary_core_spacename() {
-  set_has_inside_boundary_of_boundary_core_spacename();
-  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-  return inside_boundary_of_boundary_core_spacename_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_inside_boundary_of_boundary_core_spacename() {
-  clear_has_inside_boundary_of_boundary_core_spacename();
-  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = inside_boundary_of_boundary_core_spacename_;
-    inside_boundary_of_boundary_core_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_inside_boundary_of_boundary_core_spacename(::std::string* inside_boundary_of_boundary_core_spacename) {
-  if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete inside_boundary_of_boundary_core_spacename_;
-  }
-  if (inside_boundary_of_boundary_core_spacename) {
-    set_has_inside_boundary_of_boundary_core_spacename();
-    inside_boundary_of_boundary_core_spacename_ = inside_boundary_of_boundary_core_spacename;
-  } else {
-    clear_has_inside_boundary_of_boundary_core_spacename();
-    inside_boundary_of_boundary_core_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
-}
-
-// optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9 [default = ""];
-inline bool MassActionAlgebra_Part::has_inside_boundary_of_boundary_outerdeepboundary_spacename() const {
-  return (_has_bits_[0] & 0x00002000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_inside_boundary_of_boundary_outerdeepboundary_spacename() {
-  _has_bits_[0] |= 0x00002000u;
-}
-inline void MassActionAlgebra_Part::clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename() {
-  _has_bits_[0] &= ~0x00002000u;
-}
-inline void MassActionAlgebra_Part::clear_inside_boundary_of_boundary_outerdeepboundary_spacename() {
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_outerdeepboundary_spacename_->clear();
-  }
-  clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-}
-inline const ::std::string& MassActionAlgebra_Part::inside_boundary_of_boundary_outerdeepboundary_spacename() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-  return *inside_boundary_of_boundary_outerdeepboundary_spacename_;
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const ::std::string& value) {
-  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value) {
-  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value, size_t size) {
-  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
-  }
-  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_inside_boundary_of_boundary_outerdeepboundary_spacename() {
-  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-  return inside_boundary_of_boundary_outerdeepboundary_spacename_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_inside_boundary_of_boundary_outerdeepboundary_spacename() {
-  clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = inside_boundary_of_boundary_outerdeepboundary_spacename_;
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_inside_boundary_of_boundary_outerdeepboundary_spacename(::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename) {
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete inside_boundary_of_boundary_outerdeepboundary_spacename_;
-  }
-  if (inside_boundary_of_boundary_outerdeepboundary_spacename) {
-    set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = inside_boundary_of_boundary_outerdeepboundary_spacename;
-  } else {
-    clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
-    inside_boundary_of_boundary_outerdeepboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
-}
-
-// optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10 [default = ""];
-inline bool MassActionAlgebra_Part::has_deepinside_compartment_of_deepinnercore_spacename() const {
-  return (_has_bits_[0] & 0x00004000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_deepinside_compartment_of_deepinnercore_spacename() {
-  _has_bits_[0] |= 0x00004000u;
-}
-inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_of_deepinnercore_spacename() {
-  _has_bits_[0] &= ~0x00004000u;
-}
-inline void MassActionAlgebra_Part::clear_deepinside_compartment_of_deepinnercore_spacename() {
-  if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnercore_spacename_->clear();
-  }
-  clear_has_deepinside_compartment_of_deepinnercore_spacename();
-}
-inline const ::std::string& MassActionAlgebra_Part::deepinside_compartment_of_deepinnercore_spacename() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-  return *deepinside_compartment_of_deepinnercore_spacename_;
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const ::std::string& value) {
-  set_has_deepinside_compartment_of_deepinnercore_spacename();
-  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnercore_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const char* value) {
-  set_has_deepinside_compartment_of_deepinnercore_spacename();
-  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnercore_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const char* value, size_t size) {
-  set_has_deepinside_compartment_of_deepinnercore_spacename();
-  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnercore_spacename_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_deepinside_compartment_of_deepinnercore_spacename() {
-  set_has_deepinside_compartment_of_deepinnercore_spacename();
-  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-  return deepinside_compartment_of_deepinnercore_spacename_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_deepinside_compartment_of_deepinnercore_spacename() {
-  clear_has_deepinside_compartment_of_deepinnercore_spacename();
-  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = deepinside_compartment_of_deepinnercore_spacename_;
-    deepinside_compartment_of_deepinnercore_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_deepinside_compartment_of_deepinnercore_spacename(::std::string* deepinside_compartment_of_deepinnercore_spacename) {
-  if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete deepinside_compartment_of_deepinnercore_spacename_;
-  }
-  if (deepinside_compartment_of_deepinnercore_spacename) {
-    set_has_deepinside_compartment_of_deepinnercore_spacename();
-    deepinside_compartment_of_deepinnercore_spacename_ = deepinside_compartment_of_deepinnercore_spacename;
-  } else {
-    clear_has_deepinside_compartment_of_deepinnercore_spacename();
-    deepinside_compartment_of_deepinnercore_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
-}
-
-// optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11 [default = ""];
-inline bool MassActionAlgebra_Part::has_deepinside_compartment_of_deepinnerboundary_spacename() const {
-  return (_has_bits_[0] & 0x00008000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_deepinside_compartment_of_deepinnerboundary_spacename() {
-  _has_bits_[0] |= 0x00008000u;
-}
-inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_of_deepinnerboundary_spacename() {
-  _has_bits_[0] &= ~0x00008000u;
-}
-inline void MassActionAlgebra_Part::clear_deepinside_compartment_of_deepinnerboundary_spacename() {
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnerboundary_spacename_->clear();
-  }
-  clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
-}
-inline const ::std::string& MassActionAlgebra_Part::deepinside_compartment_of_deepinnerboundary_spacename() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-  return *deepinside_compartment_of_deepinnerboundary_spacename_;
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const ::std::string& value) {
-  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnerboundary_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value) {
-  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnerboundary_spacename_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-}
-inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value, size_t size) {
-  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
-  }
-  deepinside_compartment_of_deepinnerboundary_spacename_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-}
-inline ::std::string* MassActionAlgebra_Part::mutable_deepinside_compartment_of_deepinnerboundary_spacename() {
-  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-  return deepinside_compartment_of_deepinnerboundary_spacename_;
-}
-inline ::std::string* MassActionAlgebra_Part::release_deepinside_compartment_of_deepinnerboundary_spacename() {
-  clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = deepinside_compartment_of_deepinnerboundary_spacename_;
-    deepinside_compartment_of_deepinnerboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void MassActionAlgebra_Part::set_allocated_deepinside_compartment_of_deepinnerboundary_spacename(::std::string* deepinside_compartment_of_deepinnerboundary_spacename) {
-  if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete deepinside_compartment_of_deepinnerboundary_spacename_;
-  }
-  if (deepinside_compartment_of_deepinnerboundary_spacename) {
-    set_has_deepinside_compartment_of_deepinnerboundary_spacename();
-    deepinside_compartment_of_deepinnerboundary_spacename_ = deepinside_compartment_of_deepinnerboundary_spacename;
-  } else {
-    clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
-    deepinside_compartment_of_deepinnerboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
-}
-
-// optional double TemperatureOf_ParticlesIn_Core = 12 [default = 1];
-inline bool MassActionAlgebra_Part::has_temperatureof_particlesin_core() const {
-  return (_has_bits_[0] & 0x00010000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_temperatureof_particlesin_core() {
-  _has_bits_[0] |= 0x00010000u;
-}
-inline void MassActionAlgebra_Part::clear_has_temperatureof_particlesin_core() {
-  _has_bits_[0] &= ~0x00010000u;
-}
-inline void MassActionAlgebra_Part::clear_temperatureof_particlesin_core() {
-  temperatureof_particlesin_core_ = 1;
-  clear_has_temperatureof_particlesin_core();
-}
-inline double MassActionAlgebra_Part::temperatureof_particlesin_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Core)
-  return temperatureof_particlesin_core_;
-}
-inline void MassActionAlgebra_Part::set_temperatureof_particlesin_core(double value) {
-  set_has_temperatureof_particlesin_core();
-  temperatureof_particlesin_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Core)
-}
-
-// optional double TemperatureOf_ParticlesIn_Boundary = 13 [default = 1];
-inline bool MassActionAlgebra_Part::has_temperatureof_particlesin_boundary() const {
-  return (_has_bits_[0] & 0x00020000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_temperatureof_particlesin_boundary() {
-  _has_bits_[0] |= 0x00020000u;
-}
-inline void MassActionAlgebra_Part::clear_has_temperatureof_particlesin_boundary() {
-  _has_bits_[0] &= ~0x00020000u;
-}
-inline void MassActionAlgebra_Part::clear_temperatureof_particlesin_boundary() {
-  temperatureof_particlesin_boundary_ = 1;
-  clear_has_temperatureof_particlesin_boundary();
-}
-inline double MassActionAlgebra_Part::temperatureof_particlesin_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Boundary)
-  return temperatureof_particlesin_boundary_;
-}
-inline void MassActionAlgebra_Part::set_temperatureof_particlesin_boundary(double value) {
-  set_has_temperatureof_particlesin_boundary();
-  temperatureof_particlesin_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Boundary)
-}
-
-// optional double Speed_MeanOf_ParticlesIn_Core = 14 [default = 0];
-inline bool MassActionAlgebra_Part::has_speed_meanof_particlesin_core() const {
-  return (_has_bits_[0] & 0x00040000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_speed_meanof_particlesin_core() {
-  _has_bits_[0] |= 0x00040000u;
-}
-inline void MassActionAlgebra_Part::clear_has_speed_meanof_particlesin_core() {
-  _has_bits_[0] &= ~0x00040000u;
-}
-inline void MassActionAlgebra_Part::clear_speed_meanof_particlesin_core() {
-  speed_meanof_particlesin_core_ = 0;
-  clear_has_speed_meanof_particlesin_core();
-}
-inline double MassActionAlgebra_Part::speed_meanof_particlesin_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Core)
-  return speed_meanof_particlesin_core_;
-}
-inline void MassActionAlgebra_Part::set_speed_meanof_particlesin_core(double value) {
-  set_has_speed_meanof_particlesin_core();
-  speed_meanof_particlesin_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Core)
-}
-
-// optional double Speed_MeanOf_ParticlesIn_Boundary = 15 [default = 0];
-inline bool MassActionAlgebra_Part::has_speed_meanof_particlesin_boundary() const {
-  return (_has_bits_[0] & 0x00080000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_speed_meanof_particlesin_boundary() {
-  _has_bits_[0] |= 0x00080000u;
-}
-inline void MassActionAlgebra_Part::clear_has_speed_meanof_particlesin_boundary() {
-  _has_bits_[0] &= ~0x00080000u;
-}
-inline void MassActionAlgebra_Part::clear_speed_meanof_particlesin_boundary() {
-  speed_meanof_particlesin_boundary_ = 0;
-  clear_has_speed_meanof_particlesin_boundary();
-}
-inline double MassActionAlgebra_Part::speed_meanof_particlesin_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Boundary)
-  return speed_meanof_particlesin_boundary_;
-}
-inline void MassActionAlgebra_Part::set_speed_meanof_particlesin_boundary(double value) {
-  set_has_speed_meanof_particlesin_boundary();
-  speed_meanof_particlesin_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Boundary)
-}
-
-// optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16 [default = 0];
-inline bool MassActionAlgebra_Part::has_speed_meanof_particles_hitting_boundary_to_outside() const {
-  return (_has_bits_[0] & 0x00100000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_speed_meanof_particles_hitting_boundary_to_outside() {
-  _has_bits_[0] |= 0x00100000u;
-}
-inline void MassActionAlgebra_Part::clear_has_speed_meanof_particles_hitting_boundary_to_outside() {
-  _has_bits_[0] &= ~0x00100000u;
-}
-inline void MassActionAlgebra_Part::clear_speed_meanof_particles_hitting_boundary_to_outside() {
-  speed_meanof_particles_hitting_boundary_to_outside_ = 0;
-  clear_has_speed_meanof_particles_hitting_boundary_to_outside();
-}
-inline double MassActionAlgebra_Part::speed_meanof_particles_hitting_boundary_to_outside() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Outside)
-  return speed_meanof_particles_hitting_boundary_to_outside_;
-}
-inline void MassActionAlgebra_Part::set_speed_meanof_particles_hitting_boundary_to_outside(double value) {
-  set_has_speed_meanof_particles_hitting_boundary_to_outside();
-  speed_meanof_particles_hitting_boundary_to_outside_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Outside)
-}
-
-// optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17 [default = 0];
-inline bool MassActionAlgebra_Part::has_speed_meanof_particles_hitting_boundary_to_inside() const {
-  return (_has_bits_[0] & 0x00200000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_speed_meanof_particles_hitting_boundary_to_inside() {
-  _has_bits_[0] |= 0x00200000u;
-}
-inline void MassActionAlgebra_Part::clear_has_speed_meanof_particles_hitting_boundary_to_inside() {
-  _has_bits_[0] &= ~0x00200000u;
-}
-inline void MassActionAlgebra_Part::clear_speed_meanof_particles_hitting_boundary_to_inside() {
-  speed_meanof_particles_hitting_boundary_to_inside_ = 0;
-  clear_has_speed_meanof_particles_hitting_boundary_to_inside();
-}
-inline double MassActionAlgebra_Part::speed_meanof_particles_hitting_boundary_to_inside() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Inside)
-  return speed_meanof_particles_hitting_boundary_to_inside_;
-}
-inline void MassActionAlgebra_Part::set_speed_meanof_particles_hitting_boundary_to_inside(double value) {
-  set_has_speed_meanof_particles_hitting_boundary_to_inside();
-  speed_meanof_particles_hitting_boundary_to_inside_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Inside)
-}
-
-// optional double Pressure_in_Core = 18 [default = 1];
-inline bool MassActionAlgebra_Part::has_pressure_in_core() const {
-  return (_has_bits_[0] & 0x00400000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_pressure_in_core() {
-  _has_bits_[0] |= 0x00400000u;
-}
-inline void MassActionAlgebra_Part::clear_has_pressure_in_core() {
-  _has_bits_[0] &= ~0x00400000u;
-}
-inline void MassActionAlgebra_Part::clear_pressure_in_core() {
-  pressure_in_core_ = 1;
-  clear_has_pressure_in_core();
-}
-inline double MassActionAlgebra_Part::pressure_in_core() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Core)
-  return pressure_in_core_;
-}
-inline void MassActionAlgebra_Part::set_pressure_in_core(double value) {
-  set_has_pressure_in_core();
-  pressure_in_core_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Core)
-}
-
-// optional double Pressure_in_Boundary = 19 [default = 1];
-inline bool MassActionAlgebra_Part::has_pressure_in_boundary() const {
-  return (_has_bits_[0] & 0x00800000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_pressure_in_boundary() {
-  _has_bits_[0] |= 0x00800000u;
-}
-inline void MassActionAlgebra_Part::clear_has_pressure_in_boundary() {
-  _has_bits_[0] &= ~0x00800000u;
-}
-inline void MassActionAlgebra_Part::clear_pressure_in_boundary() {
-  pressure_in_boundary_ = 1;
-  clear_has_pressure_in_boundary();
-}
-inline double MassActionAlgebra_Part::pressure_in_boundary() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Boundary)
-  return pressure_in_boundary_;
-}
-inline void MassActionAlgebra_Part::set_pressure_in_boundary(double value) {
-  set_has_pressure_in_boundary();
-  pressure_in_boundary_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Boundary)
-}
-
-// optional double Pressure_on_Boundary_to_Outside = 20 [default = 1];
-inline bool MassActionAlgebra_Part::has_pressure_on_boundary_to_outside() const {
-  return (_has_bits_[0] & 0x01000000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_pressure_on_boundary_to_outside() {
-  _has_bits_[0] |= 0x01000000u;
-}
-inline void MassActionAlgebra_Part::clear_has_pressure_on_boundary_to_outside() {
-  _has_bits_[0] &= ~0x01000000u;
-}
-inline void MassActionAlgebra_Part::clear_pressure_on_boundary_to_outside() {
-  pressure_on_boundary_to_outside_ = 1;
-  clear_has_pressure_on_boundary_to_outside();
-}
-inline double MassActionAlgebra_Part::pressure_on_boundary_to_outside() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Outside)
-  return pressure_on_boundary_to_outside_;
-}
-inline void MassActionAlgebra_Part::set_pressure_on_boundary_to_outside(double value) {
-  set_has_pressure_on_boundary_to_outside();
-  pressure_on_boundary_to_outside_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Outside)
-}
-
-// optional double Pressure_on_Boundary_to_Inside = 21 [default = 1];
-inline bool MassActionAlgebra_Part::has_pressure_on_boundary_to_inside() const {
-  return (_has_bits_[0] & 0x02000000u) != 0;
-}
-inline void MassActionAlgebra_Part::set_has_pressure_on_boundary_to_inside() {
-  _has_bits_[0] |= 0x02000000u;
-}
-inline void MassActionAlgebra_Part::clear_has_pressure_on_boundary_to_inside() {
-  _has_bits_[0] &= ~0x02000000u;
-}
-inline void MassActionAlgebra_Part::clear_pressure_on_boundary_to_inside() {
-  pressure_on_boundary_to_inside_ = 1;
-  clear_has_pressure_on_boundary_to_inside();
-}
-inline double MassActionAlgebra_Part::pressure_on_boundary_to_inside() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Inside)
-  return pressure_on_boundary_to_inside_;
-}
-inline void MassActionAlgebra_Part::set_pressure_on_boundary_to_inside(double value) {
-  set_has_pressure_on_boundary_to_inside();
-  pressure_on_boundary_to_inside_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Inside)
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
 }
 
 // -------------------------------------------------------------------
@@ -8274,158 +5967,1535 @@ inline void Query_Sections::set_allocated_query_definition_error(::std::string* 
 
 // -------------------------------------------------------------------
 
-// Task_Sections
+// Model_Sections
 
-// optional string Task_Type = 1;
-inline bool Task_Sections::has_task_type() const {
+// repeated string Model_Type = 1;
+inline int Model_Sections::model_type_size() const {
+  return model_type_.size();
+}
+inline void Model_Sections::clear_model_type() {
+  model_type_.Clear();
+}
+inline const ::std::string& Model_Sections::model_type(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  return model_type_.Get(index);
+}
+inline ::std::string* Model_Sections::mutable_model_type(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  return model_type_.Mutable(index);
+}
+inline void Model_Sections::set_model_type(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  model_type_.Mutable(index)->assign(value);
+}
+inline void Model_Sections::set_model_type(int index, const char* value) {
+  model_type_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+}
+inline void Model_Sections::set_model_type(int index, const char* value, size_t size) {
+  model_type_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+}
+inline ::std::string* Model_Sections::add_model_type() {
+  return model_type_.Add();
+}
+inline void Model_Sections::add_model_type(const ::std::string& value) {
+  model_type_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+}
+inline void Model_Sections::add_model_type(const char* value) {
+  model_type_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+}
+inline void Model_Sections::add_model_type(const char* value, size_t size) {
+  model_type_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+Model_Sections::model_type() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  return model_type_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+Model_Sections::mutable_model_type() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Type)
+  return &model_type_;
+}
+
+// repeated string Model_Definition_Error = 2;
+inline int Model_Sections::model_definition_error_size() const {
+  return model_definition_error_.size();
+}
+inline void Model_Sections::clear_model_definition_error() {
+  model_definition_error_.Clear();
+}
+inline const ::std::string& Model_Sections::model_definition_error(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  return model_definition_error_.Get(index);
+}
+inline ::std::string* Model_Sections::mutable_model_definition_error(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  return model_definition_error_.Mutable(index);
+}
+inline void Model_Sections::set_model_definition_error(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  model_definition_error_.Mutable(index)->assign(value);
+}
+inline void Model_Sections::set_model_definition_error(int index, const char* value) {
+  model_definition_error_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+}
+inline void Model_Sections::set_model_definition_error(int index, const char* value, size_t size) {
+  model_definition_error_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+}
+inline ::std::string* Model_Sections::add_model_definition_error() {
+  return model_definition_error_.Add();
+}
+inline void Model_Sections::add_model_definition_error(const ::std::string& value) {
+  model_definition_error_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+}
+inline void Model_Sections::add_model_definition_error(const char* value) {
+  model_definition_error_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+}
+inline void Model_Sections::add_model_definition_error(const char* value, size_t size) {
+  model_definition_error_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+Model_Sections::model_definition_error() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  return model_definition_error_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+Model_Sections::mutable_model_definition_error() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Definition_Error)
+  return &model_definition_error_;
+}
+
+// repeated string Model_Simulation_Error = 3;
+inline int Model_Sections::model_simulation_error_size() const {
+  return model_simulation_error_.size();
+}
+inline void Model_Sections::clear_model_simulation_error() {
+  model_simulation_error_.Clear();
+}
+inline const ::std::string& Model_Sections::model_simulation_error(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+  return model_simulation_error_.Get(index);
+}
+inline ::std::string* Model_Sections::mutable_model_simulation_error(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+  return model_simulation_error_.Mutable(index);
+}
+inline void Model_Sections::set_model_simulation_error(int index, const ::std::string& value) {
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+  model_simulation_error_.Mutable(index)->assign(value);
+}
+inline void Model_Sections::set_model_simulation_error(int index, const char* value) {
+  model_simulation_error_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+}
+inline void Model_Sections::set_model_simulation_error(int index, const char* value, size_t size) {
+  model_simulation_error_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+}
+inline ::std::string* Model_Sections::add_model_simulation_error() {
+  return model_simulation_error_.Add();
+}
+inline void Model_Sections::add_model_simulation_error(const ::std::string& value) {
+  model_simulation_error_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+}
+inline void Model_Sections::add_model_simulation_error(const char* value) {
+  model_simulation_error_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+}
+inline void Model_Sections::add_model_simulation_error(const char* value, size_t size) {
+  model_simulation_error_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+}
+inline const ::google::protobuf::RepeatedPtrField< ::std::string>&
+Model_Sections::model_simulation_error() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+  return model_simulation_error_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::std::string>*
+Model_Sections::mutable_model_simulation_error() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Model_Simulation_Error)
+  return &model_simulation_error_;
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type Compute_Resource_Manager = 4;
+inline bool Model_Sections::has_compute_resource_manager() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Model_Sections::set_has_compute_resource_manager() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Model_Sections::clear_has_compute_resource_manager() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Model_Sections::clear_compute_resource_manager() {
+  if (compute_resource_manager_ != NULL) compute_resource_manager_->::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type::Clear();
+  clear_has_compute_resource_manager();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type& Model_Sections::compute_resource_manager() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compute_Resource_Manager)
+  return compute_resource_manager_ != NULL ? *compute_resource_manager_ : *default_instance_->compute_resource_manager_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* Model_Sections::mutable_compute_resource_manager() {
+  set_has_compute_resource_manager();
+  if (compute_resource_manager_ == NULL) compute_resource_manager_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compute_Resource_Manager)
+  return compute_resource_manager_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* Model_Sections::release_compute_resource_manager() {
+  clear_has_compute_resource_manager();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* temp = compute_resource_manager_;
+  compute_resource_manager_ = NULL;
+  return temp;
+}
+inline void Model_Sections::set_allocated_compute_resource_manager(::Evolvix::Internal_Rep::Protobuf::Compute_Resource_Manager_Type* compute_resource_manager) {
+  delete compute_resource_manager_;
+  compute_resource_manager_ = compute_resource_manager;
+  if (compute_resource_manager) {
+    set_has_compute_resource_manager();
+  } else {
+    clear_has_compute_resource_manager();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compute_Resource_Manager)
+}
+
+// optional double Time_Current_Simulated = 10 [default = 0];
+inline bool Model_Sections::has_time_current_simulated() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void Model_Sections::set_has_time_current_simulated() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void Model_Sections::clear_has_time_current_simulated() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void Model_Sections::clear_time_current_simulated() {
+  time_current_simulated_ = 0;
+  clear_has_time_current_simulated();
+}
+inline double Model_Sections::time_current_simulated() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Time_Current_Simulated)
+  return time_current_simulated_;
+}
+inline void Model_Sections::set_time_current_simulated(double value) {
+  set_has_time_current_simulated();
+  time_current_simulated_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Model_Sections.Time_Current_Simulated)
+}
+
+// repeated .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment Compartment = 11;
+inline int Model_Sections::compartment_size() const {
+  return compartment_.size();
+}
+inline void Model_Sections::clear_compartment() {
+  compartment_.Clear();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment& Model_Sections::compartment(int index) const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compartment)
+  return compartment_.Get(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* Model_Sections::mutable_compartment(int index) {
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compartment)
+  return compartment_.Mutable(index);
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment* Model_Sections::add_compartment() {
+  // @@protoc_insertion_point(field_add:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compartment)
+  return compartment_.Add();
+}
+inline const ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >&
+Model_Sections::compartment() const {
+  // @@protoc_insertion_point(field_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compartment)
+  return compartment_;
+}
+inline ::google::protobuf::RepeatedPtrField< ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Compartment >*
+Model_Sections::mutable_compartment() {
+  // @@protoc_insertion_point(field_mutable_list:Evolvix.Internal_Rep.Protobuf.Model_Sections.Compartment)
+  return &compartment_;
+}
+
+// -------------------------------------------------------------------
+
+// MassActionAlgebra_Compartment
+
+// optional double Dimension = 1;
+inline bool MassActionAlgebra_Compartment::has_dimension() const {
   return (_has_bits_[0] & 0x00000001u) != 0;
 }
-inline void Task_Sections::set_has_task_type() {
+inline void MassActionAlgebra_Compartment::set_has_dimension() {
   _has_bits_[0] |= 0x00000001u;
 }
-inline void Task_Sections::clear_has_task_type() {
+inline void MassActionAlgebra_Compartment::clear_has_dimension() {
   _has_bits_[0] &= ~0x00000001u;
 }
-inline void Task_Sections::clear_task_type() {
-  if (task_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_type_->clear();
-  }
-  clear_has_task_type();
+inline void MassActionAlgebra_Compartment::clear_dimension() {
+  dimension_ = 0;
+  clear_has_dimension();
 }
-inline const ::std::string& Task_Sections::task_type() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
-  return *task_type_;
+inline double MassActionAlgebra_Compartment::dimension() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Dimension)
+  return dimension_;
 }
-inline void Task_Sections::set_task_type(const ::std::string& value) {
-  set_has_task_type();
-  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_type_ = new ::std::string;
-  }
-  task_type_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
-}
-inline void Task_Sections::set_task_type(const char* value) {
-  set_has_task_type();
-  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_type_ = new ::std::string;
-  }
-  task_type_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
-}
-inline void Task_Sections::set_task_type(const char* value, size_t size) {
-  set_has_task_type();
-  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_type_ = new ::std::string;
-  }
-  task_type_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
-}
-inline ::std::string* Task_Sections::mutable_task_type() {
-  set_has_task_type();
-  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_type_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
-  return task_type_;
-}
-inline ::std::string* Task_Sections::release_task_type() {
-  clear_has_task_type();
-  if (task_type_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
-  } else {
-    ::std::string* temp = task_type_;
-    task_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
-  }
-}
-inline void Task_Sections::set_allocated_task_type(::std::string* task_type) {
-  if (task_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete task_type_;
-  }
-  if (task_type) {
-    set_has_task_type();
-    task_type_ = task_type;
-  } else {
-    clear_has_task_type();
-    task_type_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Type)
+inline void MassActionAlgebra_Compartment::set_dimension(double value) {
+  set_has_dimension();
+  dimension_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Dimension)
 }
 
-// optional string Task_Definition_Error = 2;
-inline bool Task_Sections::has_task_definition_error() const {
+// optional double PlacesEach_Size_of_Core = 2;
+inline bool MassActionAlgebra_Compartment::has_placeseach_size_of_core() const {
   return (_has_bits_[0] & 0x00000002u) != 0;
 }
-inline void Task_Sections::set_has_task_definition_error() {
+inline void MassActionAlgebra_Compartment::set_has_placeseach_size_of_core() {
   _has_bits_[0] |= 0x00000002u;
 }
-inline void Task_Sections::clear_has_task_definition_error() {
+inline void MassActionAlgebra_Compartment::clear_has_placeseach_size_of_core() {
   _has_bits_[0] &= ~0x00000002u;
 }
-inline void Task_Sections::clear_task_definition_error() {
-  if (task_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_definition_error_->clear();
+inline void MassActionAlgebra_Compartment::clear_placeseach_size_of_core() {
+  placeseach_size_of_core_ = 0;
+  clear_has_placeseach_size_of_core();
+}
+inline double MassActionAlgebra_Compartment::placeseach_size_of_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Core)
+  return placeseach_size_of_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placeseach_size_of_core(double value) {
+  set_has_placeseach_size_of_core();
+  placeseach_size_of_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Core)
+}
+
+// optional double PlacesEach_Size_of_Boundary = 3;
+inline bool MassActionAlgebra_Compartment::has_placeseach_size_of_boundary() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placeseach_size_of_boundary() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placeseach_size_of_boundary() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void MassActionAlgebra_Compartment::clear_placeseach_size_of_boundary() {
+  placeseach_size_of_boundary_ = 0;
+  clear_has_placeseach_size_of_boundary();
+}
+inline double MassActionAlgebra_Compartment::placeseach_size_of_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Boundary)
+  return placeseach_size_of_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placeseach_size_of_boundary(double value) {
+  set_has_placeseach_size_of_boundary();
+  placeseach_size_of_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesEach_Size_of_Boundary)
+}
+
+// optional double PlacesShut_Size_of_Inactive_Core = 4;
+inline bool MassActionAlgebra_Compartment::has_placesshut_size_of_inactive_core() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesshut_size_of_inactive_core() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesshut_size_of_inactive_core() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesshut_size_of_inactive_core() {
+  placesshut_size_of_inactive_core_ = 0;
+  clear_has_placesshut_size_of_inactive_core();
+}
+inline double MassActionAlgebra_Compartment::placesshut_size_of_inactive_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Core)
+  return placesshut_size_of_inactive_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placesshut_size_of_inactive_core(double value) {
+  set_has_placesshut_size_of_inactive_core();
+  placesshut_size_of_inactive_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Core)
+}
+
+// optional double PlacesShut_Size_of_Inactive_Boundary = 5;
+inline bool MassActionAlgebra_Compartment::has_placesshut_size_of_inactive_boundary() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesshut_size_of_inactive_boundary() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesshut_size_of_inactive_boundary() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesshut_size_of_inactive_boundary() {
+  placesshut_size_of_inactive_boundary_ = 0;
+  clear_has_placesshut_size_of_inactive_boundary();
+}
+inline double MassActionAlgebra_Compartment::placesshut_size_of_inactive_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Boundary)
+  return placesshut_size_of_inactive_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placesshut_size_of_inactive_boundary(double value) {
+  set_has_placesshut_size_of_inactive_boundary();
+  placesshut_size_of_inactive_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesShut_Size_of_Inactive_Boundary)
+}
+
+// optional double PlacesOpen_Size_of_Core = 6;
+inline bool MassActionAlgebra_Compartment::has_placesopen_size_of_core() const {
+  return (_has_bits_[0] & 0x00000020u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesopen_size_of_core() {
+  _has_bits_[0] |= 0x00000020u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesopen_size_of_core() {
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesopen_size_of_core() {
+  placesopen_size_of_core_ = 0;
+  clear_has_placesopen_size_of_core();
+}
+inline double MassActionAlgebra_Compartment::placesopen_size_of_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Core)
+  return placesopen_size_of_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placesopen_size_of_core(double value) {
+  set_has_placesopen_size_of_core();
+  placesopen_size_of_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Core)
+}
+
+// optional double PlacesOpen_Size_of_Boundary = 7;
+inline bool MassActionAlgebra_Compartment::has_placesopen_size_of_boundary() const {
+  return (_has_bits_[0] & 0x00000040u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesopen_size_of_boundary() {
+  _has_bits_[0] |= 0x00000040u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesopen_size_of_boundary() {
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesopen_size_of_boundary() {
+  placesopen_size_of_boundary_ = 0;
+  clear_has_placesopen_size_of_boundary();
+}
+inline double MassActionAlgebra_Compartment::placesopen_size_of_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Boundary)
+  return placesopen_size_of_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placesopen_size_of_boundary(double value) {
+  set_has_placesopen_size_of_boundary();
+  placesopen_size_of_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesOpen_Size_of_Boundary)
+}
+
+// optional double PlacesFree_Size_of_Core = 8;
+inline bool MassActionAlgebra_Compartment::has_placesfree_size_of_core() const {
+  return (_has_bits_[0] & 0x00000080u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesfree_size_of_core() {
+  _has_bits_[0] |= 0x00000080u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesfree_size_of_core() {
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesfree_size_of_core() {
+  placesfree_size_of_core_ = 0;
+  clear_has_placesfree_size_of_core();
+}
+inline double MassActionAlgebra_Compartment::placesfree_size_of_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Core)
+  return placesfree_size_of_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placesfree_size_of_core(double value) {
+  set_has_placesfree_size_of_core();
+  placesfree_size_of_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Core)
+}
+
+// optional double PlacesFree_Size_of_Boundary = 9;
+inline bool MassActionAlgebra_Compartment::has_placesfree_size_of_boundary() const {
+  return (_has_bits_[0] & 0x00000100u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesfree_size_of_boundary() {
+  _has_bits_[0] |= 0x00000100u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesfree_size_of_boundary() {
+  _has_bits_[0] &= ~0x00000100u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesfree_size_of_boundary() {
+  placesfree_size_of_boundary_ = 0;
+  clear_has_placesfree_size_of_boundary();
+}
+inline double MassActionAlgebra_Compartment::placesfree_size_of_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Boundary)
+  return placesfree_size_of_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placesfree_size_of_boundary(double value) {
+  set_has_placesfree_size_of_boundary();
+  placesfree_size_of_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesFree_Size_of_Boundary)
+}
+
+// optional double PlacesUsed_Size_of_Core = 10;
+inline bool MassActionAlgebra_Compartment::has_placesused_size_of_core() const {
+  return (_has_bits_[0] & 0x00000200u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesused_size_of_core() {
+  _has_bits_[0] |= 0x00000200u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesused_size_of_core() {
+  _has_bits_[0] &= ~0x00000200u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesused_size_of_core() {
+  placesused_size_of_core_ = 0;
+  clear_has_placesused_size_of_core();
+}
+inline double MassActionAlgebra_Compartment::placesused_size_of_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Core)
+  return placesused_size_of_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placesused_size_of_core(double value) {
+  set_has_placesused_size_of_core();
+  placesused_size_of_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Core)
+}
+
+// optional double PlacesUsed_Size_of_Boundary = 11;
+inline bool MassActionAlgebra_Compartment::has_placesused_size_of_boundary() const {
+  return (_has_bits_[0] & 0x00000400u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placesused_size_of_boundary() {
+  _has_bits_[0] |= 0x00000400u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placesused_size_of_boundary() {
+  _has_bits_[0] &= ~0x00000400u;
+}
+inline void MassActionAlgebra_Compartment::clear_placesused_size_of_boundary() {
+  placesused_size_of_boundary_ = 0;
+  clear_has_placesused_size_of_boundary();
+}
+inline double MassActionAlgebra_Compartment::placesused_size_of_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Boundary)
+  return placesused_size_of_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placesused_size_of_boundary(double value) {
+  set_has_placesused_size_of_boundary();
+  placesused_size_of_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacesUsed_Size_of_Boundary)
+}
+
+// optional double PlacerDice_Size_of_Core = 12;
+inline bool MassActionAlgebra_Compartment::has_placerdice_size_of_core() const {
+  return (_has_bits_[0] & 0x00000800u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placerdice_size_of_core() {
+  _has_bits_[0] |= 0x00000800u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placerdice_size_of_core() {
+  _has_bits_[0] &= ~0x00000800u;
+}
+inline void MassActionAlgebra_Compartment::clear_placerdice_size_of_core() {
+  placerdice_size_of_core_ = 0;
+  clear_has_placerdice_size_of_core();
+}
+inline double MassActionAlgebra_Compartment::placerdice_size_of_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Core)
+  return placerdice_size_of_core_;
+}
+inline void MassActionAlgebra_Compartment::set_placerdice_size_of_core(double value) {
+  set_has_placerdice_size_of_core();
+  placerdice_size_of_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Core)
+}
+
+// optional double PlacerDice_Size_of_Boundary = 13;
+inline bool MassActionAlgebra_Compartment::has_placerdice_size_of_boundary() const {
+  return (_has_bits_[0] & 0x00001000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_placerdice_size_of_boundary() {
+  _has_bits_[0] |= 0x00001000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_placerdice_size_of_boundary() {
+  _has_bits_[0] &= ~0x00001000u;
+}
+inline void MassActionAlgebra_Compartment::clear_placerdice_size_of_boundary() {
+  placerdice_size_of_boundary_ = 0;
+  clear_has_placerdice_size_of_boundary();
+}
+inline double MassActionAlgebra_Compartment::placerdice_size_of_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Boundary)
+  return placerdice_size_of_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_placerdice_size_of_boundary(double value) {
+  set_has_placerdice_size_of_boundary();
+  placerdice_size_of_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.PlacerDice_Size_of_Boundary)
+}
+
+// optional double Temperature_Core = 14;
+inline bool MassActionAlgebra_Compartment::has_temperature_core() const {
+  return (_has_bits_[0] & 0x00002000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_temperature_core() {
+  _has_bits_[0] |= 0x00002000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_temperature_core() {
+  _has_bits_[0] &= ~0x00002000u;
+}
+inline void MassActionAlgebra_Compartment::clear_temperature_core() {
+  temperature_core_ = 0;
+  clear_has_temperature_core();
+}
+inline double MassActionAlgebra_Compartment::temperature_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Core)
+  return temperature_core_;
+}
+inline void MassActionAlgebra_Compartment::set_temperature_core(double value) {
+  set_has_temperature_core();
+  temperature_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Core)
+}
+
+// optional double Temperature_Boundary = 15;
+inline bool MassActionAlgebra_Compartment::has_temperature_boundary() const {
+  return (_has_bits_[0] & 0x00004000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_temperature_boundary() {
+  _has_bits_[0] |= 0x00004000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_temperature_boundary() {
+  _has_bits_[0] &= ~0x00004000u;
+}
+inline void MassActionAlgebra_Compartment::clear_temperature_boundary() {
+  temperature_boundary_ = 0;
+  clear_has_temperature_boundary();
+}
+inline double MassActionAlgebra_Compartment::temperature_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Boundary)
+  return temperature_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_temperature_boundary(double value) {
+  set_has_temperature_boundary();
+  temperature_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Temperature_Boundary)
+}
+
+// optional double Speed_MeanOf_AllParticlesIn_Core = 16;
+inline bool MassActionAlgebra_Compartment::has_speed_meanof_allparticlesin_core() const {
+  return (_has_bits_[0] & 0x00008000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_speed_meanof_allparticlesin_core() {
+  _has_bits_[0] |= 0x00008000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_speed_meanof_allparticlesin_core() {
+  _has_bits_[0] &= ~0x00008000u;
+}
+inline void MassActionAlgebra_Compartment::clear_speed_meanof_allparticlesin_core() {
+  speed_meanof_allparticlesin_core_ = 0;
+  clear_has_speed_meanof_allparticlesin_core();
+}
+inline double MassActionAlgebra_Compartment::speed_meanof_allparticlesin_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Core)
+  return speed_meanof_allparticlesin_core_;
+}
+inline void MassActionAlgebra_Compartment::set_speed_meanof_allparticlesin_core(double value) {
+  set_has_speed_meanof_allparticlesin_core();
+  speed_meanof_allparticlesin_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Core)
+}
+
+// optional double Speed_MeanOf_AllParticlesIn_Boundary = 17;
+inline bool MassActionAlgebra_Compartment::has_speed_meanof_allparticlesin_boundary() const {
+  return (_has_bits_[0] & 0x00010000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_speed_meanof_allparticlesin_boundary() {
+  _has_bits_[0] |= 0x00010000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_speed_meanof_allparticlesin_boundary() {
+  _has_bits_[0] &= ~0x00010000u;
+}
+inline void MassActionAlgebra_Compartment::clear_speed_meanof_allparticlesin_boundary() {
+  speed_meanof_allparticlesin_boundary_ = 0;
+  clear_has_speed_meanof_allparticlesin_boundary();
+}
+inline double MassActionAlgebra_Compartment::speed_meanof_allparticlesin_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Boundary)
+  return speed_meanof_allparticlesin_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_speed_meanof_allparticlesin_boundary(double value) {
+  set_has_speed_meanof_allparticlesin_boundary();
+  speed_meanof_allparticlesin_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Speed_MeanOf_AllParticlesIn_Boundary)
+}
+
+// optional double Pressure_in_Core = 18;
+inline bool MassActionAlgebra_Compartment::has_pressure_in_core() const {
+  return (_has_bits_[0] & 0x00020000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_pressure_in_core() {
+  _has_bits_[0] |= 0x00020000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_pressure_in_core() {
+  _has_bits_[0] &= ~0x00020000u;
+}
+inline void MassActionAlgebra_Compartment::clear_pressure_in_core() {
+  pressure_in_core_ = 0;
+  clear_has_pressure_in_core();
+}
+inline double MassActionAlgebra_Compartment::pressure_in_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Core)
+  return pressure_in_core_;
+}
+inline void MassActionAlgebra_Compartment::set_pressure_in_core(double value) {
+  set_has_pressure_in_core();
+  pressure_in_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Core)
+}
+
+// optional double Pressure_in_Boundary = 19;
+inline bool MassActionAlgebra_Compartment::has_pressure_in_boundary() const {
+  return (_has_bits_[0] & 0x00040000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_pressure_in_boundary() {
+  _has_bits_[0] |= 0x00040000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_pressure_in_boundary() {
+  _has_bits_[0] &= ~0x00040000u;
+}
+inline void MassActionAlgebra_Compartment::clear_pressure_in_boundary() {
+  pressure_in_boundary_ = 0;
+  clear_has_pressure_in_boundary();
+}
+inline double MassActionAlgebra_Compartment::pressure_in_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Boundary)
+  return pressure_in_boundary_;
+}
+inline void MassActionAlgebra_Compartment::set_pressure_in_boundary(double value) {
+  set_has_pressure_in_boundary();
+  pressure_in_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_in_Boundary)
+}
+
+// optional double Pressure_on_InsideBoundary = 20;
+inline bool MassActionAlgebra_Compartment::has_pressure_on_insideboundary() const {
+  return (_has_bits_[0] & 0x00080000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_pressure_on_insideboundary() {
+  _has_bits_[0] |= 0x00080000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_pressure_on_insideboundary() {
+  _has_bits_[0] &= ~0x00080000u;
+}
+inline void MassActionAlgebra_Compartment::clear_pressure_on_insideboundary() {
+  pressure_on_insideboundary_ = 0;
+  clear_has_pressure_on_insideboundary();
+}
+inline double MassActionAlgebra_Compartment::pressure_on_insideboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_InsideBoundary)
+  return pressure_on_insideboundary_;
+}
+inline void MassActionAlgebra_Compartment::set_pressure_on_insideboundary(double value) {
+  set_has_pressure_on_insideboundary();
+  pressure_on_insideboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_InsideBoundary)
+}
+
+// optional double Pressure_on_OutsideBoundary = 21;
+inline bool MassActionAlgebra_Compartment::has_pressure_on_outsideboundary() const {
+  return (_has_bits_[0] & 0x00100000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_pressure_on_outsideboundary() {
+  _has_bits_[0] |= 0x00100000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_pressure_on_outsideboundary() {
+  _has_bits_[0] &= ~0x00100000u;
+}
+inline void MassActionAlgebra_Compartment::clear_pressure_on_outsideboundary() {
+  pressure_on_outsideboundary_ = 0;
+  clear_has_pressure_on_outsideboundary();
+}
+inline double MassActionAlgebra_Compartment::pressure_on_outsideboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_OutsideBoundary)
+  return pressure_on_outsideboundary_;
+}
+inline void MassActionAlgebra_Compartment::set_pressure_on_outsideboundary(double value) {
+  set_has_pressure_on_outsideboundary();
+  pressure_on_outsideboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.Pressure_on_OutsideBoundary)
+}
+
+// optional double ParticleDensity_per_SizeOfCore = 22;
+inline bool MassActionAlgebra_Compartment::has_particledensity_per_sizeofcore() const {
+  return (_has_bits_[0] & 0x00200000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_particledensity_per_sizeofcore() {
+  _has_bits_[0] |= 0x00200000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_particledensity_per_sizeofcore() {
+  _has_bits_[0] &= ~0x00200000u;
+}
+inline void MassActionAlgebra_Compartment::clear_particledensity_per_sizeofcore() {
+  particledensity_per_sizeofcore_ = 0;
+  clear_has_particledensity_per_sizeofcore();
+}
+inline double MassActionAlgebra_Compartment::particledensity_per_sizeofcore() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfCore)
+  return particledensity_per_sizeofcore_;
+}
+inline void MassActionAlgebra_Compartment::set_particledensity_per_sizeofcore(double value) {
+  set_has_particledensity_per_sizeofcore();
+  particledensity_per_sizeofcore_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfCore)
+}
+
+// optional double ParticleDensity_per_SizeOfBoundary = 23;
+inline bool MassActionAlgebra_Compartment::has_particledensity_per_sizeofboundary() const {
+  return (_has_bits_[0] & 0x00400000u) != 0;
+}
+inline void MassActionAlgebra_Compartment::set_has_particledensity_per_sizeofboundary() {
+  _has_bits_[0] |= 0x00400000u;
+}
+inline void MassActionAlgebra_Compartment::clear_has_particledensity_per_sizeofboundary() {
+  _has_bits_[0] &= ~0x00400000u;
+}
+inline void MassActionAlgebra_Compartment::clear_particledensity_per_sizeofboundary() {
+  particledensity_per_sizeofboundary_ = 0;
+  clear_has_particledensity_per_sizeofboundary();
+}
+inline double MassActionAlgebra_Compartment::particledensity_per_sizeofboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfBoundary)
+  return particledensity_per_sizeofboundary_;
+}
+inline void MassActionAlgebra_Compartment::set_particledensity_per_sizeofboundary(double value) {
+  set_has_particledensity_per_sizeofboundary();
+  particledensity_per_sizeofboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Compartment.ParticleDensity_per_SizeOfBoundary)
+}
+
+// -------------------------------------------------------------------
+
+// MassActionAlgebra_Part
+
+// optional double Dimension = 1;
+inline bool MassActionAlgebra_Part::has_dimension() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_dimension() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void MassActionAlgebra_Part::clear_has_dimension() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void MassActionAlgebra_Part::clear_dimension() {
+  dimension_ = 0;
+  clear_has_dimension();
+}
+inline double MassActionAlgebra_Part::dimension() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Dimension)
+  return dimension_;
+}
+inline void MassActionAlgebra_Part::set_dimension(double value) {
+  set_has_dimension();
+  dimension_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Dimension)
+}
+
+// optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentCore = 2;
+inline bool MassActionAlgebra_Part::has_outside_placesused_in_size_of_outercompartmentcore() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_outside_placesused_in_size_of_outercompartmentcore() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void MassActionAlgebra_Part::clear_has_outside_placesused_in_size_of_outercompartmentcore() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void MassActionAlgebra_Part::clear_outside_placesused_in_size_of_outercompartmentcore() {
+  outside_placesused_in_size_of_outercompartmentcore_ = 0;
+  clear_has_outside_placesused_in_size_of_outercompartmentcore();
+}
+inline double MassActionAlgebra_Part::outside_placesused_in_size_of_outercompartmentcore() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentCore)
+  return outside_placesused_in_size_of_outercompartmentcore_;
+}
+inline void MassActionAlgebra_Part::set_outside_placesused_in_size_of_outercompartmentcore(double value) {
+  set_has_outside_placesused_in_size_of_outercompartmentcore();
+  outside_placesused_in_size_of_outercompartmentcore_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentCore)
+}
+
+// optional double Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary = 3;
+inline bool MassActionAlgebra_Part::has_outside_placesused_in_size_of_outercompartmentboundary() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_outside_placesused_in_size_of_outercompartmentboundary() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void MassActionAlgebra_Part::clear_has_outside_placesused_in_size_of_outercompartmentboundary() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void MassActionAlgebra_Part::clear_outside_placesused_in_size_of_outercompartmentboundary() {
+  outside_placesused_in_size_of_outercompartmentboundary_ = 0;
+  clear_has_outside_placesused_in_size_of_outercompartmentboundary();
+}
+inline double MassActionAlgebra_Part::outside_placesused_in_size_of_outercompartmentboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary)
+  return outside_placesused_in_size_of_outercompartmentboundary_;
+}
+inline void MassActionAlgebra_Part::set_outside_placesused_in_size_of_outercompartmentboundary(double value) {
+  set_has_outside_placesused_in_size_of_outercompartmentboundary();
+  outside_placesused_in_size_of_outercompartmentboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Outside_PlacesUsed_in_Size_of_OuterCompartmentBoundary)
+}
+
+// optional double Inside_Boundary_PlacesEach_Size_of_Boundary_Core = 6;
+inline bool MassActionAlgebra_Part::has_inside_boundary_placeseach_size_of_boundary_core() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_inside_boundary_placeseach_size_of_boundary_core() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void MassActionAlgebra_Part::clear_has_inside_boundary_placeseach_size_of_boundary_core() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void MassActionAlgebra_Part::clear_inside_boundary_placeseach_size_of_boundary_core() {
+  inside_boundary_placeseach_size_of_boundary_core_ = 0;
+  clear_has_inside_boundary_placeseach_size_of_boundary_core();
+}
+inline double MassActionAlgebra_Part::inside_boundary_placeseach_size_of_boundary_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_Core)
+  return inside_boundary_placeseach_size_of_boundary_core_;
+}
+inline void MassActionAlgebra_Part::set_inside_boundary_placeseach_size_of_boundary_core(double value) {
+  set_has_inside_boundary_placeseach_size_of_boundary_core();
+  inside_boundary_placeseach_size_of_boundary_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_Core)
+}
+
+// optional double Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary = 7;
+inline bool MassActionAlgebra_Part::has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void MassActionAlgebra_Part::clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void MassActionAlgebra_Part::clear_inside_boundary_placeseach_size_of_boundary_outerdeepboundary() {
+  inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = 0;
+  clear_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
+}
+inline double MassActionAlgebra_Part::inside_boundary_placeseach_size_of_boundary_outerdeepboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary)
+  return inside_boundary_placeseach_size_of_boundary_outerdeepboundary_;
+}
+inline void MassActionAlgebra_Part::set_inside_boundary_placeseach_size_of_boundary_outerdeepboundary(double value) {
+  set_has_inside_boundary_placeseach_size_of_boundary_outerdeepboundary();
+  inside_boundary_placeseach_size_of_boundary_outerdeepboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_PlacesEach_Size_of_Boundary_OuterDeepBoundary)
+}
+
+// optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore = 4;
+inline bool MassActionAlgebra_Part::has_deepinside_compartment_placeseach_size_of_deepinnercore() const {
+  return (_has_bits_[0] & 0x00000020u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_deepinside_compartment_placeseach_size_of_deepinnercore() {
+  _has_bits_[0] |= 0x00000020u;
+}
+inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_placeseach_size_of_deepinnercore() {
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline void MassActionAlgebra_Part::clear_deepinside_compartment_placeseach_size_of_deepinnercore() {
+  deepinside_compartment_placeseach_size_of_deepinnercore_ = 0;
+  clear_has_deepinside_compartment_placeseach_size_of_deepinnercore();
+}
+inline double MassActionAlgebra_Part::deepinside_compartment_placeseach_size_of_deepinnercore() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore)
+  return deepinside_compartment_placeseach_size_of_deepinnercore_;
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_placeseach_size_of_deepinnercore(double value) {
+  set_has_deepinside_compartment_placeseach_size_of_deepinnercore();
+  deepinside_compartment_placeseach_size_of_deepinnercore_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerCore)
+}
+
+// optional double DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary = 5;
+inline bool MassActionAlgebra_Part::has_deepinside_compartment_placeseach_size_of_deepinnerboundary() const {
+  return (_has_bits_[0] & 0x00000040u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
+  _has_bits_[0] |= 0x00000040u;
+}
+inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline void MassActionAlgebra_Part::clear_deepinside_compartment_placeseach_size_of_deepinnerboundary() {
+  deepinside_compartment_placeseach_size_of_deepinnerboundary_ = 0;
+  clear_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
+}
+inline double MassActionAlgebra_Part::deepinside_compartment_placeseach_size_of_deepinnerboundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary)
+  return deepinside_compartment_placeseach_size_of_deepinnerboundary_;
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_placeseach_size_of_deepinnerboundary(double value) {
+  set_has_deepinside_compartment_placeseach_size_of_deepinnerboundary();
+  deepinside_compartment_placeseach_size_of_deepinnerboundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_PlacesEach_Size_of_DeepInnerBoundary)
+}
+
+// optional string Inside_Boundary_of_Boundary_Core_SpaceName = 8;
+inline bool MassActionAlgebra_Part::has_inside_boundary_of_boundary_core_spacename() const {
+  return (_has_bits_[0] & 0x00000080u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_inside_boundary_of_boundary_core_spacename() {
+  _has_bits_[0] |= 0x00000080u;
+}
+inline void MassActionAlgebra_Part::clear_has_inside_boundary_of_boundary_core_spacename() {
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline void MassActionAlgebra_Part::clear_inside_boundary_of_boundary_core_spacename() {
+  if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_core_spacename_->clear();
   }
-  clear_has_task_definition_error();
+  clear_has_inside_boundary_of_boundary_core_spacename();
 }
-inline const ::std::string& Task_Sections::task_definition_error() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
-  return *task_definition_error_;
+inline const ::std::string& MassActionAlgebra_Part::inside_boundary_of_boundary_core_spacename() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
+  return *inside_boundary_of_boundary_core_spacename_;
 }
-inline void Task_Sections::set_task_definition_error(const ::std::string& value) {
-  set_has_task_definition_error();
-  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_definition_error_ = new ::std::string;
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const ::std::string& value) {
+  set_has_inside_boundary_of_boundary_core_spacename();
+  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
   }
-  task_definition_error_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  inside_boundary_of_boundary_core_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
 }
-inline void Task_Sections::set_task_definition_error(const char* value) {
-  set_has_task_definition_error();
-  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_definition_error_ = new ::std::string;
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const char* value) {
+  set_has_inside_boundary_of_boundary_core_spacename();
+  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
   }
-  task_definition_error_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  inside_boundary_of_boundary_core_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
 }
-inline void Task_Sections::set_task_definition_error(const char* value, size_t size) {
-  set_has_task_definition_error();
-  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_definition_error_ = new ::std::string;
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_core_spacename(const char* value, size_t size) {
+  set_has_inside_boundary_of_boundary_core_spacename();
+  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
   }
-  task_definition_error_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  inside_boundary_of_boundary_core_spacename_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
 }
-inline ::std::string* Task_Sections::mutable_task_definition_error() {
-  set_has_task_definition_error();
-  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    task_definition_error_ = new ::std::string;
+inline ::std::string* MassActionAlgebra_Part::mutable_inside_boundary_of_boundary_core_spacename() {
+  set_has_inside_boundary_of_boundary_core_spacename();
+  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_core_spacename_ = new ::std::string;
   }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
-  return task_definition_error_;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
+  return inside_boundary_of_boundary_core_spacename_;
 }
-inline ::std::string* Task_Sections::release_task_definition_error() {
-  clear_has_task_definition_error();
-  if (task_definition_error_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+inline ::std::string* MassActionAlgebra_Part::release_inside_boundary_of_boundary_core_spacename() {
+  clear_has_inside_boundary_of_boundary_core_spacename();
+  if (inside_boundary_of_boundary_core_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
     return NULL;
   } else {
-    ::std::string* temp = task_definition_error_;
-    task_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    ::std::string* temp = inside_boundary_of_boundary_core_spacename_;
+    inside_boundary_of_boundary_core_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
     return temp;
   }
 }
-inline void Task_Sections::set_allocated_task_definition_error(::std::string* task_definition_error) {
-  if (task_definition_error_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete task_definition_error_;
+inline void MassActionAlgebra_Part::set_allocated_inside_boundary_of_boundary_core_spacename(::std::string* inside_boundary_of_boundary_core_spacename) {
+  if (inside_boundary_of_boundary_core_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete inside_boundary_of_boundary_core_spacename_;
   }
-  if (task_definition_error) {
-    set_has_task_definition_error();
-    task_definition_error_ = task_definition_error;
+  if (inside_boundary_of_boundary_core_spacename) {
+    set_has_inside_boundary_of_boundary_core_spacename();
+    inside_boundary_of_boundary_core_spacename_ = inside_boundary_of_boundary_core_spacename;
   } else {
-    clear_has_task_definition_error();
-    task_definition_error_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    clear_has_inside_boundary_of_boundary_core_spacename();
+    inside_boundary_of_boundary_core_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Task_Sections.Task_Definition_Error)
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_Core_SpaceName)
+}
+
+// optional string Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName = 9;
+inline bool MassActionAlgebra_Part::has_inside_boundary_of_boundary_outerdeepboundary_spacename() const {
+  return (_has_bits_[0] & 0x00000100u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_inside_boundary_of_boundary_outerdeepboundary_spacename() {
+  _has_bits_[0] |= 0x00000100u;
+}
+inline void MassActionAlgebra_Part::clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename() {
+  _has_bits_[0] &= ~0x00000100u;
+}
+inline void MassActionAlgebra_Part::clear_inside_boundary_of_boundary_outerdeepboundary_spacename() {
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_outerdeepboundary_spacename_->clear();
+  }
+  clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+}
+inline const ::std::string& MassActionAlgebra_Part::inside_boundary_of_boundary_outerdeepboundary_spacename() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+  return *inside_boundary_of_boundary_outerdeepboundary_spacename_;
+}
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const ::std::string& value) {
+  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
+  }
+  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value) {
+  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
+  }
+  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_inside_boundary_of_boundary_outerdeepboundary_spacename(const char* value, size_t size) {
+  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
+  }
+  inside_boundary_of_boundary_outerdeepboundary_spacename_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+}
+inline ::std::string* MassActionAlgebra_Part::mutable_inside_boundary_of_boundary_outerdeepboundary_spacename() {
+  set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+  return inside_boundary_of_boundary_outerdeepboundary_spacename_;
+}
+inline ::std::string* MassActionAlgebra_Part::release_inside_boundary_of_boundary_outerdeepboundary_spacename() {
+  clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = inside_boundary_of_boundary_outerdeepboundary_spacename_;
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void MassActionAlgebra_Part::set_allocated_inside_boundary_of_boundary_outerdeepboundary_spacename(::std::string* inside_boundary_of_boundary_outerdeepboundary_spacename) {
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete inside_boundary_of_boundary_outerdeepboundary_spacename_;
+  }
+  if (inside_boundary_of_boundary_outerdeepboundary_spacename) {
+    set_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = inside_boundary_of_boundary_outerdeepboundary_spacename;
+  } else {
+    clear_has_inside_boundary_of_boundary_outerdeepboundary_spacename();
+    inside_boundary_of_boundary_outerdeepboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Inside_Boundary_of_Boundary_OuterDeepBoundary_SpaceName)
+}
+
+// optional string DeepInside_Compartment_of_DeepInnerCore_SpaceName = 10;
+inline bool MassActionAlgebra_Part::has_deepinside_compartment_of_deepinnercore_spacename() const {
+  return (_has_bits_[0] & 0x00000200u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_deepinside_compartment_of_deepinnercore_spacename() {
+  _has_bits_[0] |= 0x00000200u;
+}
+inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_of_deepinnercore_spacename() {
+  _has_bits_[0] &= ~0x00000200u;
+}
+inline void MassActionAlgebra_Part::clear_deepinside_compartment_of_deepinnercore_spacename() {
+  if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnercore_spacename_->clear();
+  }
+  clear_has_deepinside_compartment_of_deepinnercore_spacename();
+}
+inline const ::std::string& MassActionAlgebra_Part::deepinside_compartment_of_deepinnercore_spacename() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+  return *deepinside_compartment_of_deepinnercore_spacename_;
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const ::std::string& value) {
+  set_has_deepinside_compartment_of_deepinnercore_spacename();
+  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnercore_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const char* value) {
+  set_has_deepinside_compartment_of_deepinnercore_spacename();
+  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnercore_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnercore_spacename(const char* value, size_t size) {
+  set_has_deepinside_compartment_of_deepinnercore_spacename();
+  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnercore_spacename_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+}
+inline ::std::string* MassActionAlgebra_Part::mutable_deepinside_compartment_of_deepinnercore_spacename() {
+  set_has_deepinside_compartment_of_deepinnercore_spacename();
+  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnercore_spacename_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+  return deepinside_compartment_of_deepinnercore_spacename_;
+}
+inline ::std::string* MassActionAlgebra_Part::release_deepinside_compartment_of_deepinnercore_spacename() {
+  clear_has_deepinside_compartment_of_deepinnercore_spacename();
+  if (deepinside_compartment_of_deepinnercore_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = deepinside_compartment_of_deepinnercore_spacename_;
+    deepinside_compartment_of_deepinnercore_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void MassActionAlgebra_Part::set_allocated_deepinside_compartment_of_deepinnercore_spacename(::std::string* deepinside_compartment_of_deepinnercore_spacename) {
+  if (deepinside_compartment_of_deepinnercore_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete deepinside_compartment_of_deepinnercore_spacename_;
+  }
+  if (deepinside_compartment_of_deepinnercore_spacename) {
+    set_has_deepinside_compartment_of_deepinnercore_spacename();
+    deepinside_compartment_of_deepinnercore_spacename_ = deepinside_compartment_of_deepinnercore_spacename;
+  } else {
+    clear_has_deepinside_compartment_of_deepinnercore_spacename();
+    deepinside_compartment_of_deepinnercore_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerCore_SpaceName)
+}
+
+// optional string DeepInside_Compartment_of_DeepInnerBoundary_SpaceName = 11;
+inline bool MassActionAlgebra_Part::has_deepinside_compartment_of_deepinnerboundary_spacename() const {
+  return (_has_bits_[0] & 0x00000400u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_deepinside_compartment_of_deepinnerboundary_spacename() {
+  _has_bits_[0] |= 0x00000400u;
+}
+inline void MassActionAlgebra_Part::clear_has_deepinside_compartment_of_deepinnerboundary_spacename() {
+  _has_bits_[0] &= ~0x00000400u;
+}
+inline void MassActionAlgebra_Part::clear_deepinside_compartment_of_deepinnerboundary_spacename() {
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnerboundary_spacename_->clear();
+  }
+  clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
+}
+inline const ::std::string& MassActionAlgebra_Part::deepinside_compartment_of_deepinnerboundary_spacename() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+  return *deepinside_compartment_of_deepinnerboundary_spacename_;
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const ::std::string& value) {
+  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnerboundary_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value) {
+  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnerboundary_spacename_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+}
+inline void MassActionAlgebra_Part::set_deepinside_compartment_of_deepinnerboundary_spacename(const char* value, size_t size) {
+  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
+  }
+  deepinside_compartment_of_deepinnerboundary_spacename_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+}
+inline ::std::string* MassActionAlgebra_Part::mutable_deepinside_compartment_of_deepinnerboundary_spacename() {
+  set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    deepinside_compartment_of_deepinnerboundary_spacename_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+  return deepinside_compartment_of_deepinnerboundary_spacename_;
+}
+inline ::std::string* MassActionAlgebra_Part::release_deepinside_compartment_of_deepinnerboundary_spacename() {
+  clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = deepinside_compartment_of_deepinnerboundary_spacename_;
+    deepinside_compartment_of_deepinnerboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void MassActionAlgebra_Part::set_allocated_deepinside_compartment_of_deepinnerboundary_spacename(::std::string* deepinside_compartment_of_deepinnerboundary_spacename) {
+  if (deepinside_compartment_of_deepinnerboundary_spacename_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete deepinside_compartment_of_deepinnerboundary_spacename_;
+  }
+  if (deepinside_compartment_of_deepinnerboundary_spacename) {
+    set_has_deepinside_compartment_of_deepinnerboundary_spacename();
+    deepinside_compartment_of_deepinnerboundary_spacename_ = deepinside_compartment_of_deepinnerboundary_spacename;
+  } else {
+    clear_has_deepinside_compartment_of_deepinnerboundary_spacename();
+    deepinside_compartment_of_deepinnerboundary_spacename_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.DeepInside_Compartment_of_DeepInnerBoundary_SpaceName)
+}
+
+// optional double TemperatureOf_ParticlesIn_Core = 12;
+inline bool MassActionAlgebra_Part::has_temperatureof_particlesin_core() const {
+  return (_has_bits_[0] & 0x00000800u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_temperatureof_particlesin_core() {
+  _has_bits_[0] |= 0x00000800u;
+}
+inline void MassActionAlgebra_Part::clear_has_temperatureof_particlesin_core() {
+  _has_bits_[0] &= ~0x00000800u;
+}
+inline void MassActionAlgebra_Part::clear_temperatureof_particlesin_core() {
+  temperatureof_particlesin_core_ = 0;
+  clear_has_temperatureof_particlesin_core();
+}
+inline double MassActionAlgebra_Part::temperatureof_particlesin_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Core)
+  return temperatureof_particlesin_core_;
+}
+inline void MassActionAlgebra_Part::set_temperatureof_particlesin_core(double value) {
+  set_has_temperatureof_particlesin_core();
+  temperatureof_particlesin_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Core)
+}
+
+// optional double TemperatureOf_ParticlesIn_Boundary = 13;
+inline bool MassActionAlgebra_Part::has_temperatureof_particlesin_boundary() const {
+  return (_has_bits_[0] & 0x00001000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_temperatureof_particlesin_boundary() {
+  _has_bits_[0] |= 0x00001000u;
+}
+inline void MassActionAlgebra_Part::clear_has_temperatureof_particlesin_boundary() {
+  _has_bits_[0] &= ~0x00001000u;
+}
+inline void MassActionAlgebra_Part::clear_temperatureof_particlesin_boundary() {
+  temperatureof_particlesin_boundary_ = 0;
+  clear_has_temperatureof_particlesin_boundary();
+}
+inline double MassActionAlgebra_Part::temperatureof_particlesin_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Boundary)
+  return temperatureof_particlesin_boundary_;
+}
+inline void MassActionAlgebra_Part::set_temperatureof_particlesin_boundary(double value) {
+  set_has_temperatureof_particlesin_boundary();
+  temperatureof_particlesin_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.TemperatureOf_ParticlesIn_Boundary)
+}
+
+// optional double Speed_MeanOf_ParticlesIn_Core = 14;
+inline bool MassActionAlgebra_Part::has_speed_meanof_particlesin_core() const {
+  return (_has_bits_[0] & 0x00002000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_speed_meanof_particlesin_core() {
+  _has_bits_[0] |= 0x00002000u;
+}
+inline void MassActionAlgebra_Part::clear_has_speed_meanof_particlesin_core() {
+  _has_bits_[0] &= ~0x00002000u;
+}
+inline void MassActionAlgebra_Part::clear_speed_meanof_particlesin_core() {
+  speed_meanof_particlesin_core_ = 0;
+  clear_has_speed_meanof_particlesin_core();
+}
+inline double MassActionAlgebra_Part::speed_meanof_particlesin_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Core)
+  return speed_meanof_particlesin_core_;
+}
+inline void MassActionAlgebra_Part::set_speed_meanof_particlesin_core(double value) {
+  set_has_speed_meanof_particlesin_core();
+  speed_meanof_particlesin_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Core)
+}
+
+// optional double Speed_MeanOf_ParticlesIn_Boundary = 15;
+inline bool MassActionAlgebra_Part::has_speed_meanof_particlesin_boundary() const {
+  return (_has_bits_[0] & 0x00004000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_speed_meanof_particlesin_boundary() {
+  _has_bits_[0] |= 0x00004000u;
+}
+inline void MassActionAlgebra_Part::clear_has_speed_meanof_particlesin_boundary() {
+  _has_bits_[0] &= ~0x00004000u;
+}
+inline void MassActionAlgebra_Part::clear_speed_meanof_particlesin_boundary() {
+  speed_meanof_particlesin_boundary_ = 0;
+  clear_has_speed_meanof_particlesin_boundary();
+}
+inline double MassActionAlgebra_Part::speed_meanof_particlesin_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Boundary)
+  return speed_meanof_particlesin_boundary_;
+}
+inline void MassActionAlgebra_Part::set_speed_meanof_particlesin_boundary(double value) {
+  set_has_speed_meanof_particlesin_boundary();
+  speed_meanof_particlesin_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_ParticlesIn_Boundary)
+}
+
+// optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Outside = 16;
+inline bool MassActionAlgebra_Part::has_speed_meanof_particles_hitting_boundary_to_outside() const {
+  return (_has_bits_[0] & 0x00008000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_speed_meanof_particles_hitting_boundary_to_outside() {
+  _has_bits_[0] |= 0x00008000u;
+}
+inline void MassActionAlgebra_Part::clear_has_speed_meanof_particles_hitting_boundary_to_outside() {
+  _has_bits_[0] &= ~0x00008000u;
+}
+inline void MassActionAlgebra_Part::clear_speed_meanof_particles_hitting_boundary_to_outside() {
+  speed_meanof_particles_hitting_boundary_to_outside_ = 0;
+  clear_has_speed_meanof_particles_hitting_boundary_to_outside();
+}
+inline double MassActionAlgebra_Part::speed_meanof_particles_hitting_boundary_to_outside() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Outside)
+  return speed_meanof_particles_hitting_boundary_to_outside_;
+}
+inline void MassActionAlgebra_Part::set_speed_meanof_particles_hitting_boundary_to_outside(double value) {
+  set_has_speed_meanof_particles_hitting_boundary_to_outside();
+  speed_meanof_particles_hitting_boundary_to_outside_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Outside)
+}
+
+// optional double Speed_MeanOf_Particles_Hitting_Boundary_to_Inside = 17;
+inline bool MassActionAlgebra_Part::has_speed_meanof_particles_hitting_boundary_to_inside() const {
+  return (_has_bits_[0] & 0x00010000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_speed_meanof_particles_hitting_boundary_to_inside() {
+  _has_bits_[0] |= 0x00010000u;
+}
+inline void MassActionAlgebra_Part::clear_has_speed_meanof_particles_hitting_boundary_to_inside() {
+  _has_bits_[0] &= ~0x00010000u;
+}
+inline void MassActionAlgebra_Part::clear_speed_meanof_particles_hitting_boundary_to_inside() {
+  speed_meanof_particles_hitting_boundary_to_inside_ = 0;
+  clear_has_speed_meanof_particles_hitting_boundary_to_inside();
+}
+inline double MassActionAlgebra_Part::speed_meanof_particles_hitting_boundary_to_inside() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Inside)
+  return speed_meanof_particles_hitting_boundary_to_inside_;
+}
+inline void MassActionAlgebra_Part::set_speed_meanof_particles_hitting_boundary_to_inside(double value) {
+  set_has_speed_meanof_particles_hitting_boundary_to_inside();
+  speed_meanof_particles_hitting_boundary_to_inside_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Speed_MeanOf_Particles_Hitting_Boundary_to_Inside)
+}
+
+// optional double Pressure_in_Core = 18;
+inline bool MassActionAlgebra_Part::has_pressure_in_core() const {
+  return (_has_bits_[0] & 0x00020000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_pressure_in_core() {
+  _has_bits_[0] |= 0x00020000u;
+}
+inline void MassActionAlgebra_Part::clear_has_pressure_in_core() {
+  _has_bits_[0] &= ~0x00020000u;
+}
+inline void MassActionAlgebra_Part::clear_pressure_in_core() {
+  pressure_in_core_ = 0;
+  clear_has_pressure_in_core();
+}
+inline double MassActionAlgebra_Part::pressure_in_core() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Core)
+  return pressure_in_core_;
+}
+inline void MassActionAlgebra_Part::set_pressure_in_core(double value) {
+  set_has_pressure_in_core();
+  pressure_in_core_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Core)
+}
+
+// optional double Pressure_in_Boundary = 19;
+inline bool MassActionAlgebra_Part::has_pressure_in_boundary() const {
+  return (_has_bits_[0] & 0x00040000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_pressure_in_boundary() {
+  _has_bits_[0] |= 0x00040000u;
+}
+inline void MassActionAlgebra_Part::clear_has_pressure_in_boundary() {
+  _has_bits_[0] &= ~0x00040000u;
+}
+inline void MassActionAlgebra_Part::clear_pressure_in_boundary() {
+  pressure_in_boundary_ = 0;
+  clear_has_pressure_in_boundary();
+}
+inline double MassActionAlgebra_Part::pressure_in_boundary() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Boundary)
+  return pressure_in_boundary_;
+}
+inline void MassActionAlgebra_Part::set_pressure_in_boundary(double value) {
+  set_has_pressure_in_boundary();
+  pressure_in_boundary_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_in_Boundary)
+}
+
+// optional double Pressure_on_Boundary_to_Outside = 20;
+inline bool MassActionAlgebra_Part::has_pressure_on_boundary_to_outside() const {
+  return (_has_bits_[0] & 0x00080000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_pressure_on_boundary_to_outside() {
+  _has_bits_[0] |= 0x00080000u;
+}
+inline void MassActionAlgebra_Part::clear_has_pressure_on_boundary_to_outside() {
+  _has_bits_[0] &= ~0x00080000u;
+}
+inline void MassActionAlgebra_Part::clear_pressure_on_boundary_to_outside() {
+  pressure_on_boundary_to_outside_ = 0;
+  clear_has_pressure_on_boundary_to_outside();
+}
+inline double MassActionAlgebra_Part::pressure_on_boundary_to_outside() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Outside)
+  return pressure_on_boundary_to_outside_;
+}
+inline void MassActionAlgebra_Part::set_pressure_on_boundary_to_outside(double value) {
+  set_has_pressure_on_boundary_to_outside();
+  pressure_on_boundary_to_outside_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Outside)
+}
+
+// optional double Pressure_on_Boundary_to_Inside = 21;
+inline bool MassActionAlgebra_Part::has_pressure_on_boundary_to_inside() const {
+  return (_has_bits_[0] & 0x00100000u) != 0;
+}
+inline void MassActionAlgebra_Part::set_has_pressure_on_boundary_to_inside() {
+  _has_bits_[0] |= 0x00100000u;
+}
+inline void MassActionAlgebra_Part::clear_has_pressure_on_boundary_to_inside() {
+  _has_bits_[0] &= ~0x00100000u;
+}
+inline void MassActionAlgebra_Part::clear_pressure_on_boundary_to_inside() {
+  pressure_on_boundary_to_inside_ = 0;
+  clear_has_pressure_on_boundary_to_inside();
+}
+inline double MassActionAlgebra_Part::pressure_on_boundary_to_inside() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Inside)
+  return pressure_on_boundary_to_inside_;
+}
+inline void MassActionAlgebra_Part::set_pressure_on_boundary_to_inside(double value) {
+  set_has_pressure_on_boundary_to_inside();
+  pressure_on_boundary_to_inside_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part.Pressure_on_Boundary_to_Inside)
 }
 
 // -------------------------------------------------------------------
@@ -8713,6 +7783,47 @@ inline void Part_Does_Section_Fields::set_allocated_population(::Evolvix::Intern
     clear_has_population();
   }
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Part_Does_Section_Fields.Population)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.MassActionAlgebra_Part MAA_Part_Properties = 2;
+inline bool Part_Does_Section_Fields::has_maa_part_properties() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void Part_Does_Section_Fields::set_has_maa_part_properties() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void Part_Does_Section_Fields::clear_has_maa_part_properties() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void Part_Does_Section_Fields::clear_maa_part_properties() {
+  if (maa_part_properties_ != NULL) maa_part_properties_->::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part::Clear();
+  clear_has_maa_part_properties();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part& Part_Does_Section_Fields::maa_part_properties() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Part_Does_Section_Fields.MAA_Part_Properties)
+  return maa_part_properties_ != NULL ? *maa_part_properties_ : *default_instance_->maa_part_properties_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* Part_Does_Section_Fields::mutable_maa_part_properties() {
+  set_has_maa_part_properties();
+  if (maa_part_properties_ == NULL) maa_part_properties_ = new ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Part_Does_Section_Fields.MAA_Part_Properties)
+  return maa_part_properties_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* Part_Does_Section_Fields::release_maa_part_properties() {
+  clear_has_maa_part_properties();
+  ::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* temp = maa_part_properties_;
+  maa_part_properties_ = NULL;
+  return temp;
+}
+inline void Part_Does_Section_Fields::set_allocated_maa_part_properties(::Evolvix::Internal_Rep::Protobuf::MassActionAlgebra_Part* maa_part_properties) {
+  delete maa_part_properties_;
+  maa_part_properties_ = maa_part_properties;
+  if (maa_part_properties) {
+    set_has_maa_part_properties();
+  } else {
+    clear_has_maa_part_properties();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Part_Does_Section_Fields.MAA_Part_Properties)
 }
 
 // -------------------------------------------------------------------
@@ -9487,6 +8598,54 @@ inline void TimeSeries_Does_Section_Fields::set_allocated_amount_details(::Evolv
     clear_has_amount_details();
   }
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields.Amount_Details)
+}
+
+// optional int64 TimeSeries_ObservationRecordings2disk_MaxCount = 7 [default = 1000000];
+inline bool TimeSeries_Does_Section_Fields::has_timeseries_observationrecordings2disk_maxcount() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void TimeSeries_Does_Section_Fields::set_has_timeseries_observationrecordings2disk_maxcount() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void TimeSeries_Does_Section_Fields::clear_has_timeseries_observationrecordings2disk_maxcount() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void TimeSeries_Does_Section_Fields::clear_timeseries_observationrecordings2disk_maxcount() {
+  timeseries_observationrecordings2disk_maxcount_ = GOOGLE_LONGLONG(1000000);
+  clear_has_timeseries_observationrecordings2disk_maxcount();
+}
+inline ::google::protobuf::int64 TimeSeries_Does_Section_Fields::timeseries_observationrecordings2disk_maxcount() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields.TimeSeries_ObservationRecordings2disk_MaxCount)
+  return timeseries_observationrecordings2disk_maxcount_;
+}
+inline void TimeSeries_Does_Section_Fields::set_timeseries_observationrecordings2disk_maxcount(::google::protobuf::int64 value) {
+  set_has_timeseries_observationrecordings2disk_maxcount();
+  timeseries_observationrecordings2disk_maxcount_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields.TimeSeries_ObservationRecordings2disk_MaxCount)
+}
+
+// optional int64 TimeSeries_ObservationRecordings2disk_UsedCount = 8 [default = 0];
+inline bool TimeSeries_Does_Section_Fields::has_timeseries_observationrecordings2disk_usedcount() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void TimeSeries_Does_Section_Fields::set_has_timeseries_observationrecordings2disk_usedcount() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void TimeSeries_Does_Section_Fields::clear_has_timeseries_observationrecordings2disk_usedcount() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void TimeSeries_Does_Section_Fields::clear_timeseries_observationrecordings2disk_usedcount() {
+  timeseries_observationrecordings2disk_usedcount_ = GOOGLE_LONGLONG(0);
+  clear_has_timeseries_observationrecordings2disk_usedcount();
+}
+inline ::google::protobuf::int64 TimeSeries_Does_Section_Fields::timeseries_observationrecordings2disk_usedcount() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields.TimeSeries_ObservationRecordings2disk_UsedCount)
+  return timeseries_observationrecordings2disk_usedcount_;
+}
+inline void TimeSeries_Does_Section_Fields::set_timeseries_observationrecordings2disk_usedcount(::google::protobuf::int64 value) {
+  set_has_timeseries_observationrecordings2disk_usedcount();
+  timeseries_observationrecordings2disk_usedcount_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.TimeSeries_Does_Section_Fields.TimeSeries_ObservationRecordings2disk_UsedCount)
 }
 
 // -------------------------------------------------------------------
@@ -10264,104 +9423,69 @@ inline void Simulation_Does_Section_Fields::set_allocated_simulation_type_precis
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Simulation_Type_Precise_Approximation)
 }
 
-// optional string Computing_Time_Maxmum_Expression_in_Sec = 11;
-inline bool Simulation_Does_Section_Fields::has_computing_time_maxmum_expression_in_sec() const {
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Compute_Environment_Active_Simulating = 11;
+inline bool Simulation_Does_Section_Fields::has_compute_environment_active_simulating() const {
   return (_has_bits_[0] & 0x00000400u) != 0;
 }
-inline void Simulation_Does_Section_Fields::set_has_computing_time_maxmum_expression_in_sec() {
+inline void Simulation_Does_Section_Fields::set_has_compute_environment_active_simulating() {
   _has_bits_[0] |= 0x00000400u;
 }
-inline void Simulation_Does_Section_Fields::clear_has_computing_time_maxmum_expression_in_sec() {
+inline void Simulation_Does_Section_Fields::clear_has_compute_environment_active_simulating() {
   _has_bits_[0] &= ~0x00000400u;
 }
-inline void Simulation_Does_Section_Fields::clear_computing_time_maxmum_expression_in_sec() {
-  if (computing_time_maxmum_expression_in_sec_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    computing_time_maxmum_expression_in_sec_->clear();
-  }
-  clear_has_computing_time_maxmum_expression_in_sec();
+inline void Simulation_Does_Section_Fields::clear_compute_environment_active_simulating() {
+  if (compute_environment_active_simulating_ != NULL) compute_environment_active_simulating_->::Evolvix::Internal_Rep::Protobuf::Compute_Environment::Clear();
+  clear_has_compute_environment_active_simulating();
 }
-inline const ::std::string& Simulation_Does_Section_Fields::computing_time_maxmum_expression_in_sec() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
-  return *computing_time_maxmum_expression_in_sec_;
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& Simulation_Does_Section_Fields::compute_environment_active_simulating() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Compute_Environment_Active_Simulating)
+  return compute_environment_active_simulating_ != NULL ? *compute_environment_active_simulating_ : *default_instance_->compute_environment_active_simulating_;
 }
-inline void Simulation_Does_Section_Fields::set_computing_time_maxmum_expression_in_sec(const ::std::string& value) {
-  set_has_computing_time_maxmum_expression_in_sec();
-  if (computing_time_maxmum_expression_in_sec_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    computing_time_maxmum_expression_in_sec_ = new ::std::string;
-  }
-  computing_time_maxmum_expression_in_sec_->assign(value);
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Simulation_Does_Section_Fields::mutable_compute_environment_active_simulating() {
+  set_has_compute_environment_active_simulating();
+  if (compute_environment_active_simulating_ == NULL) compute_environment_active_simulating_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Environment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Compute_Environment_Active_Simulating)
+  return compute_environment_active_simulating_;
 }
-inline void Simulation_Does_Section_Fields::set_computing_time_maxmum_expression_in_sec(const char* value) {
-  set_has_computing_time_maxmum_expression_in_sec();
-  if (computing_time_maxmum_expression_in_sec_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    computing_time_maxmum_expression_in_sec_ = new ::std::string;
-  }
-  computing_time_maxmum_expression_in_sec_->assign(value);
-  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Simulation_Does_Section_Fields::release_compute_environment_active_simulating() {
+  clear_has_compute_environment_active_simulating();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* temp = compute_environment_active_simulating_;
+  compute_environment_active_simulating_ = NULL;
+  return temp;
 }
-inline void Simulation_Does_Section_Fields::set_computing_time_maxmum_expression_in_sec(const char* value, size_t size) {
-  set_has_computing_time_maxmum_expression_in_sec();
-  if (computing_time_maxmum_expression_in_sec_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    computing_time_maxmum_expression_in_sec_ = new ::std::string;
-  }
-  computing_time_maxmum_expression_in_sec_->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
-}
-inline ::std::string* Simulation_Does_Section_Fields::mutable_computing_time_maxmum_expression_in_sec() {
-  set_has_computing_time_maxmum_expression_in_sec();
-  if (computing_time_maxmum_expression_in_sec_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    computing_time_maxmum_expression_in_sec_ = new ::std::string;
-  }
-  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
-  return computing_time_maxmum_expression_in_sec_;
-}
-inline ::std::string* Simulation_Does_Section_Fields::release_computing_time_maxmum_expression_in_sec() {
-  clear_has_computing_time_maxmum_expression_in_sec();
-  if (computing_time_maxmum_expression_in_sec_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    return NULL;
+inline void Simulation_Does_Section_Fields::set_allocated_compute_environment_active_simulating(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_simulating) {
+  delete compute_environment_active_simulating_;
+  compute_environment_active_simulating_ = compute_environment_active_simulating;
+  if (compute_environment_active_simulating) {
+    set_has_compute_environment_active_simulating();
   } else {
-    ::std::string* temp = computing_time_maxmum_expression_in_sec_;
-    computing_time_maxmum_expression_in_sec_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-    return temp;
+    clear_has_compute_environment_active_simulating();
   }
-}
-inline void Simulation_Does_Section_Fields::set_allocated_computing_time_maxmum_expression_in_sec(::std::string* computing_time_maxmum_expression_in_sec) {
-  if (computing_time_maxmum_expression_in_sec_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete computing_time_maxmum_expression_in_sec_;
-  }
-  if (computing_time_maxmum_expression_in_sec) {
-    set_has_computing_time_maxmum_expression_in_sec();
-    computing_time_maxmum_expression_in_sec_ = computing_time_maxmum_expression_in_sec;
-  } else {
-    clear_has_computing_time_maxmum_expression_in_sec();
-    computing_time_maxmum_expression_in_sec_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  }
-  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_Expression_in_Sec)
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Compute_Environment_Active_Simulating)
 }
 
-// optional double Computing_Time_Maxmum_in_Sec = 12;
-inline bool Simulation_Does_Section_Fields::has_computing_time_maxmum_in_sec() const {
+// optional int64 DebugVerbosity_Current = 50 [default = 1000];
+inline bool Simulation_Does_Section_Fields::has_debugverbosity_current() const {
   return (_has_bits_[0] & 0x00000800u) != 0;
 }
-inline void Simulation_Does_Section_Fields::set_has_computing_time_maxmum_in_sec() {
+inline void Simulation_Does_Section_Fields::set_has_debugverbosity_current() {
   _has_bits_[0] |= 0x00000800u;
 }
-inline void Simulation_Does_Section_Fields::clear_has_computing_time_maxmum_in_sec() {
+inline void Simulation_Does_Section_Fields::clear_has_debugverbosity_current() {
   _has_bits_[0] &= ~0x00000800u;
 }
-inline void Simulation_Does_Section_Fields::clear_computing_time_maxmum_in_sec() {
-  computing_time_maxmum_in_sec_ = 0;
-  clear_has_computing_time_maxmum_in_sec();
+inline void Simulation_Does_Section_Fields::clear_debugverbosity_current() {
+  debugverbosity_current_ = GOOGLE_LONGLONG(1000);
+  clear_has_debugverbosity_current();
 }
-inline double Simulation_Does_Section_Fields::computing_time_maxmum_in_sec() const {
-  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_in_Sec)
-  return computing_time_maxmum_in_sec_;
+inline ::google::protobuf::int64 Simulation_Does_Section_Fields::debugverbosity_current() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.DebugVerbosity_Current)
+  return debugverbosity_current_;
 }
-inline void Simulation_Does_Section_Fields::set_computing_time_maxmum_in_sec(double value) {
-  set_has_computing_time_maxmum_in_sec();
-  computing_time_maxmum_in_sec_ = value;
-  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.Computing_Time_Maxmum_in_Sec)
+inline void Simulation_Does_Section_Fields::set_debugverbosity_current(::google::protobuf::int64 value) {
+  set_has_debugverbosity_current();
+  debugverbosity_current_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Simulation_Does_Section_Fields.DebugVerbosity_Current)
 }
 
 // -------------------------------------------------------------------
@@ -15365,6 +14489,862 @@ inline void Field_Simulation_Details_SSA_SDM::set_allocated_accuracy(::Evolvix::
     clear_has_accuracy();
   }
   // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Field_Simulation_Details_SSA_SDM.Accuracy)
+}
+
+// -------------------------------------------------------------------
+
+// Compute_Environment
+
+// optional string Type_Name = 1;
+inline bool Compute_Environment::has_type_name() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Compute_Environment::set_has_type_name() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Compute_Environment::clear_has_type_name() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Compute_Environment::clear_type_name() {
+  if (type_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    type_name_->clear();
+  }
+  clear_has_type_name();
+}
+inline const ::std::string& Compute_Environment::type_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+  return *type_name_;
+}
+inline void Compute_Environment::set_type_name(const ::std::string& value) {
+  set_has_type_name();
+  if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    type_name_ = new ::std::string;
+  }
+  type_name_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+}
+inline void Compute_Environment::set_type_name(const char* value) {
+  set_has_type_name();
+  if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    type_name_ = new ::std::string;
+  }
+  type_name_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+}
+inline void Compute_Environment::set_type_name(const char* value, size_t size) {
+  set_has_type_name();
+  if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    type_name_ = new ::std::string;
+  }
+  type_name_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+}
+inline ::std::string* Compute_Environment::mutable_type_name() {
+  set_has_type_name();
+  if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    type_name_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+  return type_name_;
+}
+inline ::std::string* Compute_Environment::release_type_name() {
+  clear_has_type_name();
+  if (type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = type_name_;
+    type_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void Compute_Environment::set_allocated_type_name(::std::string* type_name) {
+  if (type_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete type_name_;
+  }
+  if (type_name) {
+    set_has_type_name();
+    type_name_ = type_name;
+  } else {
+    clear_has_type_name();
+    type_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Type_Name)
+}
+
+// optional string Item_Name = 2;
+inline bool Compute_Environment::has_item_name() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void Compute_Environment::set_has_item_name() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void Compute_Environment::clear_has_item_name() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void Compute_Environment::clear_item_name() {
+  if (item_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    item_name_->clear();
+  }
+  clear_has_item_name();
+}
+inline const ::std::string& Compute_Environment::item_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+  return *item_name_;
+}
+inline void Compute_Environment::set_item_name(const ::std::string& value) {
+  set_has_item_name();
+  if (item_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    item_name_ = new ::std::string;
+  }
+  item_name_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+}
+inline void Compute_Environment::set_item_name(const char* value) {
+  set_has_item_name();
+  if (item_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    item_name_ = new ::std::string;
+  }
+  item_name_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+}
+inline void Compute_Environment::set_item_name(const char* value, size_t size) {
+  set_has_item_name();
+  if (item_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    item_name_ = new ::std::string;
+  }
+  item_name_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+}
+inline ::std::string* Compute_Environment::mutable_item_name() {
+  set_has_item_name();
+  if (item_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    item_name_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+  return item_name_;
+}
+inline ::std::string* Compute_Environment::release_item_name() {
+  clear_has_item_name();
+  if (item_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = item_name_;
+    item_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void Compute_Environment::set_allocated_item_name(::std::string* item_name) {
+  if (item_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete item_name_;
+  }
+  if (item_name) {
+    set_has_item_name();
+    item_name_ = item_name;
+  } else {
+    clear_has_item_name();
+    item_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Item_Name)
+}
+
+// optional string WorkUnit_Type_Name = 6;
+inline bool Compute_Environment::has_workunit_type_name() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Compute_Environment::set_has_workunit_type_name() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Compute_Environment::clear_has_workunit_type_name() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void Compute_Environment::clear_workunit_type_name() {
+  if (workunit_type_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    workunit_type_name_->clear();
+  }
+  clear_has_workunit_type_name();
+}
+inline const ::std::string& Compute_Environment::workunit_type_name() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+  return *workunit_type_name_;
+}
+inline void Compute_Environment::set_workunit_type_name(const ::std::string& value) {
+  set_has_workunit_type_name();
+  if (workunit_type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    workunit_type_name_ = new ::std::string;
+  }
+  workunit_type_name_->assign(value);
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+}
+inline void Compute_Environment::set_workunit_type_name(const char* value) {
+  set_has_workunit_type_name();
+  if (workunit_type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    workunit_type_name_ = new ::std::string;
+  }
+  workunit_type_name_->assign(value);
+  // @@protoc_insertion_point(field_set_char:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+}
+inline void Compute_Environment::set_workunit_type_name(const char* value, size_t size) {
+  set_has_workunit_type_name();
+  if (workunit_type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    workunit_type_name_ = new ::std::string;
+  }
+  workunit_type_name_->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+}
+inline ::std::string* Compute_Environment::mutable_workunit_type_name() {
+  set_has_workunit_type_name();
+  if (workunit_type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    workunit_type_name_ = new ::std::string;
+  }
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+  return workunit_type_name_;
+}
+inline ::std::string* Compute_Environment::release_workunit_type_name() {
+  clear_has_workunit_type_name();
+  if (workunit_type_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    return NULL;
+  } else {
+    ::std::string* temp = workunit_type_name_;
+    workunit_type_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+    return temp;
+  }
+}
+inline void Compute_Environment::set_allocated_workunit_type_name(::std::string* workunit_type_name) {
+  if (workunit_type_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete workunit_type_name_;
+  }
+  if (workunit_type_name) {
+    set_has_workunit_type_name();
+    workunit_type_name_ = workunit_type_name;
+  } else {
+    clear_has_workunit_type_name();
+    workunit_type_name_ = const_cast< ::std::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.WorkUnit_Type_Name)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Limit_Enforceable = 3;
+inline bool Compute_Environment::has_limit_enforceable() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Compute_Environment::set_has_limit_enforceable() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Compute_Environment::clear_has_limit_enforceable() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Compute_Environment::clear_limit_enforceable() {
+  if (limit_enforceable_ != NULL) limit_enforceable_->::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type::Clear();
+  clear_has_limit_enforceable();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& Compute_Environment::limit_enforceable() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Limit_Enforceable)
+  return limit_enforceable_ != NULL ? *limit_enforceable_ : *default_instance_->limit_enforceable_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::mutable_limit_enforceable() {
+  set_has_limit_enforceable();
+  if (limit_enforceable_ == NULL) limit_enforceable_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Limit_Enforceable)
+  return limit_enforceable_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::release_limit_enforceable() {
+  clear_has_limit_enforceable();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* temp = limit_enforceable_;
+  limit_enforceable_ = NULL;
+  return temp;
+}
+inline void Compute_Environment::set_allocated_limit_enforceable(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* limit_enforceable) {
+  delete limit_enforceable_;
+  limit_enforceable_ = limit_enforceable;
+  if (limit_enforceable) {
+    set_has_limit_enforceable();
+  } else {
+    clear_has_limit_enforceable();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Limit_Enforceable)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Resources_Used = 4;
+inline bool Compute_Environment::has_resources_used() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void Compute_Environment::set_has_resources_used() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void Compute_Environment::clear_has_resources_used() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void Compute_Environment::clear_resources_used() {
+  if (resources_used_ != NULL) resources_used_->::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type::Clear();
+  clear_has_resources_used();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& Compute_Environment::resources_used() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Used)
+  return resources_used_ != NULL ? *resources_used_ : *default_instance_->resources_used_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::mutable_resources_used() {
+  set_has_resources_used();
+  if (resources_used_ == NULL) resources_used_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Used)
+  return resources_used_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::release_resources_used() {
+  clear_has_resources_used();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* temp = resources_used_;
+  resources_used_ = NULL;
+  return temp;
+}
+inline void Compute_Environment::set_allocated_resources_used(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_used) {
+  delete resources_used_;
+  resources_used_ = resources_used;
+  if (resources_used) {
+    set_has_resources_used();
+  } else {
+    clear_has_resources_used();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Used)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type Resources_Have = 5;
+inline bool Compute_Environment::has_resources_have() const {
+  return (_has_bits_[0] & 0x00000020u) != 0;
+}
+inline void Compute_Environment::set_has_resources_have() {
+  _has_bits_[0] |= 0x00000020u;
+}
+inline void Compute_Environment::clear_has_resources_have() {
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline void Compute_Environment::clear_resources_have() {
+  if (resources_have_ != NULL) resources_have_->::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type::Clear();
+  clear_has_resources_have();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type& Compute_Environment::resources_have() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Have)
+  return resources_have_ != NULL ? *resources_have_ : *default_instance_->resources_have_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::mutable_resources_have() {
+  set_has_resources_have();
+  if (resources_have_ == NULL) resources_have_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Have)
+  return resources_have_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* Compute_Environment::release_resources_have() {
+  clear_has_resources_have();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* temp = resources_have_;
+  resources_have_ = NULL;
+  return temp;
+}
+inline void Compute_Environment::set_allocated_resources_have(::Evolvix::Internal_Rep::Protobuf::Limit_Compute_Type* resources_have) {
+  delete resources_have_;
+  resources_have_ = resources_have;
+  if (resources_have) {
+    set_has_resources_have();
+  } else {
+    clear_has_resources_have();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Environment.Resources_Have)
+}
+
+// -------------------------------------------------------------------
+
+// Limit_Compute_Type
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type CPUtime_SumSec = 1;
+inline bool Limit_Compute_Type::has_cputime_sumsec() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Limit_Compute_Type::set_has_cputime_sumsec() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Limit_Compute_Type::clear_has_cputime_sumsec() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Limit_Compute_Type::clear_cputime_sumsec() {
+  if (cputime_sumsec_ != NULL) cputime_sumsec_->::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type::Clear();
+  clear_has_cputime_sumsec();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& Limit_Compute_Type::cputime_sumsec() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.CPUtime_SumSec)
+  return cputime_sumsec_ != NULL ? *cputime_sumsec_ : *default_instance_->cputime_sumsec_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::mutable_cputime_sumsec() {
+  set_has_cputime_sumsec();
+  if (cputime_sumsec_ == NULL) cputime_sumsec_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.CPUtime_SumSec)
+  return cputime_sumsec_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::release_cputime_sumsec() {
+  clear_has_cputime_sumsec();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* temp = cputime_sumsec_;
+  cputime_sumsec_ = NULL;
+  return temp;
+}
+inline void Limit_Compute_Type::set_allocated_cputime_sumsec(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* cputime_sumsec) {
+  delete cputime_sumsec_;
+  cputime_sumsec_ = cputime_sumsec;
+  if (cputime_sumsec) {
+    set_has_cputime_sumsec();
+  } else {
+    clear_has_cputime_sumsec();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.CPUtime_SumSec)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type MemoryPeak_Bytes = 2;
+inline bool Limit_Compute_Type::has_memorypeak_bytes() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void Limit_Compute_Type::set_has_memorypeak_bytes() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void Limit_Compute_Type::clear_has_memorypeak_bytes() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void Limit_Compute_Type::clear_memorypeak_bytes() {
+  if (memorypeak_bytes_ != NULL) memorypeak_bytes_->::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type::Clear();
+  clear_has_memorypeak_bytes();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& Limit_Compute_Type::memorypeak_bytes() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.MemoryPeak_Bytes)
+  return memorypeak_bytes_ != NULL ? *memorypeak_bytes_ : *default_instance_->memorypeak_bytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::mutable_memorypeak_bytes() {
+  set_has_memorypeak_bytes();
+  if (memorypeak_bytes_ == NULL) memorypeak_bytes_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.MemoryPeak_Bytes)
+  return memorypeak_bytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::release_memorypeak_bytes() {
+  clear_has_memorypeak_bytes();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* temp = memorypeak_bytes_;
+  memorypeak_bytes_ = NULL;
+  return temp;
+}
+inline void Limit_Compute_Type::set_allocated_memorypeak_bytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* memorypeak_bytes) {
+  delete memorypeak_bytes_;
+  memorypeak_bytes_ = memorypeak_bytes;
+  if (memorypeak_bytes) {
+    set_has_memorypeak_bytes();
+  } else {
+    clear_has_memorypeak_bytes();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.MemoryPeak_Bytes)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type StorageKeep_Bytes = 3;
+inline bool Limit_Compute_Type::has_storagekeep_bytes() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Limit_Compute_Type::set_has_storagekeep_bytes() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Limit_Compute_Type::clear_has_storagekeep_bytes() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void Limit_Compute_Type::clear_storagekeep_bytes() {
+  if (storagekeep_bytes_ != NULL) storagekeep_bytes_->::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type::Clear();
+  clear_has_storagekeep_bytes();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& Limit_Compute_Type::storagekeep_bytes() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.StorageKeep_Bytes)
+  return storagekeep_bytes_ != NULL ? *storagekeep_bytes_ : *default_instance_->storagekeep_bytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::mutable_storagekeep_bytes() {
+  set_has_storagekeep_bytes();
+  if (storagekeep_bytes_ == NULL) storagekeep_bytes_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.StorageKeep_Bytes)
+  return storagekeep_bytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::release_storagekeep_bytes() {
+  clear_has_storagekeep_bytes();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* temp = storagekeep_bytes_;
+  storagekeep_bytes_ = NULL;
+  return temp;
+}
+inline void Limit_Compute_Type::set_allocated_storagekeep_bytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* storagekeep_bytes) {
+  delete storagekeep_bytes_;
+  storagekeep_bytes_ = storagekeep_bytes;
+  if (storagekeep_bytes) {
+    set_has_storagekeep_bytes();
+  } else {
+    clear_has_storagekeep_bytes();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.StorageKeep_Bytes)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type Transfer_SumBytes = 4;
+inline bool Limit_Compute_Type::has_transfer_sumbytes() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Limit_Compute_Type::set_has_transfer_sumbytes() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Limit_Compute_Type::clear_has_transfer_sumbytes() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Limit_Compute_Type::clear_transfer_sumbytes() {
+  if (transfer_sumbytes_ != NULL) transfer_sumbytes_->::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type::Clear();
+  clear_has_transfer_sumbytes();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& Limit_Compute_Type::transfer_sumbytes() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.Transfer_SumBytes)
+  return transfer_sumbytes_ != NULL ? *transfer_sumbytes_ : *default_instance_->transfer_sumbytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::mutable_transfer_sumbytes() {
+  set_has_transfer_sumbytes();
+  if (transfer_sumbytes_ == NULL) transfer_sumbytes_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.Transfer_SumBytes)
+  return transfer_sumbytes_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::release_transfer_sumbytes() {
+  clear_has_transfer_sumbytes();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* temp = transfer_sumbytes_;
+  transfer_sumbytes_ = NULL;
+  return temp;
+}
+inline void Limit_Compute_Type::set_allocated_transfer_sumbytes(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* transfer_sumbytes) {
+  delete transfer_sumbytes_;
+  transfer_sumbytes_ = transfer_sumbytes;
+  if (transfer_sumbytes) {
+    set_has_transfer_sumbytes();
+  } else {
+    clear_has_transfer_sumbytes();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.Transfer_SumBytes)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type TrafficPeak_BytePerSec = 5;
+inline bool Limit_Compute_Type::has_trafficpeak_bytepersec() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void Limit_Compute_Type::set_has_trafficpeak_bytepersec() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void Limit_Compute_Type::clear_has_trafficpeak_bytepersec() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void Limit_Compute_Type::clear_trafficpeak_bytepersec() {
+  if (trafficpeak_bytepersec_ != NULL) trafficpeak_bytepersec_->::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type::Clear();
+  clear_has_trafficpeak_bytepersec();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type& Limit_Compute_Type::trafficpeak_bytepersec() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.TrafficPeak_BytePerSec)
+  return trafficpeak_bytepersec_ != NULL ? *trafficpeak_bytepersec_ : *default_instance_->trafficpeak_bytepersec_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::mutable_trafficpeak_bytepersec() {
+  set_has_trafficpeak_bytepersec();
+  if (trafficpeak_bytepersec_ == NULL) trafficpeak_bytepersec_ = new ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.TrafficPeak_BytePerSec)
+  return trafficpeak_bytepersec_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* Limit_Compute_Type::release_trafficpeak_bytepersec() {
+  clear_has_trafficpeak_bytepersec();
+  ::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* temp = trafficpeak_bytepersec_;
+  trafficpeak_bytepersec_ = NULL;
+  return temp;
+}
+inline void Limit_Compute_Type::set_allocated_trafficpeak_bytepersec(::Evolvix::Internal_Rep::Protobuf::Limit_Enforceable_Type* trafficpeak_bytepersec) {
+  delete trafficpeak_bytepersec_;
+  trafficpeak_bytepersec_ = trafficpeak_bytepersec;
+  if (trafficpeak_bytepersec) {
+    set_has_trafficpeak_bytepersec();
+  } else {
+    clear_has_trafficpeak_bytepersec();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Limit_Compute_Type.TrafficPeak_BytePerSec)
+}
+
+// -------------------------------------------------------------------
+
+// Limit_Enforceable_Type
+
+// optional double MaxHard = 1;
+inline bool Limit_Enforceable_Type::has_maxhard() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Limit_Enforceable_Type::set_has_maxhard() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Limit_Enforceable_Type::clear_has_maxhard() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Limit_Enforceable_Type::clear_maxhard() {
+  maxhard_ = 0;
+  clear_has_maxhard();
+}
+inline double Limit_Enforceable_Type::maxhard() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MaxHard)
+  return maxhard_;
+}
+inline void Limit_Enforceable_Type::set_maxhard(double value) {
+  set_has_maxhard();
+  maxhard_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MaxHard)
+}
+
+// optional double MaxSoft = 2;
+inline bool Limit_Enforceable_Type::has_maxsoft() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void Limit_Enforceable_Type::set_has_maxsoft() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void Limit_Enforceable_Type::clear_has_maxsoft() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void Limit_Enforceable_Type::clear_maxsoft() {
+  maxsoft_ = 0;
+  clear_has_maxsoft();
+}
+inline double Limit_Enforceable_Type::maxsoft() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MaxSoft)
+  return maxsoft_;
+}
+inline void Limit_Enforceable_Type::set_maxsoft(double value) {
+  set_has_maxsoft();
+  maxsoft_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MaxSoft)
+}
+
+// optional double Ideal = 3;
+inline bool Limit_Enforceable_Type::has_ideal() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Limit_Enforceable_Type::set_has_ideal() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Limit_Enforceable_Type::clear_has_ideal() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void Limit_Enforceable_Type::clear_ideal() {
+  ideal_ = 0;
+  clear_has_ideal();
+}
+inline double Limit_Enforceable_Type::ideal() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.Ideal)
+  return ideal_;
+}
+inline void Limit_Enforceable_Type::set_ideal(double value) {
+  set_has_ideal();
+  ideal_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.Ideal)
+}
+
+// optional double MinSoft = 4;
+inline bool Limit_Enforceable_Type::has_minsoft() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Limit_Enforceable_Type::set_has_minsoft() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Limit_Enforceable_Type::clear_has_minsoft() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Limit_Enforceable_Type::clear_minsoft() {
+  minsoft_ = 0;
+  clear_has_minsoft();
+}
+inline double Limit_Enforceable_Type::minsoft() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MinSoft)
+  return minsoft_;
+}
+inline void Limit_Enforceable_Type::set_minsoft(double value) {
+  set_has_minsoft();
+  minsoft_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MinSoft)
+}
+
+// optional double MinHard = 5;
+inline bool Limit_Enforceable_Type::has_minhard() const {
+  return (_has_bits_[0] & 0x00000010u) != 0;
+}
+inline void Limit_Enforceable_Type::set_has_minhard() {
+  _has_bits_[0] |= 0x00000010u;
+}
+inline void Limit_Enforceable_Type::clear_has_minhard() {
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline void Limit_Enforceable_Type::clear_minhard() {
+  minhard_ = 0;
+  clear_has_minhard();
+}
+inline double Limit_Enforceable_Type::minhard() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MinHard)
+  return minhard_;
+}
+inline void Limit_Enforceable_Type::set_minhard(double value) {
+  set_has_minhard();
+  minhard_ = value;
+  // @@protoc_insertion_point(field_set:Evolvix.Internal_Rep.Protobuf.Limit_Enforceable_Type.MinHard)
+}
+
+// -------------------------------------------------------------------
+
+// Compute_Resource_Manager_Type
+
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Compute_Environment_Active_Scheduling = 1;
+inline bool Compute_Resource_Manager_Type::has_compute_environment_active_scheduling() const {
+  return (_has_bits_[0] & 0x00000001u) != 0;
+}
+inline void Compute_Resource_Manager_Type::set_has_compute_environment_active_scheduling() {
+  _has_bits_[0] |= 0x00000001u;
+}
+inline void Compute_Resource_Manager_Type::clear_has_compute_environment_active_scheduling() {
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline void Compute_Resource_Manager_Type::clear_compute_environment_active_scheduling() {
+  if (compute_environment_active_scheduling_ != NULL) compute_environment_active_scheduling_->::Evolvix::Internal_Rep::Protobuf::Compute_Environment::Clear();
+  clear_has_compute_environment_active_scheduling();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& Compute_Resource_Manager_Type::compute_environment_active_scheduling() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Compute_Environment_Active_Scheduling)
+  return compute_environment_active_scheduling_ != NULL ? *compute_environment_active_scheduling_ : *default_instance_->compute_environment_active_scheduling_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::mutable_compute_environment_active_scheduling() {
+  set_has_compute_environment_active_scheduling();
+  if (compute_environment_active_scheduling_ == NULL) compute_environment_active_scheduling_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Environment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Compute_Environment_Active_Scheduling)
+  return compute_environment_active_scheduling_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::release_compute_environment_active_scheduling() {
+  clear_has_compute_environment_active_scheduling();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* temp = compute_environment_active_scheduling_;
+  compute_environment_active_scheduling_ = NULL;
+  return temp;
+}
+inline void Compute_Resource_Manager_Type::set_allocated_compute_environment_active_scheduling(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* compute_environment_active_scheduling) {
+  delete compute_environment_active_scheduling_;
+  compute_environment_active_scheduling_ = compute_environment_active_scheduling;
+  if (compute_environment_active_scheduling) {
+    set_has_compute_environment_active_scheduling();
+  } else {
+    clear_has_compute_environment_active_scheduling();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Compute_Environment_Active_Scheduling)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment Watch_LiveRuns = 2;
+inline bool Compute_Resource_Manager_Type::has_watch_liveruns() const {
+  return (_has_bits_[0] & 0x00000002u) != 0;
+}
+inline void Compute_Resource_Manager_Type::set_has_watch_liveruns() {
+  _has_bits_[0] |= 0x00000002u;
+}
+inline void Compute_Resource_Manager_Type::clear_has_watch_liveruns() {
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline void Compute_Resource_Manager_Type::clear_watch_liveruns() {
+  if (watch_liveruns_ != NULL) watch_liveruns_->::Evolvix::Internal_Rep::Protobuf::Compute_Environment::Clear();
+  clear_has_watch_liveruns();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& Compute_Resource_Manager_Type::watch_liveruns() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Watch_LiveRuns)
+  return watch_liveruns_ != NULL ? *watch_liveruns_ : *default_instance_->watch_liveruns_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::mutable_watch_liveruns() {
+  set_has_watch_liveruns();
+  if (watch_liveruns_ == NULL) watch_liveruns_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Environment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Watch_LiveRuns)
+  return watch_liveruns_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::release_watch_liveruns() {
+  clear_has_watch_liveruns();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* temp = watch_liveruns_;
+  watch_liveruns_ = NULL;
+  return temp;
+}
+inline void Compute_Resource_Manager_Type::set_allocated_watch_liveruns(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* watch_liveruns) {
+  delete watch_liveruns_;
+  watch_liveruns_ = watch_liveruns;
+  if (watch_liveruns) {
+    set_has_watch_liveruns();
+  } else {
+    clear_has_watch_liveruns();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.Watch_LiveRuns)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment BatchRuns_MyComputer = 3;
+inline bool Compute_Resource_Manager_Type::has_batchruns_mycomputer() const {
+  return (_has_bits_[0] & 0x00000004u) != 0;
+}
+inline void Compute_Resource_Manager_Type::set_has_batchruns_mycomputer() {
+  _has_bits_[0] |= 0x00000004u;
+}
+inline void Compute_Resource_Manager_Type::clear_has_batchruns_mycomputer() {
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline void Compute_Resource_Manager_Type::clear_batchruns_mycomputer() {
+  if (batchruns_mycomputer_ != NULL) batchruns_mycomputer_->::Evolvix::Internal_Rep::Protobuf::Compute_Environment::Clear();
+  clear_has_batchruns_mycomputer();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& Compute_Resource_Manager_Type::batchruns_mycomputer() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_MyComputer)
+  return batchruns_mycomputer_ != NULL ? *batchruns_mycomputer_ : *default_instance_->batchruns_mycomputer_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::mutable_batchruns_mycomputer() {
+  set_has_batchruns_mycomputer();
+  if (batchruns_mycomputer_ == NULL) batchruns_mycomputer_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Environment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_MyComputer)
+  return batchruns_mycomputer_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::release_batchruns_mycomputer() {
+  clear_has_batchruns_mycomputer();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* temp = batchruns_mycomputer_;
+  batchruns_mycomputer_ = NULL;
+  return temp;
+}
+inline void Compute_Resource_Manager_Type::set_allocated_batchruns_mycomputer(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_mycomputer) {
+  delete batchruns_mycomputer_;
+  batchruns_mycomputer_ = batchruns_mycomputer;
+  if (batchruns_mycomputer) {
+    set_has_batchruns_mycomputer();
+  } else {
+    clear_has_batchruns_mycomputer();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_MyComputer)
+}
+
+// optional .Evolvix.Internal_Rep.Protobuf.Compute_Environment BatchRuns_CloudServer = 4;
+inline bool Compute_Resource_Manager_Type::has_batchruns_cloudserver() const {
+  return (_has_bits_[0] & 0x00000008u) != 0;
+}
+inline void Compute_Resource_Manager_Type::set_has_batchruns_cloudserver() {
+  _has_bits_[0] |= 0x00000008u;
+}
+inline void Compute_Resource_Manager_Type::clear_has_batchruns_cloudserver() {
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline void Compute_Resource_Manager_Type::clear_batchruns_cloudserver() {
+  if (batchruns_cloudserver_ != NULL) batchruns_cloudserver_->::Evolvix::Internal_Rep::Protobuf::Compute_Environment::Clear();
+  clear_has_batchruns_cloudserver();
+}
+inline const ::Evolvix::Internal_Rep::Protobuf::Compute_Environment& Compute_Resource_Manager_Type::batchruns_cloudserver() const {
+  // @@protoc_insertion_point(field_get:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_CloudServer)
+  return batchruns_cloudserver_ != NULL ? *batchruns_cloudserver_ : *default_instance_->batchruns_cloudserver_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::mutable_batchruns_cloudserver() {
+  set_has_batchruns_cloudserver();
+  if (batchruns_cloudserver_ == NULL) batchruns_cloudserver_ = new ::Evolvix::Internal_Rep::Protobuf::Compute_Environment;
+  // @@protoc_insertion_point(field_mutable:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_CloudServer)
+  return batchruns_cloudserver_;
+}
+inline ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* Compute_Resource_Manager_Type::release_batchruns_cloudserver() {
+  clear_has_batchruns_cloudserver();
+  ::Evolvix::Internal_Rep::Protobuf::Compute_Environment* temp = batchruns_cloudserver_;
+  batchruns_cloudserver_ = NULL;
+  return temp;
+}
+inline void Compute_Resource_Manager_Type::set_allocated_batchruns_cloudserver(::Evolvix::Internal_Rep::Protobuf::Compute_Environment* batchruns_cloudserver) {
+  delete batchruns_cloudserver_;
+  batchruns_cloudserver_ = batchruns_cloudserver;
+  if (batchruns_cloudserver) {
+    set_has_batchruns_cloudserver();
+  } else {
+    clear_has_batchruns_cloudserver();
+  }
+  // @@protoc_insertion_point(field_set_allocated:Evolvix.Internal_Rep.Protobuf.Compute_Resource_Manager_Type.BatchRuns_CloudServer)
 }
 
 // -------------------------------------------------------------------
