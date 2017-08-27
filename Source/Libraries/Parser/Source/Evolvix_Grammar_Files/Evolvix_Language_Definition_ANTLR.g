@@ -7,7 +7,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
   		// CommonTree ahead = (CommonTree)input.LT(1);   int line = ahead.getToken().getLine();
   		// int line  = getTreeNodeStream().getTreeAdaptor().getToken( $b_UserName_UIUN.start ).getLine() ;
 				
-				//		std::cout  << "    UserName LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  <<  $IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
+				//		std::cout  << "    UserName LineNumber = "  << $old_IDENTIFIER.line  << "   Position = "  <<  $old_IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
 				//   	Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 
 // How to get the full content of a parsing rule: works using the @after clause... (but theire can be weird interactions: crashs if this is called by a rule and the rule containing the rule...
@@ -27,7 +27,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
 
  
 // TODO: Produce an error message whenever users choose an identifier that is actually a keyword.... (else the parser will complain and it looks like as if out of nowhere...)
-
+ 
 options
 {
     language = Cpp  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
@@ -53,8 +53,8 @@ tokens
 //    DIV 				= '/' ;
 //    DOT 				= '.'; 
 
-    S_Bracket_Round_Open 	= '(' ;
-    S_Bracket_Round_Close = ')' ;
+ //   S_Bracket_Round_Open 	= '(' ;
+ //   S_Bracket_Round_Close = ')' ;
     
 //    SQUARE_BRACKET_OPEN = '[' ;
 //    SQUARE_BRACKET_CLOSE = ']' ;
@@ -65,7 +65,7 @@ tokens
 //    GREATER_THAN 		= '>' ;
 //    LESS_THAN 		= '<' ;
 
-    S_Equal 		= '=' ;
+  //  S_Equal 		= '=' ; 
     
     // Keywords for Categories (KC_...)
 	KC_Quest			='Quest' ;
@@ -803,7 +803,7 @@ c_Quest_Statement
 		
 		
 		
-		 S_Bracket_Round_Open   ws*
+		 PUNCT_BRACKET_ROUND_OPENING   ws*
 		
 		
  			{     
@@ -820,7 +820,7 @@ c_Quest_Statement
 		d_InfoBlock    // the following somehow makes ANTLR C++ crash badly...  {  std::cout << "    InfoBlock = "  <<$d_InfoBlock.text  << std::endl; }
 		
 		ws*
-    	S_Bracket_Round_Close
+    	PUNCT_BRACKET_ROUND_CLOSING
 		ws*
 	
 	;	
@@ -915,11 +915,11 @@ c_Action_Statement
 			// TODO: The following code will need a lot of left-factoring....
 			
 			// Does.Transform {...}
-			 KS_Does ws* PUNCTUATION_SYMBOL__DOT ws* KF_Transform ws* S_Bracket_Round_Open ws* i_Action_Does_Transform_Parts  ws* S_Bracket_Round_Close ws*
+			 KS_Does ws* PUNCT_DOT ws* KF_Transform ws* PUNCT_BRACKET_ROUND_OPENING ws* i_Action_Does_Transform_Parts  ws* PUNCT_BRACKET_ROUND_CLOSING ws*
 		) 
 		|
 		(  // Curly bracket notation			
-			 S_Bracket_Round_Open   ws*
+			 PUNCT_BRACKET_ROUND_OPENING   ws*
 			 
 			 (
 				 
@@ -952,7 +952,7 @@ c_Action_Statement
 				
 			) 
 	 
-	    	S_Bracket_Round_Close		ws*
+	    	PUNCT_BRACKET_ROUND_CLOSING		ws*
 	    ) 
 		
 		)
@@ -965,11 +965,11 @@ s_Action_Does_Section   		:	f_Action_Does_Transform_Parts  ; // | f_Fields_Gener
 
 f_Action_Does_Transform_Parts   
 	:	KF_Transform ws*     
-		S_Bracket_Round_Open ws* 
+		PUNCT_BRACKET_ROUND_OPENING ws* 
 
 		i_Action_Does_Transform_Parts
 		
-    	S_Bracket_Round_Close 
+    	PUNCT_BRACKET_ROUND_CLOSING 
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Field_Initialization_enum ) ) {
@@ -1144,18 +1144,18 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws+ )? IDENTIFIER ws*
+		( b_Number_Unsigned   ws+ )? old_IDENTIFIER ws*
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')// ?
 	 		
 	 		
 	 		{  
 	 		   
-	 		   if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		   if ($old_IDENTIFIER.text != "" ) {  // Only overrride the Amount change if the user set something
 	 		
-	 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $IDENTIFIER->getText(); 
+	 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
 	 		
@@ -1271,18 +1271,18 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 		}
 	}
 	:	
-		( '(' ws* '-' b_Number_Unsigned   ws*  IDENTIFIER ws* ')' ws* )
+		( '(' ws* '-' b_Number_Unsigned   ws*  old_IDENTIFIER ws* ')' ws* )
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
 	 		
 	 		
 	 		{  
 	 		
-	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		if ($old_IDENTIFIER.text != "" ) {  // Only overrride the Amount change if the user set something
 	 		
-	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $IDENTIFIER->getText(); 
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
 	 		
@@ -1394,17 +1394,17 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? old_IDENTIFIER ws*
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')') // ?
 					
 					
 	 		{  
-	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		if ($old_IDENTIFIER.text != "" ) {  // Only overrride the Amount change if the user set something
 	 		
-	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $IDENTIFIER->getText(); 
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
@@ -1510,18 +1510,18 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 		}
 	}
 	:	
-		( b_Number_Unsigned   ws* )? IDENTIFIER ws*
+		( b_Number_Unsigned   ws* )? old_IDENTIFIER ws*
 //		('(' ws* 'Role' ws* ':' ws* b_String (ws* ',' ws* i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter)* ws* ')')  ?
 	 		
 	 		
 	 		{  
 	 		
-	 		if ($IDENTIFIER->getText() != "" ) {  // Only overrride the Amount change if the user set something
+	 		if ($old_IDENTIFIER.text != "" ) {  // Only overrride the Amount change if the user set something
 	 		
-	 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $IDENTIFIER->getText(); 
+	 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    IDENTIFIER->getText() =   "  << $IDENTIFIER->getText() << " --LineNumber: " <<$IDENTIFIER->get_line()  << " --PositionInLine: " << $IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
 				}
 	 		}
 	 		
@@ -1629,7 +1629,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter
 			} 
 	;
 
-d_ParameterRoleType_demanded_by_Rate :	IDENTIFIER ;
+d_ParameterRoleType_demanded_by_Rate :	old_IDENTIFIER ;
 d_ParameterValue_given_by_Action :	b_Number_Unsigned ; // b_String ;  /// b_Number_Unsigned
 
  	
@@ -1645,7 +1645,7 @@ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward
 			std::cout << "--- Found beginning of:   i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward \n";
 		}
 	}
-	:	b_String //  // IDENTIFIER
+	:	b_String //  // old_IDENTIFIER
 	 		{   // Do we need this C++ block??
 	 		 	$i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
 				// DEBUG:
@@ -2195,10 +2195,10 @@ eCalc_Difference
 
 eCalc_Quotient
 	:  (  
-		(  	eCalc_Product) ? 
+		(  	 eCalc_Product wsr )
 		// eCalc_ArithmeticExpression_in_Parentheses 
 		
-		( 	'/' wsr
+		( 	 '/' wsr
 			
 			(	(	// eCalc_Product  would be confusing here; thus insert all what a Product could be: 
 			
@@ -2262,7 +2262,7 @@ eCalc_Number 	// Signs and Spaces are processed elsewhere
 	
 eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
 	scope {
-	      	std::string 	FinalString_IDENTIFIER; 
+	      	std::string 	FinalString_old_IDENTIFIER; 
 	      	std::string 	FinalString_eCalc_DotPrefix_Identifier; 
 		long 		LineNumber; 
 		long 		PositionInLine; 
@@ -2270,7 +2270,7 @@ eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
     	}
 	@init
 	{		
-		$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 			= "NothingHere";  // is not anonymous and there is no guarantee what is here is an ID (which implying any existence)
+		$eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 			= "NothingHere";  // is not anonymous and there is no guarantee what is here is an ID (which implying any existence)
 		$eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 	= "NothingHere";  // is not anonymous (which implies existence)
 		$eCalc_DotPrefix_Identifier::LineNumber 	= 0; 
 		$eCalc_DotPrefix_Identifier::PositionInLine 	= 0; 
@@ -2286,12 +2286,12 @@ eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
 	{	// DEBUG:
 		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			//std::cout 	<< "    Complete Content of:   Basic Data for     eCalc_DotPrefix_Identifier at Line "  << $eCalc_DotPrefix_Identifier::LineNumber 
-			//		<< " Position "  << $eCalc_DotPrefix_Identifier::PositionInLine << " ==  "<< $eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER << std::endl;
+			//		<< " Position "  << $eCalc_DotPrefix_Identifier::PositionInLine << " ==  "<< $eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER << std::endl;
 		
 						
-			if ($eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 	== "NothingHere") 
+			if ($eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 	== "NothingHere") 
 			{
-					$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 		= "";
+					$eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 		= "";
 				ELOG( DEBUG_ALL ) 
 					<< "Log Parser DotPrefix_Identifier: TopExit Found:   NothingHere <<<<<";
 					
@@ -2307,20 +2307,20 @@ eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
 		}
 					
 	}	
-	:	( PUNCTUATION_SYMBOL__DOT    IDENTIFIER )
+	:	( PUNCT_DOT    old_IDENTIFIER )
 	{   	
 		$eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 		= $eCalc_DotPrefix_Identifier.text  ; // ->getText()  ; 
-		$eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER 		= $IDENTIFIER->getText()  ; 
-		$eCalc_DotPrefix_Identifier::LineNumber 		= $IDENTIFIER->get_line() ; 
-		$eCalc_DotPrefix_Identifier::PositionInLine 		= $IDENTIFIER->get_charPositionInLine() ; 
+		$eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 		= $old_IDENTIFIER.text  ; 
+		$eCalc_DotPrefix_Identifier::LineNumber 		= $old_IDENTIFIER.line ; 
+		$eCalc_DotPrefix_Identifier::PositionInLine 		= $old_IDENTIFIER->get_charPositionInLine() ; 
 		
 		// DEBUG
 		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(  DebugParser__BasicData_Level_4_enum  ) ) 
 		{   
   			std::cout  
-  			<< "  eCalc_DotPrefix_Identifier  IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl  
-  			<< "  eCalc_DotPrefix_Identifier  IDENTIFIER =   "  
-  			<< $eCalc_DotPrefix_Identifier::FinalString_IDENTIFIER  << std::endl  
+  			<< "  eCalc_DotPrefix_Identifier  old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl  
+  			<< "  eCalc_DotPrefix_Identifier  old_IDENTIFIER =   "  
+  			<< $eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER  << std::endl  
   			<< "  eCalc_DotPrefix_Identifier  FinalString_eCalc_DotPrefix_Identifier =   "  
   			<< $eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier  << std::endl  
   			
@@ -2348,10 +2348,10 @@ eCalc_Sum // AdditionOpResult
 			// |	eCalc_Number
 			// |	eCalc_ArithmeticExpression_in_Parentheses
 			)
-			wsr
+			
 		)
 		(
-			(  '+' wsr  )
+			(  wsr '+' wsr  )
 			
 			(	
 				(	eCalc_Product
@@ -2371,7 +2371,7 @@ eCalc_Sum // AdditionOpResult
 				eParseVar_eCalc_in_AllFiles_CountFragments_of_ArithmeticExpressions_AnyParts + 1; 	// To provide overview of calc expression complexity by counting all fragments in all parsed expressions
 				} 	
 			)	
-			wsr
+			// wsr
 
 		)*
 	{
@@ -2389,10 +2389,10 @@ eCalc_Product
 			|	eCalc_ArithmeticExpression_in_Parentheses  // equivalent to anonymous identifier = anonymous form = function in lambda calculus
 			|	eCalc_Keyword_Function_Call		   // named function
 			)
-			wsr
+			
 		)
 		(
-			(  '*' wsr  )
+			( wsr '*' wsr  )
 			
 			(	(	eCalc_Number				   // equivalent to anonymous content 	 = fill in lambda calculus
 				|	eCalc_DotPrefix_Identifier		   // equivalent to label that could point to content elsewhere = wildcard in lambda calculus	
@@ -2721,55 +2721,57 @@ ws_single
 			// Later: Todo integrate Comments ...
 			// COMMENT_MULTI_LINE_NESTED_Unimportant   
 			// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
-			// COMMENT_SINGLE_LINE 
+			// old_COMMENT_SINGLE_LINE 
 
 	 	(	// should be equivalent to ws
-			( 	LINE_ENDING 
+			( 	old_LINE_ENDING 
 			{
 				// Execute for live visualization of Whitespace positions
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
 					
 					// Remember the last potential whitespace single position, that may not have been parsed	
 					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
-						<< "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for SPACE_TAB and "W" for LINE_ENDING etc.
-						<< "line"    <<  ( 0 + $LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-						<< ", pos"   <<  ( 1 + $LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+						<< "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for old_SPACE_TAB and "W" for old_LINE_ENDING etc.
+						<< "line"    <<  ( 0 + $old_LINE_ENDING.line  ) // ANTLR line 1 = 1st line in TextWrangler too
+						<< ", pos"   <<  ( 1 + $old_LINE_ENDING.pos ) //ANTLR pos0 = 1st char in line
+					//	<< "line"    <<  ( 0 + $old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					//	<< ", pos"   <<  ( 1 + $old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
 						; 
 					// std::cout << "Wle" ; // << std::endl
-					// << " line ending  LineNumber = "  << ( 0 + $LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					// << " line ending  Position = "   <<  ( 1 + $LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-					// << " parsed   ->"  << $LINE_ENDING->getText() << "<-" << std::endl   
+					// << " line ending  LineNumber = "  << ( 0 + $old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $old_LINE_ENDING->getText() << "<-" << std::endl   
 					
 					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
-					 				
+					 	 			
 				}	
 	
 				// to help tell user where spaces are missing:
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-				( 0 + $LINE_ENDING->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				( 0 + $old_LINE_ENDING.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $LINE_ENDING->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+				( 1 + $old_LINE_ENDING.pos ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 					
 			}
 			)
 		| 	
-			(	SPACE_TAB
+			(	old_SPACE_TAB
 			{
 				// Execute for live visualization of Whitespace positions
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
 					
 					// Remember the last potential whitespace single position, that may not have been parsed	
 					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
-						<< "ws-st: "    // Indicate to users that any whitespace was recognized, where "w" stands for SPACE_TAB and "W" for LINE_ENDING etc.
-						<< "line"    <<  ( 0 + $SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-						<< ", pos"   <<  ( 1 + $SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+						<< "ws-st: "    // Indicate to users that any whitespace was recognized, where "w" stands for old_SPACE_TAB and "W" for old_LINE_ENDING etc.
+						<< "line"    <<  ( 0 + $old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+						<< ", pos"   <<  ( 1 + $old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
 						; 
 					// std::cout << "Wst" ; // << std::endl
-					// << " line ending  LineNumber = "  << ( 0 + $SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					// << " line ending  Position = "   <<  ( 1 + $SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-					// << " parsed   ->"  << $SPACE_TAB->getText() << "<-" << std::endl   
+					// << " line ending  LineNumber = "  << ( 0 + $old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $old_SPACE_TAB->getText() << "<-" << std::endl   
 					
 					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
@@ -2778,9 +2780,9 @@ ws_single
 	
 				// to help tell user where spaces are missing:
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-				( 0 + $SPACE_TAB->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				( 0 + $old_SPACE_TAB->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $SPACE_TAB->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+				( 1 + $old_SPACE_TAB->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 			}
 			)
@@ -3081,13 +3083,13 @@ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove
 			if ($c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 	== "NoNameHere") {$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= "";}		
 					
 	}	
-	:	IDENTIFIER
-			{   $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= $IDENTIFIER->getText()  ; 
-				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 		= $IDENTIFIER->get_line() ; 
-				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
+	:	old_IDENTIFIER
+			{   $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= $old_IDENTIFIER.text  ; 
+				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 		= $old_IDENTIFIER.line ; 
+				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 	= $old_IDENTIFIER->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  			std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+			  			std::cout  << "    old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl   ; 
 					}
 			}	
 	
@@ -3164,7 +3166,7 @@ c_Rate_Statement
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		 S_Bracket_Round_Open   ws*
+		 PUNCT_BRACKET_ROUND_OPENING   ws*
  			{   // 	$ c_Rate_Statement::UserIndex = $ b_UserIndex.text; 
 				//	$ c_Rate_Statement::UserName = $ b_UserName.text; 
 					// DEBUG: 
@@ -3183,7 +3185,7 @@ c_Rate_Statement
 		) // end of sections
 		
  
-    	S_Bracket_Round_Close
+    	PUNCT_BRACKET_ROUND_CLOSING
 		ws*
 	
 	;	
@@ -3207,14 +3209,14 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
 	 
 	}
 	:	'Compute' ws+ 'Rate' ws+ 'assuming' ws+ 'exponential' ws+ 'waiting' ws+ 'times' ws+ 'between' ws+  'occurrences' ws+ 
-		S_Bracket_Round_Open ws* 
+		PUNCT_BRACKET_ROUND_OPENING ws* 
 
 		(		( d_Rate_Does_Compute_Exponential_Parameter_Input ws*)
 			|	( d_Rate_Does_Compute_Exponential_Parameter_Output ws*)
 			|	( d_Rate_Does_Compute_Exponential_Computation ws*)
 		)*
 		
-    	S_Bracket_Round_Close
+    	PUNCT_BRACKET_ROUND_CLOSING
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
         if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
@@ -3310,9 +3312,9 @@ d_Rate_Does_Compute_Exponential_Computation
 	;
 	
 	
-b_Parameter_Type  			:	IDENTIFIER		;
-b_Parameter_Name_Short  		:	IDENTIFIER		;
-b_Parameter_Name_Speaking  		:	IDENTIFIER		;
+b_Parameter_Type  			:	old_IDENTIFIER		;
+b_Parameter_Name_Short  		:	old_IDENTIFIER		;
+b_Parameter_Name_Speaking  		:	old_IDENTIFIER		;
 b_Equation  				:	b_String		;
 	
 
@@ -3414,7 +3416,7 @@ b_Equation  				:	b_String		;
 		)  	 // End of reading in UserIndex and UserName 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		S_Bracket_Round_Open   ws*
+		PUNCT_BRACKET_ROUND_OPENING   ws*
  			{   // 	$ c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
 				//	$ c_TimeSeries_Statement::UserName = $b_UserName.text; 
 					
@@ -3456,7 +3458,7 @@ b_Equation  				:	b_String		;
 		) // end of sections
 		
  
-    	S_Bracket_Round_Close
+    	PUNCT_BRACKET_ROUND_CLOSING
 		ws*
 	
 	;
@@ -3703,9 +3705,9 @@ i_TimeSeries_Does_Field_TimeSeries_Amount_Details
  
 s_TimeSeries_Is_CombinationType   
 		// "Separately" (for very compact files)   or "Simultaneously" (for phase diagrams)   or "Adding "    (= much better than "Summing" or " the Sum of ")
-	:	   IDENTIFIER  
+	:	   old_IDENTIFIER  
 			{    
-				$c_TimeSeries_Statement::CombinationType = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::CombinationType = $old_IDENTIFIER.text ;
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
@@ -3717,7 +3719,7 @@ s_TimeSeries_Is_CombinationType
   	
 s_TimeSeries_Is_DerivativeOrder     		
 		// "Amount" = 0.derivative  or     "Flux" =1.derivative     or     "FluxChange" = 2.derivative..., ... Derivative 3, .....
-	:	   (Keyword_Amount) | (Keyword_Flux) // IDENTIFIER  
+	:	   (Keyword_Amount) | (Keyword_Flux) // old_IDENTIFIER  
 		
  		;
 
@@ -3853,9 +3855,9 @@ d_TimeSeries_Does_AccuracyMethod
 					
 	
 	
-		('%')? ws* IDENTIFIER ws* ('WRMS')? ws* ('Difference')?  
+		('%')? ws* old_IDENTIFIER ws* ('WRMS')? ws* ('Difference')?  
 			{   //  Record these items for observations and store in Protobuf structures
-				$c_TimeSeries_Statement::AccuracyMethod = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::AccuracyMethod = $old_IDENTIFIER.text ;
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout 	<< "    TimeSeries (ID = "<< $c_TimeSeries_Statement::Currently_Parsed_TimeSeries_ID 
@@ -3917,11 +3919,11 @@ b_Units  	:	':['   ws*  b_String ws*  ']' ;
 
 	
 d_TimeSeries_Does_Observe_Part
-	:	 IDENTIFIER 
+	:	 old_IDENTIFIER 
 	
 			{   //  Record these items for observations and store in Protobuf structures: 	Item_Name_Source  Item_Category_Source
 				// $ c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source  was already set in the calling rule
-				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $IDENTIFIER.text ;
+				$c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Name_Source = $old_IDENTIFIER.text ;
 				// DEBUG: 
 		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 						std::cout << "    TimeSeries Does Record:    Category = "  << $c_TimeSeries_Statement::Currently_Parsed_Observed_Item_Category_Source
@@ -4020,7 +4022,7 @@ i_Part_Initialize_Amount
 			 			 
 			         ) 
 			 ) (wso b_Units )? 		
-			wsm  // expect anything here, not only SPACE_TAB* LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
+			wsm  // expect anything here, not only old_SPACE_TAB* old_LINE_ENDING 	;  // I actually put in a comment and was surprised ANTLR complained...
  			{   //Export parsing results here   
  			
  	 			{ 
@@ -4840,7 +4842,7 @@ b_AuthorLine
 				std::cout 	<< "    Complete Content of:   Basic Data for     AuthorLine"
 							<< "  Type:  " << $b_AuthorLine::AuthorLineType
 							<< "  Researcher:  " << $b_AuthorLine::ResearcherID
-							<< "  Date:  " << $b_AuthorLine::Date
+							<< "  old_DATE:  " << $b_AuthorLine::Date
 							<< "  Version:  " << $b_AuthorLine::Version
 							<< std::endl;
 		}
@@ -4981,7 +4983,7 @@ b_DetailsText
 	;
 b_ResearcherID
 	:	( 	K_By  | K_by	)  ws* 
-			// maybe crash causing??	(	IDENTIFIER  ws* { $ b_AuthorLine::ResearcherID = $ b_ResearcherID.text   ; }   // Alternative: $ IDENTIFIER->getText(); 
+			// maybe crash causing??	(	old_IDENTIFIER  ws* { $ b_AuthorLine::ResearcherID = $ b_ResearcherID.text   ; }   // Alternative: $ old_IDENTIFIER.text; 
  	 	(	b_UserName ws*
  	 	
    	 	    // TODO: eventually introduce replace here....  b_Identifier_or_String_or_ReplaceStatement   ws* 
@@ -5000,14 +5002,14 @@ b_ResearcherID
 
 b_Date
 	:	( 	K_On  | K_on	)  ws* 
-		(	DATE   ws* { $b_AuthorLine::Date = $DATE.text  ;  } )   // Alternative: $ IDENTIFIER->getText();  
+		(	old_DATE   ws* { $b_AuthorLine::Date = $old_DATE.text  ;  } )   // Alternative: $ old_IDENTIFIER.text;  
 // 	 	| 	b_String    ws* 
 // 	 	| 	b_ReplaceStatement ws* 
 		 
 		{
 			//DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_2_enum ) ) {
-							std::cout   << "    Date = "  << $b_AuthorLine::Date << "\n";   
+							std::cout   << "    old_DATE = "  << $b_AuthorLine::Date << "\n";   
 					}
 		}
 	;
@@ -5029,7 +5031,7 @@ b_Version
 							std::cout   << "    Version = "  << $b_AuthorLine::Version << "\n";     
 					}
 			 
-		}
+		} 
 	;
 	
 // Problem: the v0r0c0 is recognized by the lexer as an identifier. 
@@ -5037,7 +5039,7 @@ b_Version
 //              And all we would gain would be a restriction at the version level. If versions can be strings, why not identifiers?
 //              If versions can be Replaced by "...", why not do the whole consistency cecking for version in some transformer...
 //			b_Version_v0r0c0	
-//				:	 '!'	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL // 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
+//				:	 '!'	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL // 'r' DIGIT+ 'c' DIGIT+  )  // v#r#c# (= version # release # change #)
 //				;	
 
 
@@ -5050,7 +5052,7 @@ b_Version
 b_UserIndex
 	:		DIGITS//  ( DIGITS | '.' )+ 
 			 
-	 	   //INTEGER ('0'..'9' | '.')*  )   // DIGIT*  // ( DOT | DIGIT)*
+	 	   //INTEGER ('0'..'9' | '.')*  )   // DIGIT*  // ( PUNCT_DOT | DIGIT)*
 	;
 	
 	*/
@@ -5092,26 +5094,26 @@ b_UserName
 
 	
 	
-	    STRING
-			{   $b_UserName::FinalString 		= $STRING->getText()  ; 
-				$b_UserName::LineNumber 		= $STRING->get_line() ; 
-				$b_UserName::PositionInLine 	= $STRING->get_charPositionInLine() ; 
+	    old_STRING
+			{   $b_UserName::FinalString 		= $old_STRING->getText()  ; 
+				$b_UserName::LineNumber 		= $old_STRING->get_line() ; 
+				$b_UserName::PositionInLine 	= $old_STRING->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-							std::cout  << "    STRING =   "  << $STRING->getText()  << std::endl   ; 
+							std::cout  << "    old_STRING =   "  << $old_STRING->getText()  << std::endl   ; 
 					}
 			}	
-	|	IDENTIFIER
-			{   $b_UserName::FinalString 		= $IDENTIFIER->getText()  ; 
-				$b_UserName::LineNumber 		= $IDENTIFIER->get_line() ; 
-				$b_UserName::PositionInLine 	= $IDENTIFIER->get_charPositionInLine() ; 
+	|	old_IDENTIFIER
+			{   $b_UserName::FinalString 		= $old_IDENTIFIER.text  ; 
+				$b_UserName::LineNumber 		= $old_IDENTIFIER.line ; 
+				$b_UserName::PositionInLine 	= $old_IDENTIFIER->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-						 std::cout  << "    IDENTIFIER =   "  << $IDENTIFIER->getText()  << std::endl   ; 
+						 std::cout  << "    old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl   ; 
 					}
 			}	
 	;
-	
+	 
 	
 
 b_UserName_UNUI  :	b_UserName ;
@@ -5145,31 +5147,31 @@ b_UserIndex
 					}
 	
 	}	
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_UserIndex::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+	:	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
+				$b_UserIndex::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-						 std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+						 std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_UserIndex::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+	|	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
+				$b_UserIndex::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 			std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			 			std::cout  << "    old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
 					}
 			}	
-	|	USERINDEX_3LEVEL_OR_MORE
-			{   $b_UserIndex::FinalString 		= $USERINDEX_3LEVEL_OR_MORE->getText()  ; 
-				$b_UserIndex::LineNumber 		= $USERINDEX_3LEVEL_OR_MORE->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
+	|	old_USERINDEX_3LEVEL_OR_MORE
+			{   $b_UserIndex::FinalString 		= $old_USERINDEX_3LEVEL_OR_MORE->getText()  ; 
+				$b_UserIndex::LineNumber 		= $old_USERINDEX_3LEVEL_OR_MORE->get_line() ; 
+				$b_UserIndex::PositionInLine 	= $old_USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    USERINDEX_3LEVEL_OR_MORE =   "  << $USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+			 				std::cout  << "    old_USERINDEX_3LEVEL_OR_MORE =   "  << $old_USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
 					}
 			}	
 	;
@@ -5200,31 +5202,31 @@ b_Number_Unsigned
 			if ($b_Number_Unsigned::FinalString 	== "NoNumberHere") {$b_Number_Unsigned::FinalString 		= "";}		
 					
 	}	
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+	:	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  			std::cout  << "    UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+			  			std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+	|	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
 					}
 			}	
-	|	UNSIGNED_FLOAT_WITH_EXPONENT
-			{   $b_Number_Unsigned::FinalString 		= $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
+	|	old_UNSIGNED_FLOAT_WITH_EXPONENT
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
+				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
+				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+			  				std::cout  << "    old_UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $old_UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
 					}
 			}	
 	;
@@ -5232,27 +5234,27 @@ b_Number_Unsigned
 	
 	
 b_Integer_Unsigned
-	:	UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	:	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
 	;
 
 
 b_String
 	:
-		STRING
+		old_STRING
 			{ 	// DEBUG:
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    STRING LineNumber = "  << $STRING->get_line()  << "   Position = "  <<  $STRING->get_charPositionInLine() << "     "  << $STRING->getText()  << std::endl   ; 
+			 				std::cout  << "    old_STRING LineNumber = "  << $old_STRING->get_line()  << "   Position = "  <<  $old_STRING->get_charPositionInLine() << "     "  << $old_STRING->getText()  << std::endl   ; 
 					}
 			}	
     ;    
     
 b_Identifier
-	:	IDENTIFIER     //  TODO '.' leading dot here....
+	:	old_IDENTIFIER     //  TODO '.' leading PUNCT_DOT here....
 	   	{
 			// DEBUG:
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-				std::cout  << "    IDENTIFIER LineNumber = "  << $IDENTIFIER->get_line()  << "   Position = "  
-				<<  $IDENTIFIER->get_charPositionInLine() << "     "  << $IDENTIFIER->getText()  << std::endl   ; 
+				std::cout  << "    old_IDENTIFIER LineNumber = "  << $old_IDENTIFIER.line  << "   Position = "  
+				<<  $old_IDENTIFIER->get_charPositionInLine() << "     "  << $old_IDENTIFIER.text  << std::endl   ; 
 							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					}
 		}
@@ -5331,16 +5333,16 @@ b_Identifier_or_String_or_ReplaceStatement
 			
 // TODO: Cleanup: the following is not needed at the moment. 
 w		// whitespace without comments
-	:	(	LINE_ENDING 
-		| 	SPACE_TAB
+	:	(	old_LINE_ENDING 
+		| 	old_SPACE_TAB
 		)  
 	;
 
 // TODO: Cleanup: remove comments from here; 	
 ws		// whitespace with comments
-	:	(	//   COMMENT_SINGLE_LINE  |  	COMMENT_MULTI_LINE_NESTED   | 	// It does not work to deal with comments in the parser. ==> hide comments => no need to deal with it in parser...
-			LINE_ENDING 
-		| 	SPACE_TAB 
+	:	(	//   old_COMMENT_SINGLE_LINE  |  	COMMENT_MULTI_LINE_NESTED   | 	// It does not work to deal with comments in the parser. ==> hide comments => no need to deal with it in parser...
+			old_LINE_ENDING 
+		| 	old_SPACE_TAB 
 	//	|   b_DebugStatement   // this makes antlr - java crash...
 		)  
 	;
@@ -5481,7 +5483,7 @@ s_Debug_Unit_Address
 		( 	// (K_Verbosity | K_verbosity)  wsr  
 			 
 			(	
-				// (K_max | K_Max | K_Maximum | K_maximum ) w*    ( S_Equal  wsr )?  
+				// (K_max | K_Max | K_Maximum | K_maximum ) w*    ( PUNCT_EQUALS_SIGN  wsr )?  
 				'is' wsr verbosityCurrentParser=b_Integer_Unsigned 	wso
 				{
 					Debug_Parser_Verbosity_Current = std::atol ( ($verbosityCurrentParser.text).c_str() ) ;
@@ -5501,7 +5503,7 @@ s_Debug_Unit_Address
 	/*		 
 			|
 			(
-				( S_Equal  w* )?  verbosityGeneral=b_Integer_Unsigned 	w*
+				( PUNCT_EQUALS_SIGN  w* )?  verbosityGeneral=b_Integer_Unsigned 	w*
 				{
 					Debug_Parser_Verbosity = std::atol ( ($verbosityGeneral.text).c_str() ) ;
 					if ( Debug_Parser_Verbosity > Debug_Verbosity_Max ) { 
@@ -5520,7 +5522,7 @@ s_Debug_Unit_Address
 		|
 		( 	(	K_Parser	 		w* 	
 				K_Verbosity			w*  	
-				S_Equal 			w* 
+				PUNCT_EQUALS_SIGN 			w* 
 				b_Integer_Unsigned 	w*
 			    ( K_Report w* | K_report w* )? 
 				message=b_String? w*
@@ -5618,37 +5620,20 @@ b_Exponent
 
 		
     
-
-
-K_INFOTYPE_QUEST_DOCU
-	:	'Purpose' |'Question' |'Hypothesis' |'Motivation' 
-	;
-	
-
-K_INFOTYPE	
-	:	'Definition' |'Evidence' |'Speculation' |'Unknown' 
-	 	| 'Tutorial' |'Introduction' |'ManualChapter' |'Help' |'FAQ' 
-	 	| 'Background' |'Comment' | 'Application' |'Discussion'
-	 	| 'Todo' |'ChangeLog' |'Error'  |'Bug' |'Warning' 
-	;
-	
-
- 
- 
  
  
  
  
  
 
-IDENTIFIER  
+old_IDENTIFIER  
 		// can match multiple alternatives (ends both ways...):  (LETTER ) ( LETTER | DIGIT |'_')*   ( LETTER | DIGIT )?
-	:	(LETTER ) 
+	:	(any_Letter_English_Evolvix_Core ) 
 		(
-			(	( LETTER | DIGIT |'_')+   ( LETTER | DIGIT ) 
+			(	( any_Letter_English_Evolvix_Core | any_Digit_Decimal_Evolvix_Core | PUNCT_UNDERSCORE )+   ( any_Letter_English_Evolvix_Core | any_Digit_Decimal_Evolvix_Core ) 
 			) 
 			| 
-			(	( LETTER | DIGIT ) 
+			(	( any_Letter_English_Evolvix_Core | any_Digit_Decimal_Evolvix_Core ) 
 			)
 		)?
 		
@@ -5667,43 +5652,46 @@ IDENTIFIER
 // NUMBER_SETH	: 	DIGIT+('.'DIGIT+)?   ;
 
 
-
-UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-	:	DIGIT+
+num_Unsigned_Integer
+	:	any_Digit_Decimal_Evolvix_Core+
 	;
+name_Flexi_Index_Element
+	:	PUNCT_DOT (any_Digit_Decimal_Evolvix_Core )+
+	;	
+old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
+	:	any_Digit_Decimal_Evolvix_Core+
+	;
+	 
+	
+	// DANGER_DEACTIVATE_2017_08_Lion_FIX_THIS_HACK
+			old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+					:	( any_Digit_Decimal_Evolvix_Core+ PUNCT_DOT any_Digit_Decimal_Evolvix_Core+ )   // 1.2 can be UserIndex or Float without exponent
+					// no longer allowed in puncutation syntax, where leading PUNCT_DOT is an item; Maybe allow later, but not for now!      |	(        PUNCT_DOT DIGIT+ )	// .05 is short for 0.05  // leading PUNCT_DOT is allowed in UserIndex
+					|	( any_Digit_Decimal_Evolvix_Core+ PUNCT_DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
+					;
+				
+			old_UNSIGNED_FLOAT_WITH_EXPONENT
+					:	
+							( old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	old_EXPONENT  )  // 2.2e5 etc
+						| 	( old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				old_EXPONENT  )	 // 1e5  is a valid float too
+					;
+				
+			
+			old_USERINDEX_3LEVEL_OR_MORE
+					:	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL PUNCT_DOT ( PUNCT_DOT | any_Digit_Decimal_Evolvix_Core )*   // allow PUNCT_DOT at the end.
+					;
+				
+			old_DATE
+					:	any_Digit_Decimal_Evolvix_Core any_Digit_Decimal_Evolvix_Core any_Digit_Decimal_Evolvix_Core any_Digit_Decimal_Evolvix_Core
+						 '-' any_Digit_Decimal_Evolvix_Core any_Digit_Decimal_Evolvix_Core '-' any_Digit_Decimal_Evolvix_Core any_Digit_Decimal_Evolvix_Core
+						    // YYYY-MM-DD is easier to parse, internationally compatible and Y2.1K proof
+					;
+				
+			// fragment DIGIT	 		: ('0'..'9')  ;
+				old_EXPONENT	 	: ( Lowercase_e | UPPERCASE_E ) ( PUNCT_PLUS_SIGN | PUNCT_HYPHEN_MINUS_SIGN)? any_Digit_Decimal_Evolvix_Core+ ;
 	
 
-UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
-	// no longer allowed in puncutation syntax, where leading dot is an item; Maybe allow later, but not for now!      |	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
-	|	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
-	;
-
-UNSIGNED_FLOAT_WITH_EXPONENT
-	:	
-			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // 2.2e5 etc
-		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				EXPONENT  )	 // 1e5  is a valid float too
-	;
-
-
-USERINDEX_3LEVEL_OR_MORE
-	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*   // allow dot at the end.
-	;
-
-DATE
-	:	DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT '-' DIGIT DIGIT   // YYYY-MM-DD is easier to parse, internationally compatible and Y2.1K proof
-	;
-
-fragment DIGIT	 		: ('0'..'9')  ;
-fragment DOT	 		: '.'  ;
-fragment EXPONENT	 	: ('e'|'E') ('+'|'-')? DIGIT+ ;
-fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
-
-
-PUNCTUATION_SYMBOL__DOT	:	 DOT ;
-
-
-/*
+/*´
 
 b_Date
 	:	  DIGITS '-' DIGITS '-' DIGITS  // TODO to make it more specific...//  	'0'..'9' '0'..'9' '0'..'9' '0'..'9'  '-' '0'..'9' '0'..'9'   '-' '0'..'9' '0'..'9'
@@ -5743,92 +5731,14 @@ b_Exponent
 */
 
 
-//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// Comment Symbols Design goals:
-//  - make parsing simple: single and multi-line comments need to be easy to distinguish
-//  - allow nested multi-line comments
-//  - do not use anything that we might otherwise use in evolvix or related tools or that could crop up in documentation
-
-// Here are some symbol candidates considered (single line, multi-line start, multi-line stop):
-//   //  //* *//   ==  Hard to get ANTLR Lexer to distinguish between the two; how hard will this be for syntax editors.....? Generated by outommenting bullet points starting with *
-//   #   		   ==  Might need the number symbol for other stuff
-//   /* */		   ==  Might need the +- and */ or /*  for plus-minus and times-divided to quantify geometric standard devidations
-//   /// /** **/   ==  Doxygen uses all these strings... 
-//   /{  }/        ==  Avoid the divided by some curly bracket notion...
-//   /-  -/        ==  Too easily generated by automatically outcommenting a bullet list starting with - Also, this is nice and easy on the eyes; reserve for something else.
-//   /--  --/      ==  This is nice and easy on the eyes; reserve for something else, 
-//                     like drawing escapable pictures in Infoblocks: e.g. http://stackoverflow.com/questions/2542156/openssl-ssl-encryption
-//   // /{{  }}/   ==  This is very rare, see http://symbolhound.com/?q=%2F%7B%7B 
-//   // /�  �/     ==  This is very rare, see http://symbolhound.com/?q=%2F�+   BUT Hard to find on US keyboard  AND the parser has problems with this...
-//   // /!!  !!/   ==  This is very rare, see http://symbolhound.com/?q=%21%21%2F    WORKS!
-
-
-// It does not work to deal with comments in the parser. ==> hide comments in the Lexer => no need to deal with it in parser...
-
-
-// Current favorite:
-//    // for single line comment (to follow the c++ standard...); this is the recommended type of comments and hence easy
-//    
-//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2F�+
-//    This is harder to find on the US keyboard. But Multi-line comments shouldn't be used a lot, just in emergencies, so making this harder to access is OK.
-											// This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
-											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /� are to be �/ commented out.
-
-    
-COMMENT_MULTI_LINE_NESTED_Unimportant   
-   	:    COMMENT_MULTI_LINE_NESTED_START_Unimportant  
-   		 ( 		options {greedy=false;} : 
-   		 	( COMMENT_MULTI_LINE_NESTED_Unimportant 
-   		 	| .)
-   		 )* 
-   		 COMMENT_MULTI_LINE_NESTED_END_Unimportant      		 	
-   		 // Not possible to match EOF: Since these comments can be nested, multiple EOF would be needed to make the Lexer close this properly. 
-   		 // However, these do not exist, so ...  the only alternatives seem to be
-   		 //    - multi-level nested comments and a run-time error if EOF comes too early or
-   		 //    - we drop the extra level of comment nesting and we can deal with EOF as properly terminating a comment. 
-
-   		 {$channel=HIDDEN;}  // Hide these comments from parser works much better than not...    
-	;
-
-
-// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
-COMMENT_SINGLE_LINE  
-    :   '!' ( COMMENT_SINGLE_LINE_START_BIG | COMMENT_SINGLE_LINE_START_SMALL )  ~('\n'|'\r')*  ( LINE_ENDING | EOF )	
-    	{$channel=HIDDEN;} // Hide these comments from parser works much better than not...   
-    ;
 
 
 
-fragment
-COMMENT_SINGLE_LINE_START_BIG   		:	'L'   ;   // make this easy to use = frequent comment, so little to learn.
-
-fragment
-COMMENT_SINGLE_LINE_START_SMALL   		:	'l'   ;   // make this easy to use = frequent comment, so little to learn.
-
-
- // some nesting issues make this happen....
-  // fragment
- // COMMENT_MULTI_LINE_NESTED_START_Important    	:	'!++'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
-													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
- // fragment
-  // COMMENT_MULTI_LINE_NESTED_END_Important    	:	'++!'   ;   
-
-
-fragment
-COMMENT_MULTI_LINE_NESTED_START_Unimportant    	:	'!--'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
-													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
-fragment
-COMMENT_MULTI_LINE_NESTED_END_Unimportant    	:	'--!'   ;   
-
-
-
-
-
-LINE_ENDING  : ( '\r'? '\n' ) 
+old_LINE_ENDING  : ( ASCII_Control_CARRIAGE_RETURN_in_C? ASCII_Control_LINE_FEED_in_C ) 
 	; // {$channel=HIDDEN;}  // careful, this clashes with Whitespace assumptions (i.e. all whitespace is hidden...)
 
-SPACE_TAB
-	:	 ( ' ' | '\t' )
+old_SPACE_TAB
+	:	 ( PUNCT_SPACE | ASCII_Control_HORIZONTAL_TAB_in_C )
 	;
 
  
@@ -5882,7 +5792,7 @@ STRING_TRIPLE_QUOTED
     
   */  
 
-STRING		
+old_STRING		
 	// use a subset of Python strings as starting point:  
 	// http://marc.info/?l=antlr-interest&m=120485776953797
 	// http://www.antlr3.org/pipermail/antlr-interest/2008-January/025500.html
@@ -5904,15 +5814,859 @@ STRING
         )
 	;
 	
+ 
 
 
-ESC_SEQ
-    :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
-    |   UNICODE_ESC
-    |   OCTAL_ESC
-    ;
-fragment
-HEX_DIGIT : ('0'..'9' |'a'..'f'|'A'..'F') ;
+
+any_Letter_or_Digit_English_Evolvix_Core  
+: (
+		any_UPPERCASE_LETTER_English_Evolvix_Core 
+	|	any_Lowercase_Letter_English_Evolvix_Core
+	|	any_Digit_Decimal_Evolvix_Core
+) ;
+
+
+any_Letter_English_Evolvix_Core  
+: (
+		any_UPPERCASE_LETTER_English_Evolvix_Core 
+	|	any_Lowercase_Letter_English_Evolvix_Core
+) ;
+
+any_Digit_Decimal_Evolvix_Core  
+: (
+            DIGIT_0  
+      |     DIGIT_1  
+      |     DIGIT_2  
+      |     DIGIT_3  
+      |     DIGIT_4  
+      |     DIGIT_5  
+      |     DIGIT_6  
+      |     DIGIT_7  
+      |     DIGIT_8  
+      |     DIGIT_9 
+)  ; 
+
+any_Lowercase_Letter_English_Evolvix_Core  
+: (
+            Lowercase_a  
+      |     Lowercase_b  
+      |     Lowercase_c  
+      |     Lowercase_d  
+      |     Lowercase_e  
+      |     Lowercase_f  
+      |     Lowercase_g  
+      |     Lowercase_h  
+      |     Lowercase_i  
+      |     Lowercase_j  
+      |     Lowercase_k  
+      |     Lowercase_l  
+      |     Lowercase_m  
+      |     Lowercase_n  
+      |     Lowercase_o  
+      |     Lowercase_p  
+      |     Lowercase_q  
+      |     Lowercase_r  
+      |     Lowercase_s  
+      |     Lowercase_t  
+      |     Lowercase_u  
+      |     Lowercase_v  
+      |     Lowercase_w  
+      |     Lowercase_x  
+      |     Lowercase_y  
+      |     Lowercase_z  
+)  ;
+
+any_UPPERCASE_LETTER_English_Evolvix_Core  
+: (
+            UPPERCASE_A  
+      |     UPPERCASE_B  
+      |     UPPERCASE_C  
+      |     UPPERCASE_D  
+      |     UPPERCASE_E  
+      |     UPPERCASE_F  
+      |     UPPERCASE_G  
+      |     UPPERCASE_H  
+      |     UPPERCASE_I  
+      |     UPPERCASE_J  
+      |     UPPERCASE_K  
+      |     UPPERCASE_L  
+      |     UPPERCASE_M  
+      |     UPPERCASE_N  
+      |     UPPERCASE_O  
+      |     UPPERCASE_P  
+      |     UPPERCASE_Q  
+      |     UPPERCASE_R  
+      |     UPPERCASE_S  
+      |     UPPERCASE_T  
+      |     UPPERCASE_U  
+      |     UPPERCASE_V  
+      |     UPPERCASE_W  
+      |     UPPERCASE_X  
+      |     UPPERCASE_Y  
+      |     UPPERCASE_Z 
+) ;
+
+
+
+
+
+
+////  Key Rule about the Lexer: Rules below are processed in Order: take First matching one!
+////  That makes it tricky....
+
+	// ANTLR has a lexical filter mode that lets you sift through an input file 
+	// looking for certain grammatical structures. The rules are prioritized in 
+	// the order specified in case an input construct matches more than a single 
+	// rule, with the first rule having the highest priority. The filter proceeds 
+	// character-by-character looking for a match among the rules. If no match, 
+	// consume that char and try again. The following example, prints found var 
+	// foo for every field foo in the input:
+	// 
+	// lexer grammar FuzzyJava;
+	// options {filter=true;}
+	// 
+	// FIELD  :   TYPE WS name=ID '[]'? WS? (';'|'=')
+	//         {System.out.println("found var "+$name.text);}   ;
+	// fragment    TYPE :   ID ('.' ID)*     ;
+	// fragment ID  :   ('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9')*  ;
+	// WS  :   (' '|'\t'|'\n')+   ;
+	// Don't forget that you must ignore text in comments, so add another rule:
+	// COMMENT   :   '/*' (options {greedy=false;} : . )* '*/'
+	//        {System.out.println("found comment "+getText());}   ;
+	
+
+
+
+
+
+
+//  Separator Punctuation
+PUNCT_SPACE             :   FRAGMENT_SPACE_ASCII_32                 ; //
+PUNCT_COMMA             :   FRAGMENT_COMMA_ASCII_44                 ; //
+PUNCT_SEMI_COLON        :   FRAGMENT_SEMI_COLON_ASCII_59            ; //
+
+//  HumanInfoTag    Punctuation
+PUNCT_EXCLAMATION_MARK  :   FRAGMENT_EXCLAMATION_MARK_ASCII_33      ; //
+PUNCT_TAG_HASH_SIGN     :   FRAGMENT_TAG_HASH_NUMBER_SIGN_ASCII_35  ; //
+
+//  Data Structure Punctuation for nesting, typing, linking 
+PUNCT_DOT               :   FRAGMENT_DOT_FULL_STOP_ASCII_46         ; //
+PUNCT_COLON             :   FRAGMENT_COLON_ASCII_58                 ; //
+PUNCT_AT_SIGN           :   FRAGMENT_AT_SIGN_ASCII_64               ; //
+PUNCT_UNDERSCORE        :   FRAGMENT_UNDERSCORE_ASCII_95            ; //
+
+//  Conditional Restrictions Punctuation                             
+PUNCT_VERTICAL_SLASH    :   FRAGMENT_VERTICAL_SLASH_ASCII_124       ; //
+PUNCT_QUESTION_MARK     :   FRAGMENT_QUESTION_MARK_ASCII_63         ; //
+PUNCT_TILDE_SWUNG_DASH  :   FRAGMENT_TILDE_SWUNG_DASH_ASCII_126     ; //
+
+//  Comparison operators Punctuation
+PUNCT_EQUALS_SIGN       :   FRAGMENT_EQUALS_SIGN_ASCII_61           ; //
+PUNCT_GREATER_THAN_SIGN :   FRAGMENT_GREATER_THAN_SIGN_ASCII_62     ; //
+PUNCT_SMALLER_THAN_SIGN :   FRAGMENT_SMALLER_THAN_SIGN_ASCII_60     ; //
+
+// System control and implementation Punctuation
+PUNCT_AMPERSAND         :   FRAGMENT_AMPERSAND_ASCII_38             ; //
+PUNCT_DOLLAR_SIGN       :   FRAGMENT_DOLLAR_SIGN_ASCII_36           ; //
+PUNCT_BACK_QUOTE        :   FRAGMENT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96   ; //
+PUNCT_PERCENT           :   FRAGMENT_PERCENT_SIGN_ASCII_37          ; //
+
+// Punctuation for naming synonyms, escaping and quoting
+PUNCT_BACKWARD_SLASH                :   FRAGMENT_BACKWARD_SLASH_ASCII_92                ; //
+PUNCT_QUOTATION_MARK_DOUBLE_QUOTE   :   FRAGMENT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34   ; //
+PUNCT_APOSTROPHE_SINGLE_QUOTE       :   FRAGMENT_APOSTROPHE_SINGLE_QUOTE_ASCII_39       ; //
+
+//  Grouping Brackets Punctuation
+PUNCT_BRACKET_ROUND_OPENING         :   FRAGMENT_BRACKET_ROUND_OPENING_ASCII_40         ; //
+PUNCT_BRACKET_ROUND_CLOSING         :   FRAGMENT_BRACKET_ROUND_CLOSING_ASCII_41         ; //
+PUNCT_BRACKET_SQUARE_OPENING        :   FRAGMENT_BRACKET_SQUARE_OPENING_ASCII_91        ; //
+PUNCT_BRACKET_SQUARE_CLOSING        :   FRAGMENT_BRACKET_SQUARE_CLOSING_ASCII_93        ; //
+PUNCT_BRACKET_CURLY_OPENING         :   FRAGMENT_BRACKET_CURLY_OPENING_ASCII_123        ; //
+PUNCT_BRACKET_CURLY_CLOSING         :   FRAGMENT_BRACKET_CURLY_CLOSING_ASCII_125        ; //
+
+//  Arithmetic Operators Punctuation
+PUNCT_HYPHEN_MINUS_SIGN             :   FRAGMENT_HYPHEN_MINUS_SIGN_ASCII_45             ; //
+PUNCT_PLUS_SIGN                     :   FRAGMENT_PLUS_SIGN_ASCII_43                     ; //
+PUNCT_ASTERISK_MULTIPY              :   FRAGMENT_ASTERISK_MULTIPY_ASCII_42              ; //
+PUNCT_CARET_CIRCUMFLEX_POWER        :   FRAGMENT_CARET_CIRCUMFLEX_POWER_ASCII_94        ; //
+PUNCT_FORWARD_SLASH_DIVISION        :   FRAGMENT_FORWARD_SLASH_DIVISION_ASCII_47        ; //
+
+
+
+
+DIGIT_0 :  FRAGMENT_DIGIT_0    ;
+DIGIT_1 :  FRAGMENT_DIGIT_1    ;
+DIGIT_2 :  FRAGMENT_DIGIT_2    ;
+DIGIT_3 :  FRAGMENT_DIGIT_3    ;
+DIGIT_4 :  FRAGMENT_DIGIT_4    ;
+DIGIT_5 :  FRAGMENT_DIGIT_5    ;
+DIGIT_6 :  FRAGMENT_DIGIT_6    ;
+DIGIT_7 :  FRAGMENT_DIGIT_7    ;
+DIGIT_8 :  FRAGMENT_DIGIT_8    ;
+DIGIT_9 :  FRAGMENT_DIGIT_9    ;
+
+
+Lowercase_a :  FRAGMENT_LETTER_Lowercase_a      ;
+Lowercase_b :  FRAGMENT_LETTER_Lowercase_b      ;
+Lowercase_c :  FRAGMENT_LETTER_Lowercase_c      ;
+Lowercase_d :  FRAGMENT_LETTER_Lowercase_d      ;
+Lowercase_e :  FRAGMENT_LETTER_Lowercase_e      ;
+Lowercase_f :  FRAGMENT_LETTER_Lowercase_f      ;
+Lowercase_g :  FRAGMENT_LETTER_Lowercase_g      ;
+Lowercase_h :  FRAGMENT_LETTER_Lowercase_h      ;
+Lowercase_i :  FRAGMENT_LETTER_Lowercase_i      ;
+Lowercase_j :  FRAGMENT_LETTER_Lowercase_j      ;
+Lowercase_k :  FRAGMENT_LETTER_Lowercase_k      ;
+Lowercase_l :  FRAGMENT_LETTER_Lowercase_l      ;
+Lowercase_m :  FRAGMENT_LETTER_Lowercase_m      ;
+Lowercase_n :  FRAGMENT_LETTER_Lowercase_n      ;
+Lowercase_o :  FRAGMENT_LETTER_Lowercase_o      ;
+Lowercase_p :  FRAGMENT_LETTER_Lowercase_p      ;
+Lowercase_q :  FRAGMENT_LETTER_Lowercase_q      ;
+Lowercase_r :  FRAGMENT_LETTER_Lowercase_r      ;
+Lowercase_s :  FRAGMENT_LETTER_Lowercase_s      ;
+Lowercase_t :  FRAGMENT_LETTER_Lowercase_t      ;
+Lowercase_u :  FRAGMENT_LETTER_Lowercase_u      ;
+Lowercase_v :  FRAGMENT_LETTER_Lowercase_v      ;
+Lowercase_w :  FRAGMENT_LETTER_Lowercase_w      ;
+Lowercase_x :  FRAGMENT_LETTER_Lowercase_x      ;
+Lowercase_y :  FRAGMENT_LETTER_Lowercase_y      ;
+Lowercase_z :  FRAGMENT_LETTER_Lowercase_z      ;
+
+
+UPPERCASE_A :  FRAGMENT_LETTER_UPPERCASE_A      ;
+UPPERCASE_B :  FRAGMENT_LETTER_UPPERCASE_B      ;
+UPPERCASE_C :  FRAGMENT_LETTER_UPPERCASE_C      ;
+UPPERCASE_D :  FRAGMENT_LETTER_UPPERCASE_D      ;
+UPPERCASE_E :  FRAGMENT_LETTER_UPPERCASE_E      ;
+UPPERCASE_F :  FRAGMENT_LETTER_UPPERCASE_F      ;
+UPPERCASE_G :  FRAGMENT_LETTER_UPPERCASE_G      ;
+UPPERCASE_H :  FRAGMENT_LETTER_UPPERCASE_H      ;
+UPPERCASE_I :  FRAGMENT_LETTER_UPPERCASE_I      ;
+UPPERCASE_J :  FRAGMENT_LETTER_UPPERCASE_J      ;
+UPPERCASE_K :  FRAGMENT_LETTER_UPPERCASE_K      ;
+UPPERCASE_L :  FRAGMENT_LETTER_UPPERCASE_L      ;
+UPPERCASE_M :  FRAGMENT_LETTER_UPPERCASE_M      ;
+UPPERCASE_N :  FRAGMENT_LETTER_UPPERCASE_N      ;
+UPPERCASE_O :  FRAGMENT_LETTER_UPPERCASE_O      ;
+UPPERCASE_P :  FRAGMENT_LETTER_UPPERCASE_P      ;
+UPPERCASE_Q :  FRAGMENT_LETTER_UPPERCASE_Q      ;
+UPPERCASE_R :  FRAGMENT_LETTER_UPPERCASE_R      ;
+UPPERCASE_S :  FRAGMENT_LETTER_UPPERCASE_S      ;
+UPPERCASE_T :  FRAGMENT_LETTER_UPPERCASE_T      ;
+UPPERCASE_U :  FRAGMENT_LETTER_UPPERCASE_U      ;
+UPPERCASE_V :  FRAGMENT_LETTER_UPPERCASE_V      ;
+UPPERCASE_W :  FRAGMENT_LETTER_UPPERCASE_W      ;
+UPPERCASE_X :  FRAGMENT_LETTER_UPPERCASE_X      ;
+UPPERCASE_Y :  FRAGMENT_LETTER_UPPERCASE_Y      ;
+UPPERCASE_Z :  FRAGMENT_LETTER_UPPERCASE_Z      ;
+
+
+
+
+
+
+
+ASCII_Control_BELL_ALERT_HUMANS_in_C                :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER   ;
+ASCII_Control_BACKSPACE_DELETE_PREVIOUS_CHAR_in_C   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER   ;
+ASCII_Control_HORIZONTAL_TAB_in_C                   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_Control_LINE_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER   ;
+ASCII_Control_VERTICAL_TAB_in_C                     :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_Control_FORM_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER   ;
+ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER   ;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+///////////////////// FRAGMENTS   //////////////////////////////////////////////
+///////////////////// FRAGMENTS   //////////////////////////////////////////////
+
+///////////////////// Punctuation //////////////////////////////////////////////
+
+        //  Separator Punctuation
+            fragment FRAGMENT_SPACE_ASCII_32	 		            : ' '  ;
+            fragment FRAGMENT_COMMA_ASCII_44	 		            : ','  ;
+            fragment FRAGMENT_SEMI_COLON_ASCII_59	 		        : ';'  ;
+
+        //  HumanInfoTag    Punctuation
+            fragment FRAGMENT_EXCLAMATION_MARK_ASCII_33	            : '!'  ;
+            fragment FRAGMENT_TAG_HASH_NUMBER_SIGN_ASCII_35	 		: '#'  ;
+
+        //  Data Structure Punctuation for nesting, typing, linking 
+            fragment FRAGMENT_DOT_FULL_STOP_ASCII_46	 		    : '.'  ;
+            fragment FRAGMENT_COLON_ASCII_58	 		            : ':'  ;
+            fragment FRAGMENT_AT_SIGN_ASCII_64	 		            : '@'  ;
+            fragment FRAGMENT_UNDERSCORE_ASCII_95	 	            : '_'  ;
+
+        //  Conditional Restrictions Punctuation                                //  (or set operators?)
+            fragment FRAGMENT_VERTICAL_SLASH_ASCII_124	 	        : '|'  ;    //  use crisp criteria from materialistic sets (abstract, network, arrays)
+            fragment FRAGMENT_QUESTION_MARK_ASCII_63	 		    : '?'  ;    //  use crisp criteria from category functions (traits) (abstract, network, arrays)
+            fragment FRAGMENT_TILDE_SWUNG_DASH_ASCII_126	 	    : '~'  ;    //  use fuzzy / probabilistic criteria for deciding logic questions (fuzzy logic + distribution calculus)
+
+        //  Comparison operators Punctuation
+            fragment FRAGMENT_EQUALS_SIGN_ASCII_61	 		        : '='  ;
+            fragment FRAGMENT_GREATER_THAN_SIGN_ASCII_62 	        : '>'  ;
+            fragment FRAGMENT_SMALLER_THAN_SIGN_ASCII_60	 	    : '<'  ;
+
+        // System control and implementation Punctuation
+            fragment FRAGMENT_AMPERSAND_ASCII_38	 	            : '&'  ;
+            fragment FRAGMENT_DOLLAR_SIGN_ASCII_36	 		        : '$'  ;
+            fragment FRAGMENT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96 	    : '`'  ;
+            fragment FRAGMENT_PERCENT_SIGN_ASCII_37	 		        : '%'  ;
+
+        // Punctuation for naming synonyms, escaping and quoting
+            fragment FRAGMENT_BACKWARD_SLASH_ASCII_92	 	        : '\\' ;
+            fragment FRAGMENT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34  : '"'  ;
+            fragment FRAGMENT_APOSTROPHE_SINGLE_QUOTE_ASCII_39	    : '\'' ;
+
+        //  Grouping Brackets Punctuation
+            fragment FRAGMENT_BRACKET_ROUND_OPENING_ASCII_40	    : '('  ;
+            fragment FRAGMENT_BRACKET_ROUND_CLOSING_ASCII_41	    : ')'  ;
+            fragment FRAGMENT_BRACKET_SQUARE_OPENING_ASCII_91	    : '['  ;
+            fragment FRAGMENT_BRACKET_SQUARE_CLOSING_ASCII_93	    : ']'  ;
+            fragment FRAGMENT_BRACKET_CURLY_OPENING_ASCII_123	    : '{'  ;
+            fragment FRAGMENT_BRACKET_CURLY_CLOSING_ASCII_125	    : '}'  ;
+
+        //  Arithmetic Operators Punctuation
+            fragment FRAGMENT_HYPHEN_MINUS_SIGN_ASCII_45	 	    : '-'  ;
+            fragment FRAGMENT_PLUS_SIGN_ASCII_43	 		        : '+'  ;
+            fragment FRAGMENT_ASTERISK_MULTIPY_ASCII_42	 	        : '*'  ;
+            fragment FRAGMENT_CARET_CIRCUMFLEX_POWER_ASCII_94       : '^'  ;
+            fragment FRAGMENT_FORWARD_SLASH_DIVISION_ASCII_47       : '/'  ;
+
+
+
+
+
+            fragment FRAGMENT_DIGIT_0  :	'0' ;
+            fragment FRAGMENT_DIGIT_1  :	'1' ;
+            fragment FRAGMENT_DIGIT_2  :	'2' ;
+            fragment FRAGMENT_DIGIT_3  :	'3' ;
+            fragment FRAGMENT_DIGIT_4  :	'4' ;
+            fragment FRAGMENT_DIGIT_5  :	'5' ;
+            fragment FRAGMENT_DIGIT_6  :	'6' ;
+            fragment FRAGMENT_DIGIT_7  :	'7' ;
+            fragment FRAGMENT_DIGIT_8  :	'8' ;
+            fragment FRAGMENT_DIGIT_9  :	'9' ;
+
+
+
+            fragment FRAGMENT_LETTER_Lowercase_a  :	'a' ;
+            fragment FRAGMENT_LETTER_Lowercase_b  :	'b' ;
+            fragment FRAGMENT_LETTER_Lowercase_c  :	'c' ;
+            fragment FRAGMENT_LETTER_Lowercase_d  :	'd' ;
+            fragment FRAGMENT_LETTER_Lowercase_e  :	'e' ;
+            fragment FRAGMENT_LETTER_Lowercase_f  :	'f' ;
+            fragment FRAGMENT_LETTER_Lowercase_g  :	'g' ;
+            fragment FRAGMENT_LETTER_Lowercase_h  :	'h' ;
+            fragment FRAGMENT_LETTER_Lowercase_i  :	'i' ;
+            fragment FRAGMENT_LETTER_Lowercase_j  :	'j' ;
+            fragment FRAGMENT_LETTER_Lowercase_k  :	'k' ;
+            fragment FRAGMENT_LETTER_Lowercase_l  :	'l' ;
+            fragment FRAGMENT_LETTER_Lowercase_m  :	'm' ;
+            fragment FRAGMENT_LETTER_Lowercase_n  :	'n' ;
+            fragment FRAGMENT_LETTER_Lowercase_o  :	'o' ;
+            fragment FRAGMENT_LETTER_Lowercase_p  :	'p' ;
+            fragment FRAGMENT_LETTER_Lowercase_q  :	'q' ;
+            fragment FRAGMENT_LETTER_Lowercase_r  :	'r' ;
+            fragment FRAGMENT_LETTER_Lowercase_s  :	's' ;
+            fragment FRAGMENT_LETTER_Lowercase_t  :	't' ;
+            fragment FRAGMENT_LETTER_Lowercase_u  :	'u' ;
+            fragment FRAGMENT_LETTER_Lowercase_v  :	'v' ;
+            fragment FRAGMENT_LETTER_Lowercase_w  :	'w' ;
+            fragment FRAGMENT_LETTER_Lowercase_x  :	'x' ;
+            fragment FRAGMENT_LETTER_Lowercase_y  :	'y' ;
+            fragment FRAGMENT_LETTER_Lowercase_z  :	'z' ;
+
+
+
+            fragment FRAGMENT_LETTER_UPPERCASE_A  :	'A' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_B  :	'B' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_C  :	'C' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_D  :	'D' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_E  :	'E' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_F  :	'F' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_G  :	'G' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_H  :	'H' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_I  :	'I' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_J  :	'J' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_K  :	'K' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_L  :	'L' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_M  :	'M' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_N  :	'N' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_O  :	'O' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_P  :	'P' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Q  :	'Q' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_R  :	'R' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_S  :	'S' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_T  :	'T' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_U  :	'U' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_V  :	'V' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_W  :	'W' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_X  :	'X' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Y  :	'Y' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Z  :	'Z' ;
+
+
+
+
+    
+    fragment FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS     
+        : '\\'     //  e.g. prefix for the t in: \t tab etc. 
+        ;
+
+
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_SYMBOL_NAME :      'BEL'       ; //   
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_HEX :      '07'        ; //  
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_DEC :      '07'        ; //  
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER :      'a'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_SYMBOL_NAME :      'BS'        ; //   
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_HEX :      '08'        ; //  
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_DEC :      '08'        ; //  
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER :      'b'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_SYMBOL_NAME :      'HT'        ; //   
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_HEX :      '09'        ; //  
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_DEC :      '09'        ; //  
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER :      't'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_SYMBOL_NAME :      'LF'         ; //   
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_HEX :     ('0A' | '0a') ; //  
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_DEC :      '10'         ; //  
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER :      'n'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_SYMBOL_NAME :      'VT'         ; //   
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_HEX :     ('0B' | '0b') ; //  
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_DEC :      '11'         ; //  
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER :      'v'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_SYMBOL_NAME :      'FF'         ; //   
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_HEX :     ('0C' | '0c') ; //  
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_DEC :      '12'         ; //  
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER :      'f'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_SYMBOL_NAME :      'CR'         ; //   
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_HEX :     ('0D' | '0d') ; //  
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_DEC :      '13'         ; //  
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER :      'r'          ; //  not available
+
+
+
+
+
+            //   For Evolvix encodings follow the C standard:
+            //   See table in : 
+            //      https://en.wikipedia.org/wiki/Escape_sequences_in_C
+            //      http://en.cppreference.com/w/cpp/language/escape
+            //   
+            //   Escape sequence 	Hex value in ASCII 	Character represented
+            //   \a 	            07 	                Alert (Beep, Bell)      (added in C89) 
+            //   \b 	            08 	                Backspace
+            //   \f 	            0C 		            Formfeed
+            //   \n 	            0A 		            Newline (Line Feed);    see notes in wikipedia: is 1 byte in C translated only into two once actually printed.
+            //   \r 	            0D 		            Carriage Return
+            //   \t 	            09 		            Horizontal Tab
+            //   \v 	            0B 		            Vertical Tab
+            //   \\ 	            5C 		            Backslash
+            //   \' 	            27 		            Single quotation mark
+            //   \" 	            22 		            Double quotation mark
+                
+                        //   Reserve for future use in Evolvix
+                        //   \e          note2  1B 	                Escape character (some character sets)      CAREFUL WITH THIS ONE: MAYBE USE FOR EVOLVIX SPECIAL?
+                        //   \E                 ??                  Future use in Evolvix reserved
+                        //
+                                //   DEPRECATED for Evolvix:
+                                //   \? 	            3F 		            (= NOT IN EVOLVIX: WHAT IS THE POINT?) Question mark           (used to avoid trigraphs)
+                                //   \nnn        note1  any 	            OCTAL (= NOT IN EVOLVIX: WHAT IS THE POINT?) The byte whose numerical value is given by nnn 
+                                //                                          interpreted as an octal number \0 is also easily represented as \x00 (and arguably should not be that short anyway)
+                
+                                //   NOT UTF-8 compatible ==> do not allow in E sources:
+                                //   These are flexible, but may be dangerous: entering \x00 equivalents will lead to premature NULL termination! ===> UTF8 may be MUCH better (only allow in strings for now...)
+                                //   \xhh… 	            any 	            The byte whose numerical value is given by hh… interpreted as a hexadecimal number (= IN EVOLVIX ALLOW 2 HEX DIGITS ONLY) = 8 bit only
+                                //   \Uhhhhhhhh  note3 	none 	            Unicode code point where h is a hexadecimal digit   (= 8 HEX DIGITS ONLY) = 32 bit
+                                //   \uhhhh      note4  none 	            Unicode code point below 10000 hexadecimal          (= 4 HEX DIGITS ONLY) = 16 bit
+                                //
+                                //   
+                                //       Note 1.^ There may be one, two, or three octal numerals n present; see the Notes section in wikipedia.
+                                //       Note 2.^ Common non-standard code; see the Notes section in wikipedia.
+                                //       Note 3.^ \U takes 8 hexadecimal digits h; see the Notes section in wikipedia.
+                                //       Note 4.^ \u takes 4 hexadecimal digits h; see the Notes section in wikipedia. 
+
+        // Conclusions:
+        // What we need for Evolvix to be able to parse everything is this:
+        //  - NO special introductory byte for unicode UTF8 introduction; unix, posix etc are supposed to 
+        //    use LOCALE to know that this file is unicode encoded. Tell the C code this by  
+        //    calling all string handling file locales at intro (see libutf8 info, et al. intros)
+        //  - the base texts are of Type Text7bit = 7bit ASCII that are NUL terminated  
+        //    (ONLY 1 NUL at the END, not inbetween from non-UTF8 encodings) and recognize  
+        //    the following escapes:
+        //  - the escaped characters above as in C standard 
+        //  - some way of allowing for UTF8 sequences (=Text8bit) in the corresponding contexts (e.g. "...."= 8bit UTF8 text by default!)
+        
+        
+        
+        
+        
+        
+        
+        
+
+
+
+
+
+
+  
+        
+////////////////////////////////////////////////////// ASCII CONTROL TREASURES STORED FOR LATER START /////////////////////////    
+        
+        
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_SYMBOL_NAME :      'NULL'        ; //   
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_HEX :      '00'        ; //  
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_DEC :      '00'        ; //  
+// fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_SYMBOL_NAME :      'SOH'        ; //   
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_HEX :      '01'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_DEC :      '01'        ; //  
+// fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_SYMBOL_NAME :      'STX'        ; //   
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_HEX :      '02'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_DEC :      '02'        ; //  
+// fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_SYMBOL_NAME :      'ETX'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_HEX :      '03'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_DEC :      '03'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_SYMBOL_NAME :      'EOT'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_HEX :      '04'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_DEC :      '04'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_SYMBOL_NAME :      'ENQ'        ; //   
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_HEX :      '05'        ; //  
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_DEC :      '05'        ; //  
+// fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'ACK'        ; //   
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '06'        ; //  
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '06'        ; //  
+// fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_SYMBOL_NAME :      'SO'        ; //   
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_HEX :     ('0E' | '0e') ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_DEC :      '14'         ; //  
+// fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_C_CHARACTER :      ''           ; //  not available
+ 
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_SYMBOL_NAME :      'SI'        ; //   
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_HEX :     ('0F' | '0f') ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_DEC :      '15'         ; //  
+// fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_C_CHARACTER :      ''           ; //  not available
+ 
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_SYMBOL_NAME :      'DLE'        ; //   
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_HEX :      '10'        ; //  
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_DEC :      '16'        ; //  
+// fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_SYMBOL_NAME :      'DC1'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_HEX :      '11'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_DEC :      '17'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_SYMBOL_NAME :      'DC2'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_HEX :      '12'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_DEC :      '18'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_SYMBOL_NAME :      'DC3'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_HEX :      '13'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_DEC :      '19'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_SYMBOL_NAME :      'DC4'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_HEX :      '14'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_DEC :      '20'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'NAK'        ; //   
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '15'        ; //  
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '21'        ; //  
+// fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_SYMBOL_NAME :      'SYN'        ; //   
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_HEX :      '16'        ; //  
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_DEC :      '22'        ; //  
+// fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_SYMBOL_NAME :      'ETB'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_HEX :      '17'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_DEC :      '23'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_SYMBOL_NAME :      'CAN'        ; //   
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_HEX :      '18'        ; //  
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_DEC :      '24'        ; //  
+// fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_SYMBOL_NAME :      'EM'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_HEX :      '19'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_DEC :      '25'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_SYMBOL_NAME :      'SUB'        ; //   
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_HEX :     ('1A' | '1a') ; //  
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_DEC :      '26'         ; //  
+// fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_SYMBOL_NAME :      'ESC'        ; //   
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_HEX :     ('1B' | '1b') ; //  
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_DEC :      '27'         ; //  
+// fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_SYMBOL_NAME :      'FS'         ; //   
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_HEX :     ('1C' | '1c') ; //  
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_DEC :      '28'         ; //  
+// fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_SYMBOL_NAME :      'GS'         ; //   
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_HEX :     ('1D' | '1d') ; //  
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_DEC :      '29'         ; //  
+// fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_SYMBOL_NAME :      'RS'         ; //   
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_HEX :     ('1E' | '1e') ; //  
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_DEC :      '30'         ; //  
+// fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_SYMBOL_NAME :      'US'         ; //   
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_HEX :     ('1F' | '1f') ; //  
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_DEC :      '31'         ; //  
+// fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_SYMBOL_NAME :      'DEL'        ; //   
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_HEX :     ('7F' | '7f') ; //  
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_DEC :      '127'        ; //  
+// fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+         
+        
+        
+        
+        
+        
+        
+
+        
+////////////////////////////////////////////////////// UTF8 char parsing here /////////////////////////    
+        
+    fragment    UTF8_UNCHECKED_BYTE_IN_TEXT 
+        :
+                 ( UTF8_Byte_1of1 | UTF8_Byte_2of1  )+   
+                // TODO EXCLUDE "" and do proper structure.... for a text literal '"' '"'
+        ;        
+    fragment UTF8_Byte_1of1 : ( '\u0001' .. '\u007F' ) ;
+    fragment UTF8_Byte_2of1 : ( '\u0080' .. '\u00FF' ) ;
+
+////////////////////////////////////////////////////// UTF8 char parsing above /////////////////////////  
+
+
+
+         
+        
+        
+
+
+
+K_INFOTYPE_QUEST_DOCU
+	:	'Purpose' |'Question' |'Hypothesis' |'Motivation' 
+	;
+	
+
+K_INFOTYPE	
+	:	'Definition' |'Evidence' |'Speculation' |'Unknown' 
+	 	| 'Tutorial' |'Introduction' |'ManualChapter' |'Help' |'FAQ' 
+	 	| 'Background' |'Comment' | 'Application' |'Discussion'
+	 	| 'Todo' |'ChangeLog' |'Error'  |'Bug' |'Warning' 
+	;
+	
+
+  
+       
+        
+        
+        
+////////////////////////////////////////////////////// ASCII CONTROL TREASURES STORED FOR LATER START /////////////////////////    
+        
+        
+        
+        
+        
+        
+            
+
+                /*  Direct defs in case they are needed 
+                
+                            //  Separator Punctuation
+                            PUNCT_SPACE_ASCII_32	 		            : ' '  ;
+                            PUNCT_COMMA_ASCII_44	 		            : ','  ;
+                            PUNCT_SEMI_COLON_ASCII_59	 		        : ';'  ;
+
+                            //  HumanInfoTag    Punctuation
+                            PUNCT_EXCLAMATION_MARK_ASCII_33	            : '!'  ;
+                            PUNCT_TAG_HASH_NUMBER_SIGN_ASCII_35	 		: '#'  ;
+
+
+
+                            //  Data Structure Punctuation for nesting, typing, linking 
+                            PUNCT_DOT_FULL_STOP_ASCII_46	 		    : '.'  ;
+                            PUNCT_COLON_ASCII_58	 		            : ':'  ;
+                            PUNCT_AT_SIGN_ASCII_64	 		            : '@'  ;
+                            PUNCT_UNDERSCORE_ASCII_95	 	            : '_'  ;
+
+
+                            //  Conditional Restrictions Punctuation                                //  (or set operators?)
+                            PUNCT_VERTICAL_SLASH_ASCII_124	 	        : '|'  ;    //  use crisp criteria from materialistic sets (abstract, network, arrays)
+                            PUNCT_QUESTION_MARK_ASCII_63	 		    : '?'  ;    //  use crisp criteria from category functions (traits) (abstract, network, arrays)
+                            PUNCT_TILDE_SWUNG_DASH_ASCII_126	 	    : '~'  ;    //  use fuzzy / probabilistic criteria for deciding logic questions (fuzzy logic + distribution calculus)
+
+
+                            //  Grouping Brackets Punctuation
+                            PUNCT_BRACKET_ROUND_OPENING_ASCII_40	    : '('  ;
+                            PUNCT_BRACKET_ROUND_CLOSING_ASCII_41	    : ')'  ;
+                            PUNCT_BRACKET_SQUARE_OPENING_ASCII_91	    : '['  ;
+                            PUNCT_BRACKET_SQUARE_CLOSING_ASCII_93	    : ']'  ;
+                            PUNCT_BRACKET_CURLY_OPENING_ASCII_123	    : '{'  ;
+                            PUNCT_BRACKET_CURLY_CLOSING_ASCII_125	    : '}'  ;
+
+
+                            //  Arithmetic Operators Punctuation
+                            PUNCT_HYPHEN_MINUS_SIGN_ASCII_45	 	    : '-'  ;
+                            PUNCT_PLUS_SIGN_ASCII_43	 		        : '+'  ;
+                            PUNCT_ASTERISK_MULTIPY_ASCII_42	 	        : '*'  ;
+                            PUNCT_CARET_CIRCUMFLEX_POWER_ASCII_94       : '^'  ;
+                            PUNCT_FORWARD_SLASH_DIVISION_ASCII_47       : '/'  ;
+
+
+                            //  Comparison operators Punctuation
+                            PUNCT_EQUALS_SIGN_ASCII_61	 		        : '='  ;
+                            PUNCT_GREATER_THAN_SIGN_ASCII_62 	        : '>'  ;
+                            PUNCT_SMALLER_THAN_SIGN_ASCII_60	 	    : '<'  ;
+
+
+                            // System control and implementation Punctuation
+
+                            PUNCT_AMPERSAND_ASCII_38	 	            : '&'  ;
+                            PUNCT_DOLLAR_SIGN_ASCII_36	 		        : '$'  ;
+                            PUNCT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96 	    : '`'  ;
+                            PUNCT_PERCENT_SIGN_ASCII_37	 		        : '%'  ;
+
+
+
+
+                            // Punctuation for naming synonyms, escaping and quoting
+                            PUNCT_BACKWARD_SLASH_ASCII_92	 	        : '\\' ;
+                            PUNCT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34  : '"'  ;
+                            PUNCT_APOSTROPHE_SINGLE_QUOTE_ASCII_39	    : '\'' ;
+
+                    */
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+        
+        
+        
+                // The following can contain NUL that messes up C string handling functions if allowed to be defined freely:
+                // Thus allow prefixes only with very specific expected parse points (e.g. the equivalent of \t        
+                    //  - the \x 1 byte Hex encoding
+                    //  - the \u 2 byte Hex encoding
+                    //  - the \U 4 byte Hex encoding
+        
+
+//                DRAFT ----  EXPLICIT_ Fragments are for visible representations in parsed Evolvix Code
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_DEC :     '%\\ud'    ; //  % for system technicalities AND Backslash for synonym AND 'ud' for Unicode encoded in DECIMAL digits
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_HEX :     '%\\uh'    ; //  % for system technicalities AND Backslash for synonym AND 'uh' for Unicode encoded in HEXadecimal
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_C_CHARACTER :     '%\\ac'    ; //  % for system technicalities AND Backslash for synonym AND 'ac' for ASCII ControlCharacter as known from the C Language (e.g. \t for tab)
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_BY_SYMBOL_NAME :     '%\\cs'     ; //  % for system technicalities AND Backslash for synonym AND 'cs' for  Control Symbol (e.g. %\cTAB for \t)
+
+//                // DRAFT ----  IMPLICIT_ Fragments are the actual byte-code number in the parsed stream (directly)
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_dec :     '%\\ud'    ; //  % for system technicalities AND Backslash for synonym AND 'ud' for Unicode encoded in Decimal digits
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_HEX :     '%\\uh'    ; //  % for system technicalities AND Backslash for synonym AND 'uh' for Unicode encoded in Hexadecimal
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_C_CHARACTER :     '%\\ac'    ; //  % for system technicalities AND Backslash for synonym AND 'ac' for ASCII ControlCharacter as known from the C Language (e.g. \t for tab)
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_BY_SYMBOL_NAME :     '%\\cs'    ; //  % for system technicalities AND Backslash for synonym AND 'cs' for  Control Symbol (e.g. %\cTAB for \t)
+
+//                 // fragment FRAGMENT_ANTLR_PREFIX_FOR_ANY_UNICODE_HEX_u              :     '\\u'       ; //  \u Hexnumber as in the default ANTLR grammar. 
+//                 // fragment FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS              :     '\\'        ; //  e.g. \t tab etc. 
+
+
+                // UNICODE_CHARACTER_CodePoint_2_Byte_4_HexDigitSequence_C_PREFIX : '\\' 'u' ;
+
+                // The following recognizer is too generic for UTF8 (needs validity check included to avoid breaking out of the box):
+                // fragment HEXADECIMAL_DIGIT : ('0'..'9' |'a'..'f'|'A'..'F') ;
+
+                //  fragment
+                //  UNICODE_CHARACTER_CodePoint_2_Byte_4_HexDigitSequence_C_PREFIX 
+                //      :   '\\' 'u' HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT   ;  //  
+
+
+
+
+
+
+
+
+
+/*   History Heap of ANTLR Parser past: all the following has been deprecated by Lion after 2017-08-20:
+
+
 
 fragment
 OCTAL_ESC
@@ -5920,6 +6674,180 @@ OCTAL_ESC
     |   '\\' ('0'..'7') ('0'..'7')
     |   '\\' ('0'..'7')
     ;
+
+
+
+*/
+
+			
+			 
+/* DANGER_DEACTIVATE_2017_08_Lion_FIX_THIS_HACK
+UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
+	:	( DIGIT+ DOT DIGIT+ )   // 1.2 can be UserIndex or Float without exponent
+	// no longer allowed in puncutation syntax, where leading dot is an item; Maybe allow later, but not for now!      |	(        DOT DIGIT+ )	// .05 is short for 0.05  // leading dot is allowed in UserIndex
+	|	( DIGIT+ DOT        )	// 1.   is short for 1.0 and should not be a syntax error for float or UserIndex, even if unusual
+	;
+
+UNSIGNED_FLOAT_WITH_EXPONENT
+	:	
+			( UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL 	EXPONENT  )  // 2.2e5 etc
+		| 	( UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL  				EXPONENT  )	 // 1e5  is a valid float too
+	;
+
+
+USERINDEX_3LEVEL_OR_MORE
+	:	UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL DOT ( DOT | DIGIT )*   // allow dot at the end.
+	;
+
+DATE
+	:	DIGIT DIGIT DIGIT DIGIT '-' DIGIT DIGIT '-' DIGIT DIGIT   // YYYY-MM-DD is easier to parse, internationally compatible and Y2.1K proof
+	;
+
+fragment DIGIT	 		: ('0'..'9')  ;
+fragment EXPONENT	 	: ('e'|'E') ( PLUS | HYPHEN)? DIGIT+ ;
+
+
+
+fragment LETTER	 		: ('a'..'z') | ('A'..'Z')  ;
+
+*/
+
+
+
+
+
+
+ 
+ //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Comment Symbols Design goals:
+//  - make parsing simple: single and multi-line comments need to be easy to distinguish
+//  - allow nested multi-line comments
+//  - do not use anything that we might otherwise use in evolvix or related tools or that could crop up in documentation
+
+// Here are some symbol candidates considered (single line, multi-line start, multi-line stop):
+//   //  //* *//   ==  Hard to get ANTLR Lexer to distinguish between the two; how hard will this be for syntax editors.....? Generated by outommenting bullet points starting with *
+//   #   		   ==  Might need the number symbol for other stuff
+//   /* */		   ==  Might need the +- and */ or /*  for plus-minus and times-divided to quantify geometric standard devidations
+//   /// /** **/   ==  Doxygen uses all these strings... 
+//   /{  }/        ==  Avoid the divided by some curly bracket notion...
+//   /-  -/        ==  Too easily generated by automatically outcommenting a bullet list starting with - Also, this is nice and easy on the eyes; reserve for something else.
+//   /--  --/      ==  This is nice and easy on the eyes; reserve for something else, 
+//                     like drawing escapable pictures in Infoblocks: e.g. http://stackoverflow.com/questions/2542156/openssl-ssl-encryption
+//   // /{{  }}/   ==  This is very rare, see http://symbolhound.com/?q=%2F%7B%7B 
+//   // /�  �/     ==  This is very rare, see http://symbolhound.com/?q=%2F�+   BUT Hard to find on US keyboard  AND the parser has problems with this...
+//   // /!!  !!/   ==  This is very rare, see http://symbolhound.com/?q=%21%21%2F    WORKS!
+
+
+// It does not work to deal with comments in the parser. ==> hide comments in the Lexer => no need to deal with it in parser...
+
+
+// Current favorite:
+//    // for single line comment (to follow the c++ standard...); this is the recommended type of comments and hence easy
+//    
+//    /!!  to open and !!/ to close a multi line comment. This is very rare, see http://symbolhound.com/?q=%2F�+
+//    This is harder to find on the US keyboard. But Multi-line comments shouldn't be used a lot, just in emergencies, so making this harder to access is OK.
+											// This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
+											// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /� are to be �/ commented out.
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////
+//
+// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
+
+/*
+old_COMMENT_SINGLE_LINE  
+    :   '!' ( UPPERCASE_L | Lowercase_l )  ~('\n'|'\r')*  ( old_LINE_ENDING | EOF )	
+    	{$channel=HIDDEN;} // Hide these comments from parser works much better than not...   
+    ;
+ 
+    
+old_COMMENT_MULTI_LINE_NESTED_Unimportant   
+   	:    COMMENT_MULTI_LINE_NESTED_START_Unimportant  
+   		 ( 		options {greedy=false;} : 
+   		 	( COMMENT_MULTI_LINE_NESTED_Unimportant 
+   		 	| .)
+   		 )* 
+   		 COMMENT_MULTI_LINE_NESTED_END_Unimportant      		 	
+   		 // Not possible to match EOF: Since these comments can be nested, multiple EOF would be needed to make the Lexer close this properly. 
+   		 // However, these do not exist, so ...  the only alternatives seem to be
+   		 //    - multi-level nested comments and a run-time error if EOF comes too early or
+   		 //    - we drop the extra level of comment nesting and we can deal with EOF as properly terminating a comment. 
+
+   		 {$channel=HIDDEN;}  // Hide these comments from parser works much better than not...    
+	;
+
+
+
+
+
+
+
+
+
+
+        // Do not yet finalize these in the Lexer! 
+        // It may be essential to access letters individually in the parser!
+        fragment LETTER_ENGLISH_CORE_EVOLVIX 
+            : ( FRAGMENT_LETTER_Lowercase_any | FRAGMENT_LETTER_UPPERCASE_ANY ) 
+            ;
+
+        fragment FRAGMENT_LETTER_Lowercase_any  :	( 'a' .. 'z' ) ;
+
+        fragment FRAGMENT_LETTER_UPPERCASE_ANY  :	( 'A' .. 'Z' ) ;
+
+
+        fragment FRAGMENT_DIGIT  :	( '0' .. '9' ) ;
+
+
+
+
+*/
+
+
+fragment
+COMMENT_SINGLE_LINE_START_BIG   		:	'L'   ;   // make this easy to use = frequent comment, so little to learn.
+
+fragment
+COMMENT_SINGLE_LINE_START_SMALL   		:	'l'   ;   // make this easy to use = frequent comment, so little to learn.
+
+
+ // some nesting issues make this happen....
+  // fragment
+ // COMMENT_MULTI_LINE_NESTED_START_Important    	:	'!++'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
+													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
+ // fragment
+  // COMMENT_MULTI_LINE_NESTED_END_Important    	:	'++!'   ;   
+
+
+fragment
+COMMENT_MULTI_LINE_NESTED_START_Unimportant    	:	'!--'   ;   // This is the exception for outcommenting blocks of code => OK to make harder to use. Is an advanced feature. 
+													// Do not add a verose comment like " Comment start" to avoid clutter if fractions of a line /!! are to be !!/ commented out.
+fragment
+COMMENT_MULTI_LINE_NESTED_END_Unimportant    	:	'--!'   ;   
+
+
+
+
+///////////////////////
+// These rules should  never be reached if all lexer symbols above work fine!
+
+
+ESC_SEQ
+    :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
+    |   UNICODE_ESC
+    |   OCTAL_ESC
+    ;
+
+
+ 
+
+fragment
+HEX_DIGIT  : ('0'..'9' |'a'..'f'|'A'..'F') ;
+
+
+     
 
 fragment
 UNICODE_ESC

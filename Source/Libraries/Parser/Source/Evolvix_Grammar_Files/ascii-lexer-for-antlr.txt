@@ -1,0 +1,791 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+//  Separator Punctuation
+PUNCT_SPACE             :   FRAGMENT_SPACE_ASCII_32                 ; //
+PUNCT_COMMA             :   FRAGMENT_COMMA_ASCII_44                 ; //
+PUNCT_SEMI_COLON        :   FRAGMENT_SEMI_COLON_ASCII_59            ; //
+
+//  HumanInfoTag    Punctuation
+PUNCT_EXCLAMATION_MARK  :   FRAGMENT_EXCLAMATION_MARK_ASCII_33      ; //
+PUNCT_TAG_HASH_SIGN     :   FRAGMENT_TAG_HASH_NUMBER_SIGN_ASCII_35  ; //
+
+//  Data Structure Punctuation for nesting, typing, linking 
+PUNCT_DOT               :   FRAGMENT_DOT_FULL_STOP_ASCII_46         ; //
+PUNCT_COLON             :   FRAGMENT_COLON_ASCII_58                 ; //
+PUNCT_AT_SIGN           :   FRAGMENT_AT_SIGN_ASCII_64               ; //
+PUNCT_UNDERSCORE        :   FRAGMENT_UNDERSCORE_ASCII_95            ; //
+
+//  Conditional Restrictions Punctuation                             
+PUNCT_VERTICAL_SLASH    :   FRAGMENT_VERTICAL_SLASH_ASCII_124       ; //
+PUNCT_QUESTION_MARK     :   FRAGMENT_QUESTION_MARK_ASCII_63         ; //
+PUNCT_TILDE_SWUNG_DASH  :   FRAGMENT_TILDE_SWUNG_DASH_ASCII_126     ; //
+
+//  Comparison operators Punctuation
+PUNCT_EQUALS_SIGN       :   FRAGMENT_EQUALS_SIGN_ASCII_61           ; //
+PUNCT_GREATER_THAN_SIGN :   FRAGMENT_GREATER_THAN_SIGN_ASCII_62     ; //
+PUNCT_SMALLER_THAN_SIGN :   FRAGMENT_SMALLER_THAN_SIGN_ASCII_60     ; //
+
+// System control and implementation Punctuation
+PUNCT_AMPERSAND         :   FRAGMENT_AMPERSAND_ASCII_38             ; //
+PUNCT_DOLLAR_SIGN       :   FRAGMENT_DOLLAR_SIGN_ASCII_36           ; //
+PUNCT_BACK_QUOTE        :   FRAGMENT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96   ; //
+PUNCT_PERCENT           :   FRAGMENT_PERCENT_SIGN_ASCII_37          ; //
+
+// Punctuation for naming synonyms, escaping and quoting
+PUNCT_BACKWARD_SLASH                :   FRAGMENT_BACKWARD_SLASH_ASCII_92                ; //
+PUNCT_QUOTATION_MARK_DOUBLE_QUOTE   :   FRAGMENT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34   ; //
+PUNCT_APOSTROPHE_SINGLE_QUOTE       :   FRAGMENT_APOSTROPHE_SINGLE_QUOTE_ASCII_39       ; //
+
+//  Grouping Brackets Punctuation
+PUNCT_BRACKET_ROUND_OPENING         :   FRAGMENT_BRACKET_ROUND_OPENING_ASCII_40         ; //
+PUNCT_BRACKET_ROUND_CLOSING         :   FRAGMENT_BRACKET_ROUND_CLOSING_ASCII_41         ; //
+PUNCT_BRACKET_SQUARE_OPENING        :   FRAGMENT_BRACKET_SQUARE_OPENING_ASCII_91        ; //
+PUNCT_BRACKET_SQUARE_CLOSING        :   FRAGMENT_BRACKET_SQUARE_CLOSING_ASCII_93        ; //
+PUNCT_BRACKET_CURLY_OPENING         :   FRAGMENT_BRACKET_CURLY_OPENING_ASCII_123        ; //
+PUNCT_BRACKET_CURLY_CLOSING         :   FRAGMENT_BRACKET_CURLY_CLOSING_ASCII_125        ; //
+
+//  Arithmetic Operators Punctuation
+PUNCT_HYPHEN_MINUS_SIGN             :   FRAGMENT_HYPHEN_MINUS_SIGN_ASCII_45             ; //
+PUNCT_PLUS_SIGN                     :   FRAGMENT_PLUS_SIGN_ASCII_43                     ; //
+PUNCT_ASTERISK_MULTIPY              :   FRAGMENT_ASTERISK_MULTIPY_ASCII_42              ; //
+PUNCT_CARET_CIRCUMFLEX_POWER        :   FRAGMENT_CARET_CIRCUMFLEX_POWER_ASCII_94        ; //
+PUNCT_FORWARD_SLASH_DIVISION        :   FRAGMENT_FORWARD_SLASH_DIVISION_ASCII_47        ; //
+
+
+
+any_Digit_English_Evolvix_Core  
+: (
+            DIGIT_0  
+      |     DIGIT_1  
+      |     DIGIT_2  
+      |     DIGIT_3  
+      |     DIGIT_4  
+      |     DIGIT_5  
+      |     DIGIT_6  
+      |     DIGIT_7  
+      |     DIGIT_8  
+      |     DIGIT_9 
+)  ;
+
+
+DIGIT_0 :  FRAGMENT_DIGIT_0    ;
+DIGIT_1 :  FRAGMENT_DIGIT_1    ;
+DIGIT_2 :  FRAGMENT_DIGIT_2    ;
+DIGIT_3 :  FRAGMENT_DIGIT_3    ;
+DIGIT_4 :  FRAGMENT_DIGIT_4    ;
+DIGIT_5 :  FRAGMENT_DIGIT_5    ;
+DIGIT_6 :  FRAGMENT_DIGIT_6    ;
+DIGIT_7 :  FRAGMENT_DIGIT_7    ;
+DIGIT_8 :  FRAGMENT_DIGIT_8    ;
+DIGIT_9 :  FRAGMENT_DIGIT_9    ;
+
+any_Lowercase_Letter_English_Evolvix_Core  
+: (
+            Lowercase_a  
+      |     Lowercase_b  
+      |     Lowercase_c  
+      |     Lowercase_d  
+      |     Lowercase_e  
+      |     Lowercase_f  
+      |     Lowercase_g  
+      |     Lowercase_h  
+      |     Lowercase_i  
+      |     Lowercase_j  
+      |     Lowercase_k  
+      |     Lowercase_l  
+      |     Lowercase_m  
+      |     Lowercase_n  
+      |     Lowercase_o  
+      |     Lowercase_p  
+      |     Lowercase_q  
+      |     Lowercase_r  
+      |     Lowercase_s  
+      |     Lowercase_t  
+      |     Lowercase_u  
+      |     Lowercase_v  
+      |     Lowercase_w  
+      |     Lowercase_x  
+      |     Lowercase_y  
+      |     Lowercase_z  
+)  ;
+
+
+Lowercase_a :  FRAGMENT_LETTER_Lowercase_a      ;
+Lowercase_b :  FRAGMENT_LETTER_Lowercase_b      ;
+Lowercase_c :  FRAGMENT_LETTER_Lowercase_c      ;
+Lowercase_d :  FRAGMENT_LETTER_Lowercase_d      ;
+Lowercase_e :  FRAGMENT_LETTER_Lowercase_e      ;
+Lowercase_f :  FRAGMENT_LETTER_Lowercase_f      ;
+Lowercase_g :  FRAGMENT_LETTER_Lowercase_g      ;
+Lowercase_h :  FRAGMENT_LETTER_Lowercase_h      ;
+Lowercase_i :  FRAGMENT_LETTER_Lowercase_i      ;
+Lowercase_j :  FRAGMENT_LETTER_Lowercase_j      ;
+Lowercase_k :  FRAGMENT_LETTER_Lowercase_k      ;
+Lowercase_l :  FRAGMENT_LETTER_Lowercase_l      ;
+Lowercase_m :  FRAGMENT_LETTER_Lowercase_m      ;
+Lowercase_n :  FRAGMENT_LETTER_Lowercase_n      ;
+Lowercase_o :  FRAGMENT_LETTER_Lowercase_o      ;
+Lowercase_p :  FRAGMENT_LETTER_Lowercase_p      ;
+Lowercase_q :  FRAGMENT_LETTER_Lowercase_q      ;
+Lowercase_r :  FRAGMENT_LETTER_Lowercase_r      ;
+Lowercase_s :  FRAGMENT_LETTER_Lowercase_s      ;
+Lowercase_t :  FRAGMENT_LETTER_Lowercase_t      ;
+Lowercase_u :  FRAGMENT_LETTER_Lowercase_u      ;
+Lowercase_v :  FRAGMENT_LETTER_Lowercase_v      ;
+Lowercase_w :  FRAGMENT_LETTER_Lowercase_w      ;
+Lowercase_x :  FRAGMENT_LETTER_Lowercase_x      ;
+Lowercase_y :  FRAGMENT_LETTER_Lowercase_y      ;
+Lowercase_z :  FRAGMENT_LETTER_Lowercase_z      ;
+
+
+any_Lowercase_Letter_English_Evolvix_Core  
+: (
+            UPPERCASE_A  
+      |     UPPERCASE_B  
+      |     UPPERCASE_C  
+      |     UPPERCASE_D  
+      |     UPPERCASE_E  
+      |     UPPERCASE_F  
+      |     UPPERCASE_G  
+      |     UPPERCASE_H  
+      |     UPPERCASE_I  
+      |     UPPERCASE_J  
+      |     UPPERCASE_K  
+      |     UPPERCASE_L  
+      |     UPPERCASE_M  
+      |     UPPERCASE_N  
+      |     UPPERCASE_O  
+      |     UPPERCASE_P  
+      |     UPPERCASE_Q  
+      |     UPPERCASE_R  
+      |     UPPERCASE_S  
+      |     UPPERCASE_T  
+      |     UPPERCASE_U  
+      |     UPPERCASE_V  
+      |     UPPERCASE_W  
+      |     UPPERCASE_X  
+      |     UPPERCASE_Y  
+      |     UPPERCASE_Z 
+) ;
+
+
+UPPERCASE_A :  FRAGMENT_LETTER_UPPERCASE_A      ;
+UPPERCASE_B :  FRAGMENT_LETTER_UPPERCASE_B      ;
+UPPERCASE_C :  FRAGMENT_LETTER_UPPERCASE_C      ;
+UPPERCASE_D :  FRAGMENT_LETTER_UPPERCASE_D      ;
+UPPERCASE_E :  FRAGMENT_LETTER_UPPERCASE_E      ;
+UPPERCASE_F :  FRAGMENT_LETTER_UPPERCASE_F      ;
+UPPERCASE_G :  FRAGMENT_LETTER_UPPERCASE_G      ;
+UPPERCASE_H :  FRAGMENT_LETTER_UPPERCASE_H      ;
+UPPERCASE_I :  FRAGMENT_LETTER_UPPERCASE_I      ;
+UPPERCASE_J :  FRAGMENT_LETTER_UPPERCASE_J      ;
+UPPERCASE_K :  FRAGMENT_LETTER_UPPERCASE_K      ;
+UPPERCASE_L :  FRAGMENT_LETTER_UPPERCASE_L      ;
+UPPERCASE_M :  FRAGMENT_LETTER_UPPERCASE_M      ;
+UPPERCASE_N :  FRAGMENT_LETTER_UPPERCASE_N      ;
+UPPERCASE_O :  FRAGMENT_LETTER_UPPERCASE_O      ;
+UPPERCASE_P :  FRAGMENT_LETTER_UPPERCASE_P      ;
+UPPERCASE_Q :  FRAGMENT_LETTER_UPPERCASE_Q      ;
+UPPERCASE_R :  FRAGMENT_LETTER_UPPERCASE_R      ;
+UPPERCASE_S :  FRAGMENT_LETTER_UPPERCASE_S      ;
+UPPERCASE_T :  FRAGMENT_LETTER_UPPERCASE_T      ;
+UPPERCASE_U :  FRAGMENT_LETTER_UPPERCASE_U      ;
+UPPERCASE_V :  FRAGMENT_LETTER_UPPERCASE_V      ;
+UPPERCASE_W :  FRAGMENT_LETTER_UPPERCASE_W      ;
+UPPERCASE_X :  FRAGMENT_LETTER_UPPERCASE_X      ;
+UPPERCASE_Y :  FRAGMENT_LETTER_UPPERCASE_Y      ;
+UPPERCASE_Z :  FRAGMENT_LETTER_UPPERCASE_Z      ;
+
+
+
+
+
+
+
+ASCII_Control_BELL_ALERT_HUMANS_in_C                :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER   ;
+ASCII_Control_BACKSPACE_DELETE_PREVIOUS_CHAR_in_C   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER   ;
+ASCII_Control_HORIZONTAL_TAB_in_C                   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_Control_LINE_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER   ;
+ASCII_Control_VERTICAL_TAB_in_C                     :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_Control_FORM_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER   ;
+ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER   ;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+///////////////////// FRAGMENTS   //////////////////////////////////////////////
+///////////////////// FRAGMENTS   //////////////////////////////////////////////
+
+///////////////////// Punctuation //////////////////////////////////////////////
+
+        //  Separator Punctuation
+            fragment FRAGMENT_SPACE_ASCII_32	 		            : ' '  ;
+            fragment FRAGMENT_COMMA_ASCII_44	 		            : ','  ;
+            fragment FRAGMENT_SEMI_COLON_ASCII_59	 		        : ';'  ;
+
+        //  HumanInfoTag    Punctuation
+            fragment FRAGMENT_EXCLAMATION_MARK_ASCII_33	            : '!'  ;
+            fragment FRAGMENT_TAG_HASH_NUMBER_SIGN_ASCII_35	 		: '#'  ;
+
+        //  Data Structure Punctuation for nesting, typing, linking 
+            fragment FRAGMENT_DOT_FULL_STOP_ASCII_46	 		    : '.'  ;
+            fragment FRAGMENT_COLON_ASCII_58	 		            : ':'  ;
+            fragment FRAGMENT_AT_SIGN_ASCII_64	 		            : '@'  ;
+            fragment FRAGMENT_UNDERSCORE_ASCII_95	 	            : '_'  ;
+
+        //  Conditional Restrictions Punctuation                                //  (or set operators?)
+            fragment FRAGMENT_VERTICAL_SLASH_ASCII_124	 	        : '|'  ;    //  use crisp criteria from materialistic sets (abstract, network, arrays)
+            fragment FRAGMENT_QUESTION_MARK_ASCII_63	 		    : '?'  ;    //  use crisp criteria from category functions (traits) (abstract, network, arrays)
+            fragment FRAGMENT_TILDE_SWUNG_DASH_ASCII_126	 	    : '~'  ;    //  use fuzzy / probabilistic criteria for deciding logic questions (fuzzy logic + distribution calculus)
+
+        //  Comparison operators Punctuation
+            fragment FRAGMENT_EQUALS_SIGN_ASCII_61	 		        : '='  ;
+            fragment FRAGMENT_GREATER_THAN_SIGN_ASCII_62 	        : '>'  ;
+            fragment FRAGMENT_SMALLER_THAN_SIGN_ASCII_60	 	    : '<'  ;
+
+        // System control and implementation Punctuation
+            fragment FRAGMENT_AMPERSAND_ASCII_38	 	            : '&'  ;
+            fragment FRAGMENT_DOLLAR_SIGN_ASCII_36	 		        : '$'  ;
+            fragment FRAGMENT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96 	    : '`'  ;
+            fragment FRAGMENT_PERCENT_SIGN_ASCII_37	 		        : '%'  ;
+
+        // Punctuation for naming synonyms, escaping and quoting
+            fragment FRAGMENT_BACKWARD_SLASH_ASCII_92	 	        : '\\' ;
+            fragment FRAGMENT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34  : '"'  ;
+            fragment FRAGMENT_APOSTROPHE_SINGLE_QUOTE_ASCII_39	    : '\'' ;
+
+        //  Grouping Brackets Punctuation
+            fragment FRAGMENT_BRACKET_ROUND_OPENING_ASCII_40	    : '('  ;
+            fragment FRAGMENT_BRACKET_ROUND_CLOSING_ASCII_41	    : ')'  ;
+            fragment FRAGMENT_BRACKET_SQUARE_OPENING_ASCII_91	    : '['  ;
+            fragment FRAGMENT_BRACKET_SQUARE_CLOSING_ASCII_93	    : ']'  ;
+            fragment FRAGMENT_BRACKET_CURLY_OPENING_ASCII_123	    : '{'  ;
+            fragment FRAGMENT_BRACKET_CURLY_CLOSING_ASCII_125	    : '}'  ;
+
+        //  Arithmetic Operators Punctuation
+            fragment FRAGMENT_HYPHEN_MINUS_SIGN_ASCII_45	 	    : '-'  ;
+            fragment FRAGMENT_PLUS_SIGN_ASCII_43	 		        : '+'  ;
+            fragment FRAGMENT_ASTERISK_MULTIPY_ASCII_42	 	        : '*'  ;
+            fragment FRAGMENT_CARET_CIRCUMFLEX_POWER_ASCII_94       : '^'  ;
+            fragment FRAGMENT_FORWARD_SLASH_DIVISION_ASCII_47       : '/'  ;
+
+
+
+
+
+
+
+        fragment FRAGMENT_DIGIT  :	( '0' .. '9' ) ;
+
+
+            fragment FRAGMENT_DIGIT_0  :	'0' ;
+            fragment FRAGMENT_DIGIT_1  :	'1' ;
+            fragment FRAGMENT_DIGIT_2  :	'2' ;
+            fragment FRAGMENT_DIGIT_3  :	'3' ;
+            fragment FRAGMENT_DIGIT_4  :	'4' ;
+            fragment FRAGMENT_DIGIT_5  :	'5' ;
+            fragment FRAGMENT_DIGIT_6  :	'6' ;
+            fragment FRAGMENT_DIGIT_7  :	'7' ;
+            fragment FRAGMENT_DIGIT_8  :	'8' ;
+            fragment FRAGMENT_DIGIT_9  :	'9' ;
+
+
+
+            fragment FRAGMENT_LETTER_Lowercase_a  :	'a' ;
+            fragment FRAGMENT_LETTER_Lowercase_b  :	'b' ;
+            fragment FRAGMENT_LETTER_Lowercase_c  :	'c' ;
+            fragment FRAGMENT_LETTER_Lowercase_d  :	'd' ;
+            fragment FRAGMENT_LETTER_Lowercase_e  :	'e' ;
+            fragment FRAGMENT_LETTER_Lowercase_f  :	'f' ;
+            fragment FRAGMENT_LETTER_Lowercase_g  :	'g' ;
+            fragment FRAGMENT_LETTER_Lowercase_h  :	'h' ;
+            fragment FRAGMENT_LETTER_Lowercase_i  :	'i' ;
+            fragment FRAGMENT_LETTER_Lowercase_j  :	'j' ;
+            fragment FRAGMENT_LETTER_Lowercase_k  :	'k' ;
+            fragment FRAGMENT_LETTER_Lowercase_l  :	'l' ;
+            fragment FRAGMENT_LETTER_Lowercase_m  :	'm' ;
+            fragment FRAGMENT_LETTER_Lowercase_n  :	'n' ;
+            fragment FRAGMENT_LETTER_Lowercase_o  :	'o' ;
+            fragment FRAGMENT_LETTER_Lowercase_p  :	'p' ;
+            fragment FRAGMENT_LETTER_Lowercase_q  :	'q' ;
+            fragment FRAGMENT_LETTER_Lowercase_r  :	'r' ;
+            fragment FRAGMENT_LETTER_Lowercase_s  :	's' ;
+            fragment FRAGMENT_LETTER_Lowercase_t  :	't' ;
+            fragment FRAGMENT_LETTER_Lowercase_u  :	'u' ;
+            fragment FRAGMENT_LETTER_Lowercase_v  :	'v' ;
+            fragment FRAGMENT_LETTER_Lowercase_w  :	'w' ;
+            fragment FRAGMENT_LETTER_Lowercase_x  :	'x' ;
+            fragment FRAGMENT_LETTER_Lowercase_y  :	'y' ;
+            fragment FRAGMENT_LETTER_Lowercase_z  :	'z' ;
+
+        fragment FRAGMENT_LETTER_Lowercase_any  :	( 'a' .. 'z' ) ;
+
+        fragment FRAGMENT_LETTER_UPPERCASE_ANY  :	( 'A' .. 'Z' ) ;
+
+            fragment FRAGMENT_LETTER_UPPERCASE_A  :	'A' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_B  :	'B' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_C  :	'C' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_D  :	'D' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_E  :	'E' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_F  :	'F' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_G  :	'G' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_H  :	'H' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_I  :	'I' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_J  :	'J' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_K  :	'K' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_L  :	'L' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_M  :	'M' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_N  :	'N' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_O  :	'O' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_P  :	'P' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Q  :	'Q' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_R  :	'R' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_S  :	'S' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_T  :	'T' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_U  :	'U' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_V  :	'V' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_W  :	'W' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_X  :	'X' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Y  :	'Y' ;
+            fragment FRAGMENT_LETTER_UPPERCASE_Z  :	'Z' ;
+
+
+
+        // Do not yet finalize these in the Lexer! 
+        // It may be essential to access letters individually in the parser!
+        fragment LETTER_ENGLISH_CORE_EVOLVIX 
+            : ( FRAGMENT_LETTER_Lowercase_any | FRAGMENT_LETTER_UPPERCASE_ANY ) 
+            ;
+
+
+    
+    fragment FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS     
+        : '\\'     //  e.g. prefix for the t in: \t tab etc. 
+        ;
+
+
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_SYMBOL_NAME :      'BEL'       ; //   
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_HEX :      '07'        ; //  
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_DEC :      '07'        ; //  
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER :      'a'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_SYMBOL_NAME :      'BS'        ; //   
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_HEX :      '08'        ; //  
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_DEC :      '08'        ; //  
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER :      'b'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_SYMBOL_NAME :      'HT'        ; //   
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_HEX :      '09'        ; //  
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_DEC :      '09'        ; //  
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER :      't'         ; //  not available
+
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_SYMBOL_NAME :      'LF'         ; //   
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_HEX :     ('0A' | '0a') ; //  
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_DEC :      '10'         ; //  
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER :      'n'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_SYMBOL_NAME :      'VT'         ; //   
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_HEX :     ('0B' | '0b') ; //  
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_DEC :      '11'         ; //  
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER :      'v'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_SYMBOL_NAME :      'FF'         ; //   
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_HEX :     ('0C' | '0c') ; //  
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_DEC :      '12'         ; //  
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER :      'f'          ; //  not available
+
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_SYMBOL_NAME :      'CR'         ; //   
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_HEX :     ('0D' | '0d') ; //  
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_DEC :      '13'         ; //  
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER :      'r'          ; //  not available
+
+
+
+
+
+            //   For Evolvix encodings follow the C standard:
+            //   See table in : 
+            //      https://en.wikipedia.org/wiki/Escape_sequences_in_C
+            //      http://en.cppreference.com/w/cpp/language/escape
+            //   
+            //   Escape sequence 	Hex value in ASCII 	Character represented
+            //   \a 	            07 	                Alert (Beep, Bell)      (added in C89) 
+            //   \b 	            08 	                Backspace
+            //   \f 	            0C 		            Formfeed
+            //   \n 	            0A 		            Newline (Line Feed);    see notes in wikipedia: is 1 byte in C translated only into two once actually printed.
+            //   \r 	            0D 		            Carriage Return
+            //   \t 	            09 		            Horizontal Tab
+            //   \v 	            0B 		            Vertical Tab
+            //   \\ 	            5C 		            Backslash
+            //   \' 	            27 		            Single quotation mark
+            //   \" 	            22 		            Double quotation mark
+                
+                        //   Reserve for future use in Evolvix
+                        //   \e          note2  1B 	                Escape character (some character sets)      CAREFUL WITH THIS ONE: MAYBE USE FOR EVOLVIX SPECIAL?
+                        //   \E                 ??                  Future use in Evolvix reserved
+                        //
+                                //   DEPRECATED for Evolvix:
+                                //   \? 	            3F 		            (= NOT IN EVOLVIX: WHAT IS THE POINT?) Question mark           (used to avoid trigraphs)
+                                //   \nnn        note1  any 	            OCTAL (= NOT IN EVOLVIX: WHAT IS THE POINT?) The byte whose numerical value is given by nnn 
+                                //                                          interpreted as an octal number \0 is also easily represented as \x00 (and arguably should not be that short anyway)
+                
+                                //   NOT UTF-8 compatible ==> do not allow in E sources:
+                                //   These are flexible, but may be dangerous: entering \x00 equivalents will lead to premature NULL termination! ===> UTF8 may be MUCH better (only allow in strings for now...)
+                                //   \xhh… 	            any 	            The byte whose numerical value is given by hh… interpreted as a hexadecimal number (= IN EVOLVIX ALLOW 2 HEX DIGITS ONLY) = 8 bit only
+                                //   \Uhhhhhhhh  note3 	none 	            Unicode code point where h is a hexadecimal digit   (= 8 HEX DIGITS ONLY) = 32 bit
+                                //   \uhhhh      note4  none 	            Unicode code point below 10000 hexadecimal          (= 4 HEX DIGITS ONLY) = 16 bit
+                                //
+                                //   
+                                //       Note 1.^ There may be one, two, or three octal numerals n present; see the Notes section in wikipedia.
+                                //       Note 2.^ Common non-standard code; see the Notes section in wikipedia.
+                                //       Note 3.^ \U takes 8 hexadecimal digits h; see the Notes section in wikipedia.
+                                //       Note 4.^ \u takes 4 hexadecimal digits h; see the Notes section in wikipedia. 
+
+        // Conclusions:
+        // What we need for Evolvix to be able to parse everything is this:
+        //  - NO special introductory byte for unicode UTF8 introduction; unix, posix etc are supposed to 
+        //    use LOCALE to know that this file is unicode encoded. Tell the C code this by  
+        //    calling all string handling file locales at intro (see libutf8 info, et al. intros)
+        //  - the base texts are of Type Text7bit = 7bit ASCII that are NUL terminated  
+        //    (ONLY 1 NUL at the END, not inbetween from non-UTF8 encodings) and recognize  
+        //    the following escapes:
+        //  - the escaped characters above as in C standard 
+        //  - some way of allowing for UTF8 sequences (=Text8bit) in the corresponding contexts (e.g. "...."= 8bit UTF8 text by default!)
+        
+        
+        
+        
+        
+        
+        
+        
+        
+////////////////////////////////////////////////////// UTF8 char parsing here /////////////////////////    
+        
+    fragment    UTF8_UNCHECKED_BYTE_IN_TEXT 
+        :
+                 ( UTF8_Byte_1of1 | UTF8_Byte_2of1  )+   
+                // TODO EXCLUDE "" and do proper structure.... for a text literal '"' '"'
+        ;        
+    fragment UTF8_Byte_1of1 : ( '\x01' .. '\x7F' ) ;
+    fragment UTF8_Byte_2of1 : ( '\x80' .. '\xFF' ) ;
+
+////////////////////////////////////////////////////// UTF8 char parsing above /////////////////////////  
+
+
+
+
+
+
+
+
+
+
+  
+        
+////////////////////////////////////////////////////// ASCII CONTROL TREASURES STORED FOR LATER START /////////////////////////    
+        
+        
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_SYMBOL_NAME :      'NULL'        ; //   
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_HEX :      '00'        ; //  
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_DEC :      '00'        ; //  
+// fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_SYMBOL_NAME :      'SOH'        ; //   
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_HEX :      '01'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_DEC :      '01'        ; //  
+// fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_SYMBOL_NAME :      'STX'        ; //   
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_HEX :      '02'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_DEC :      '02'        ; //  
+// fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_SYMBOL_NAME :      'ETX'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_HEX :      '03'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_DEC :      '03'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_SYMBOL_NAME :      'EOT'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_HEX :      '04'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_DEC :      '04'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_SYMBOL_NAME :      'ENQ'        ; //   
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_HEX :      '05'        ; //  
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_DEC :      '05'        ; //  
+// fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'ACK'        ; //   
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '06'        ; //  
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '06'        ; //  
+// fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_SYMBOL_NAME :      'SO'        ; //   
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_HEX :     ('0E' | '0e') ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_DEC :      '14'         ; //  
+// fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_C_CHARACTER :      ''           ; //  not available
+ 
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_SYMBOL_NAME :      'SI'        ; //   
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_HEX :     ('0F' | '0f') ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_DEC :      '15'         ; //  
+// fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_C_CHARACTER :      ''           ; //  not available
+ 
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_SYMBOL_NAME :      'DLE'        ; //   
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_HEX :      '10'        ; //  
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_DEC :      '16'        ; //  
+// fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_SYMBOL_NAME :      'DC1'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_HEX :      '11'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_DEC :      '17'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_SYMBOL_NAME :      'DC2'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_HEX :      '12'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_DEC :      '18'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_SYMBOL_NAME :      'DC3'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_HEX :      '13'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_DEC :      '19'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_SYMBOL_NAME :      'DC4'        ; //   
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_HEX :      '14'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_DEC :      '20'        ; //  
+// fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'NAK'        ; //   
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '15'        ; //  
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '21'        ; //  
+// fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_SYMBOL_NAME :      'SYN'        ; //   
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_HEX :      '16'        ; //  
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_DEC :      '22'        ; //  
+// fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_SYMBOL_NAME :      'ETB'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_HEX :      '17'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_DEC :      '23'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_SYMBOL_NAME :      'CAN'        ; //   
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_HEX :      '18'        ; //  
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_DEC :      '24'        ; //  
+// fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_SYMBOL_NAME :      'EM'        ; //   
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_HEX :      '19'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_DEC :      '25'        ; //  
+// fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_C_CHARACTER :      ''          ; //  not available
+
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_SYMBOL_NAME :      'SUB'        ; //   
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_HEX :     ('1A' | '1a') ; //  
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_DEC :      '26'         ; //  
+// fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_SYMBOL_NAME :      'ESC'        ; //   
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_HEX :     ('1B' | '1b') ; //  
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_DEC :      '27'         ; //  
+// fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_SYMBOL_NAME :      'FS'         ; //   
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_HEX :     ('1C' | '1c') ; //  
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_DEC :      '28'         ; //  
+// fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_SYMBOL_NAME :      'GS'         ; //   
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_HEX :     ('1D' | '1d') ; //  
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_DEC :      '29'         ; //  
+// fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_SYMBOL_NAME :      'RS'         ; //   
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_HEX :     ('1E' | '1e') ; //  
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_DEC :      '30'         ; //  
+// fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_SYMBOL_NAME :      'US'         ; //   
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_HEX :     ('1F' | '1f') ; //  
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_DEC :      '31'         ; //  
+// fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_SYMBOL_NAME :      'DEL'        ; //   
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_HEX :     ('7F' | '7f') ; //  
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_DEC :      '127'        ; //  
+// fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_C_CHARACTER :      ''           ; //  not available
+
+        
+        
+////////////////////////////////////////////////////// ASCII CONTROL TREASURES STORED FOR LATER START /////////////////////////    
+        
+        
+        
+        
+        
+        
+            
+
+                /*  Direct defs in case they are needed 
+                
+                            //  Separator Punctuation
+                            PUNCT_SPACE_ASCII_32	 		            : ' '  ;
+                            PUNCT_COMMA_ASCII_44	 		            : ','  ;
+                            PUNCT_SEMI_COLON_ASCII_59	 		        : ';'  ;
+
+                            //  HumanInfoTag    Punctuation
+                            PUNCT_EXCLAMATION_MARK_ASCII_33	            : '!'  ;
+                            PUNCT_TAG_HASH_NUMBER_SIGN_ASCII_35	 		: '#'  ;
+
+
+
+                            //  Data Structure Punctuation for nesting, typing, linking 
+                            PUNCT_DOT_FULL_STOP_ASCII_46	 		    : '.'  ;
+                            PUNCT_COLON_ASCII_58	 		            : ':'  ;
+                            PUNCT_AT_SIGN_ASCII_64	 		            : '@'  ;
+                            PUNCT_UNDERSCORE_ASCII_95	 	            : '_'  ;
+
+
+                            //  Conditional Restrictions Punctuation                                //  (or set operators?)
+                            PUNCT_VERTICAL_SLASH_ASCII_124	 	        : '|'  ;    //  use crisp criteria from materialistic sets (abstract, network, arrays)
+                            PUNCT_QUESTION_MARK_ASCII_63	 		    : '?'  ;    //  use crisp criteria from category functions (traits) (abstract, network, arrays)
+                            PUNCT_TILDE_SWUNG_DASH_ASCII_126	 	    : '~'  ;    //  use fuzzy / probabilistic criteria for deciding logic questions (fuzzy logic + distribution calculus)
+
+
+                            //  Grouping Brackets Punctuation
+                            PUNCT_BRACKET_ROUND_OPENING_ASCII_40	    : '('  ;
+                            PUNCT_BRACKET_ROUND_CLOSING_ASCII_41	    : ')'  ;
+                            PUNCT_BRACKET_SQUARE_OPENING_ASCII_91	    : '['  ;
+                            PUNCT_BRACKET_SQUARE_CLOSING_ASCII_93	    : ']'  ;
+                            PUNCT_BRACKET_CURLY_OPENING_ASCII_123	    : '{'  ;
+                            PUNCT_BRACKET_CURLY_CLOSING_ASCII_125	    : '}'  ;
+
+
+                            //  Arithmetic Operators Punctuation
+                            PUNCT_HYPHEN_MINUS_SIGN_ASCII_45	 	    : '-'  ;
+                            PUNCT_PLUS_SIGN_ASCII_43	 		        : '+'  ;
+                            PUNCT_ASTERISK_MULTIPY_ASCII_42	 	        : '*'  ;
+                            PUNCT_CARET_CIRCUMFLEX_POWER_ASCII_94       : '^'  ;
+                            PUNCT_FORWARD_SLASH_DIVISION_ASCII_47       : '/'  ;
+
+
+                            //  Comparison operators Punctuation
+                            PUNCT_EQUALS_SIGN_ASCII_61	 		        : '='  ;
+                            PUNCT_GREATER_THAN_SIGN_ASCII_62 	        : '>'  ;
+                            PUNCT_SMALLER_THAN_SIGN_ASCII_60	 	    : '<'  ;
+
+
+                            // System control and implementation Punctuation
+
+                            PUNCT_AMPERSAND_ASCII_38	 	            : '&'  ;
+                            PUNCT_DOLLAR_SIGN_ASCII_36	 		        : '$'  ;
+                            PUNCT_BACK_QUOTE_ACCENT_GRAVE_ASCII_96 	    : '`'  ;
+                            PUNCT_PERCENT_SIGN_ASCII_37	 		        : '%'  ;
+
+
+
+
+                            // Punctuation for naming synonyms, escaping and quoting
+                            PUNCT_BACKWARD_SLASH_ASCII_92	 	        : '\\' ;
+                            PUNCT_QUOTATION_MARK_DOUBLE_QUOTE_ASCII_34  : '"'  ;
+                            PUNCT_APOSTROPHE_SINGLE_QUOTE_ASCII_39	    : '\'' ;
+
+                    */
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+//////////////////////////////////////////// History Heap for Unicode parsing: //////////////////////////////////////
+        
+        
+        
+                // The following can contain NUL that messes up C string handling functions if allowed to be defined freely:
+                // Thus allow prefixes only with very specific expected parse points (e.g. the equivalent of \t        
+                    //  - the \x 1 byte Hex encoding
+                    //  - the \u 2 byte Hex encoding
+                    //  - the \U 4 byte Hex encoding
+        
+
+//                DRAFT ----  EXPLICIT_ Fragments are for visible representations in parsed Evolvix Code
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_DEC :     '%\\ud'    ; //  % for system technicalities AND Backslash for synonym AND 'ud' for Unicode encoded in DECIMAL digits
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_HEX :     '%\\uh'    ; //  % for system technicalities AND Backslash for synonym AND 'uh' for Unicode encoded in HEXadecimal
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_C_CHARACTER :     '%\\ac'    ; //  % for system technicalities AND Backslash for synonym AND 'ac' for ASCII ControlCharacter as known from the C Language (e.g. \t for tab)
+//                fragment FRAGMENT_EXPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_BY_SYMBOL_NAME :     '%\\cs'     ; //  % for system technicalities AND Backslash for synonym AND 'cs' for  Control Symbol (e.g. %\cTAB for \t)
+
+//                // DRAFT ----  IMPLICIT_ Fragments are the actual byte-code number in the parsed stream (directly)
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_dec :     '%\\ud'    ; //  % for system technicalities AND Backslash for synonym AND 'ud' for Unicode encoded in Decimal digits
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_UNICODE_HEX :     '%\\uh'    ; //  % for system technicalities AND Backslash for synonym AND 'uh' for Unicode encoded in Hexadecimal
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_AS_C_CHARACTER :     '%\\ac'    ; //  % for system technicalities AND Backslash for synonym AND 'ac' for ASCII ControlCharacter as known from the C Language (e.g. \t for tab)
+//                fragment FRAGMENT_IMPLICIT_PREFIX_FOR_ASCII_CONTROL_CODES_BY_SYMBOL_NAME :     '%\\cs'    ; //  % for system technicalities AND Backslash for synonym AND 'cs' for  Control Symbol (e.g. %\cTAB for \t)
+
+//                 // fragment FRAGMENT_ANTLR_PREFIX_FOR_ANY_UNICODE_HEX_u              :     '\\u'       ; //  \u Hexnumber as in the default ANTLR grammar. 
+//                 // fragment FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS              :     '\\'        ; //  e.g. \t tab etc. 
+
+
+                // UNICODE_CHARACTER_CodePoint_2_Byte_4_HexDigitSequence_C_PREFIX : '\\' 'u' ;
+
+                // The following recognizer is too generic for UTF8 (needs validity check included to avoid breaking out of the box):
+                // fragment HEXADECIMAL_DIGIT : ('0'..'9' |'a'..'f'|'A'..'F') ;
+
+                //  fragment
+                //  UNICODE_CHARACTER_CodePoint_2_Byte_4_HexDigitSequence_C_PREFIX 
+                //      :   '\\' 'u' HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT HEXADECIMAL_DIGIT   ;  //  
+
+
+
+
