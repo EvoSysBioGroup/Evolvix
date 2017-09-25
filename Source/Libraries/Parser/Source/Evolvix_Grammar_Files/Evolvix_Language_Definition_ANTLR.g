@@ -5,15 +5,15 @@ grammar Evolvix_Language_Definition_ANTLR ;
 	// 1. Get Line positions etc out of ANTLR; It already works for Lexer Tokens; but we need this for (i) key words, and (ii) parser rules...
 	  	// http://stackoverflow.com/questions/8344264/how-to-get-line-number-in-antlr3-tree-parser-init-action		
   		// CommonTree ahead = (CommonTree)input.LT(1);   int line = ahead.getToken().getLine();
-  		// int line  = getTreeNodeStream().getTreeAdaptor().getToken( $b_UserName_UIUN.start ).getLine() ;
+  		// int line  = getTreeNodeStream().getTreeAdaptor().getToken( $ b_UserName_UIUN.start ).getLine() ;
 				
-				//		std::cout  << "    UserName LineNumber = "  << $old_IDENTIFIER.line  << "   Position = "  <<  $old_IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
+				//		std::cout  << "    UserName LineNumber = "  << $ old_IDENTIFIER.line  << "   Position = "  <<  $ old_IDENTIFIER->get_charPositionInLine()  << std::endl   ; 
 				//   	Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 
 // How to get the full content of a parsing rule: works using the @after clause... (but theire can be weird interactions: crashs if this is called by a rule and the rule containing the rule...
 // b_ReplaceStatement 	
- 	 //  	@after{  	std::cout  << "   b_ReplaceStatement @after = " << $text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @after $text...
- 	 //	    @after{  	std::string a = $text   ; }  // same as the cout statement above...
+ 	 //  	@ after{  	std::cout  << "   b_ReplaceStatement @after = " << $ text <<  std::endl ; }  // Makes the code crash in the b_Identifier_or_String_or_ReplaceStatement @ after $ text...
+ 	 //	    @ after{  	std::string a = $ text   ; }  // same as the cout statement above...
 //  	:	( K_REPLACE ws* K_BY ws* 
 
 
@@ -22,7 +22,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
 //       That will be a separate Jira ticket...
 
 // TODO: 2013-07-17 : Replace the UserName_UIUN and _UNUI etc by using labels as explained in
-		 					// { $d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// { $ d_InfoBlock::DetailsText 		= $ Label_DetailsText.text;    }  
 		 					// works without problem, see http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
 
  
@@ -30,7 +30,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
  
 options
 {
-    language = C  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
+    language = Cpp  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -807,8 +807,8 @@ c_Quest_Statement
 		
 		
  			{     
-			// 	$c_Quest_Statement::UserIndex = $b_UserIndex.text; 
-			//	$c_Quest_Statement::UserName = $b_UserName.text; 
+			// 	$ c_Quest_Statement::UserIndex = $ b_UserIndex.text; 
+			//	$ c_Quest_Statement::UserName = $ b_UserName.text; 
 				
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
@@ -1007,7 +1007,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterRoleType_demanded_by_Rate = "";
 				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Input_Parameter::ParameterValue_given_by_Action = "";
 				// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = "MassAction";
-	 			// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $b_String.text; 
+	 			// $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward::Rate_Equation_Name_Forward = $ b_String.text; 
 				// $ i_Action_Does_Transform_Parts_x_Rate_MassAction_Constant_Forward::Rate_MassAction_Constant_Forward = "1";
 
 		// not all of these are currently needed....
@@ -1073,7 +1073,7 @@ i_Action_Does_Transform_Parts   // Provide the frame of an Action, but leave Eve
 
 
 	 		{   //  No more RateEquation Identifiers..... Later: We can have "RateFunction = or  LifeTimeFunction = or DoublingTimeFunction = ...."
-	 			// 	$i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward.text; 
+	 			// 	$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Forward = $ i_Action_Does_Transform_Parts_x_Rate_Equation_Name_Forward.text; 
 				//	$ i_Action_Does_Transform_Parts::RateEquationIdentifier_Reverse = $ i_Action_Does_Transform_Parts.text; 
 				//	$ i_Action_Does_Transform_Parts::ActionIsReversible = 			 $ i_Action_Does_Transform_Parts.ActionIsReversible; 
 				
@@ -1155,7 +1155,9 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	 		 	$i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text 
+			  		// << " --LineNumber: " <<$ old_IDENTIFIER.line  << " --PositionInLine: " << $ old_IDENTIFIER->get_charPositionInLine()   
+			  		<< std::endl   ; 
 				}
 	 		}
 	 		
@@ -1165,7 +1167,7 @@ i_Action_Does_Transform_Parts_x_Modifying_Interaction
 	 		   if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 	 			
 	 				// Lion 2017 : do NOT override the amount change if the Parts were only modifying PROPENSITY (see below)
-		 		 	// $i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $b_Number_Unsigned.text;  // should be "required part" // as is it is dangerous 
+		 		 	// $ i_Action_Does_Transform_Parts_x_Modifying_Interaction::Part_Amount_Change_Size = $ b_Number_Unsigned.text;  // should be "required part" // as is it is dangerous 
 		 		 	
 		 		 	
 		 		 	
@@ -1282,7 +1284,9 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text 
+			  		// << " --LineNumber: " <<$ old_IDENTIFIER.line  << " --PositionInLine: " << $ old_IDENTIFIER->get_charPositionInLine()   
+			  		<< std::endl   ; 
 				}
 	 		}
 	 		
@@ -1293,7 +1297,7 @@ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		 // 2017 switch off Lion: avoid bad Propensities!?!		 	$i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		 // 2017 switch off Lion: avoid bad Propensities!?!		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Amount_for_Propensity = $ b_Number_Unsigned.text; 
 	 			}
 //	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_NegativePart::Part_Role = $ b_String.text; 
 
@@ -1404,14 +1408,16 @@ i_Action_Does_Transform_Parts_x_Event_Producing_Part
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text 
+			  		// << " --LineNumber: " <<$ old_IDENTIFIER.line  << " --PositionInLine: " << $ old_IDENTIFIER->get_charPositionInLine()   
+			  		<< std::endl   ; 
 				}
 	 		}
 	 			if ($b_Number_Unsigned.text != "" ) {  // Only overrride the Amount change if the user set something
 		 		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_Change_Size = $b_Number_Unsigned.text; 
 		 		 	
 		 		 	//TODO separate out if statement into independent check for whether propensity was set....
-		  // 2017 switch off Lion: avoid bad Propensities!?!		 	$i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $b_Number_Unsigned.text; 
+		  // 2017 switch off Lion: avoid bad Propensities!?!		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Amount_for_Propensity = $ b_Number_Unsigned.text; 
 	 			}
 //	 		 	$ i_Action_Does_Transform_Parts_x_Event_Producing_Part::Part_Role = $ b_String.text; 
 
@@ -1521,7 +1527,9 @@ i_Action_Does_Transform_Parts_x_Event_Consuming_Part
 	 		 	$i_Action_Does_Transform_Parts_x_Event_Consuming_Part::Part_Name = $old_IDENTIFIER.text; 
 			// DEBUG
 				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text << " --LineNumber: " <<$old_IDENTIFIER.line  << " --PositionInLine: " << $old_IDENTIFIER->get_charPositionInLine()   << std::endl   ; 
+			  		std::cout  << "    old_IDENTIFIER.text =   "  << $old_IDENTIFIER.text 
+			  		// << " --LineNumber: " <<$ old_IDENTIFIER.line  << " --PositionInLine: " << $ old_IDENTIFIER->get_charPositionInLine()   
+			  		<< std::endl   ; 
 				}
 	 		}
 	 		
@@ -2285,8 +2293,8 @@ eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
 	@after
 	{	// DEBUG:
 		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			//std::cout 	<< "    Complete Content of:   Basic Data for     eCalc_DotPrefix_Identifier at Line "  << $eCalc_DotPrefix_Identifier::LineNumber 
-			//		<< " Position "  << $eCalc_DotPrefix_Identifier::PositionInLine << " ==  "<< $eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER << std::endl;
+			//std::cout 	<< "    Complete Content of:   Basic Data for     eCalc_DotPrefix_Identifier at Line "  << $ eCalc_DotPrefix_Identifier::LineNumber 
+			//		<< " Position "  << $ eCalc_DotPrefix_Identifier::PositionInLine << " ==  "<< $ eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER << std::endl;
 		
 						
 			if ($eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 	== "NothingHere") 
@@ -2311,8 +2319,8 @@ eCalc_DotPrefix_Identifier	// From now on all Item Names start with '.'
 	{   	
 		$eCalc_DotPrefix_Identifier::FinalString_eCalc_DotPrefix_Identifier 		= $eCalc_DotPrefix_Identifier.text  ; // ->getText()  ; 
 		$eCalc_DotPrefix_Identifier::FinalString_old_IDENTIFIER 		= $old_IDENTIFIER.text  ; 
-		$eCalc_DotPrefix_Identifier::LineNumber 		= $old_IDENTIFIER.line ; 
-		$eCalc_DotPrefix_Identifier::PositionInLine 		= $old_IDENTIFIER->get_charPositionInLine() ; 
+	//	$ eCalc_DotPrefix_Identifier::LineNumber 		= $ old_IDENTIFIER.line ; 
+	//	$ eCalc_DotPrefix_Identifier::PositionInLine 		= $ old_IDENTIFIER->get_charPositionInLine() ; 
 		
 		// DEBUG
 		if (  Debug_Parser_Verbosity_Current >= static_cast<long>(  DebugParser__BasicData_Level_4_enum  ) ) 
@@ -2732,15 +2740,15 @@ ws_single
 					// Remember the last potential whitespace single position, that may not have been parsed	
 					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
 						<< "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for old_SPACE_TAB and "W" for old_LINE_ENDING etc.
-						<< "line"    <<  ( 0 + $old_LINE_ENDING.line  ) // ANTLR line 1 = 1st line in TextWrangler too
-						<< ", pos"   <<  ( 1 + $old_LINE_ENDING.pos ) //ANTLR pos0 = 1st char in line
-					//	<< "line"    <<  ( 0 + $old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					//	<< ", pos"   <<  ( 1 + $old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					//	<< "line"    <<  ( 0 + $ old_LINE_ENDING.line  ) // ANTLR line 1 = 1st line in TextWrangler too
+					//	<< ", pos"   <<  ( 1 + $ old_LINE_ENDING.pos ) //ANTLR pos0 = 1st char in line
+					//	<< "line"    <<  ( 0 + $ old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					//	<< ", pos"   <<  ( 1 + $ old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
 						; 
 					// std::cout << "Wle" ; // << std::endl
-					// << " line ending  LineNumber = "  << ( 0 + $old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					// << " line ending  Position = "   <<  ( 1 + $old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-					// << " parsed   ->"  << $old_LINE_ENDING->getText() << "<-" << std::endl   
+					// << " line ending  LineNumber = "  << ( 0 + $ old_LINE_ENDING->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $ old_LINE_ENDING->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $ old_LINE_ENDING->getText() << "<-" << std::endl   
 					
 					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
@@ -2748,10 +2756,11 @@ ws_single
 				}	
 	
 				// to help tell user where spaces are missing:
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-				( 0 + $old_LINE_ENDING.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $old_LINE_ENDING.pos ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+				
+			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+			//	( 0 + $ old_LINE_ENDING.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+			//	( 1 + $ old_LINE_ENDING.pos ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 					
 			}
@@ -2765,13 +2774,13 @@ ws_single
 					// Remember the last potential whitespace single position, that may not have been parsed	
 					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
 						<< "ws-st: "    // Indicate to users that any whitespace was recognized, where "w" stands for old_SPACE_TAB and "W" for old_LINE_ENDING etc.
-						<< "line"    <<  ( 0 + $old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-						<< ", pos"   <<  ( 1 + $old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					//	<< "line"    <<  ( 0 + $ old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					//	<< ", pos"   <<  ( 1 + $ old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
 						; 
 					// std::cout << "Wst" ; // << std::endl
-					// << " line ending  LineNumber = "  << ( 0 + $old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					// << " line ending  Position = "   <<  ( 1 + $old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-					// << " parsed   ->"  << $old_SPACE_TAB->getText() << "<-" << std::endl   
+					// << " line ending  LineNumber = "  << ( 0 + $ old_SPACE_TAB->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+					// << " line ending  Position = "   <<  ( 1 + $ old_SPACE_TAB->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+					// << " parsed   ->"  << $ old_SPACE_TAB->getText() << "<-" << std::endl   
 					
 					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
@@ -2779,10 +2788,10 @@ ws_single
 				}	
 	
 				// to help tell user where spaces are missing:
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-				( 0 + $old_SPACE_TAB->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $old_SPACE_TAB->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+			//	( 0 + $ old_SPACE_TAB->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+			//	( 1 + $ old_SPACE_TAB->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 			}
 			)
@@ -3084,9 +3093,9 @@ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove
 					
 	}	
 	:	old_IDENTIFIER
-			{   $c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= $old_IDENTIFIER.text  ; 
-				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 		= $old_IDENTIFIER.line ; 
-				$c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 	= $old_IDENTIFIER->get_charPositionInLine() ; 
+			{   	$ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::FinalString 		= $ old_IDENTIFIER.text  ; 
+				$ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::LineNumber 			= $ old_IDENTIFIER.line ; 
+				$ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove::PositionInLine 		= $ old_IDENTIFIER->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			  			std::cout  << "    old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl   ; 
@@ -3144,8 +3153,8 @@ c_Rate_Statement
 			// TODO: In the Code below: Adjust the base class (here      c_Rate_Statement    ) to its rightful identity...
 			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
 				{
-					$c_Rate_Statement::UserIndex = $b_UserIndex_UIUN.text; 
-					$c_Rate_Statement::UserName = $b_UserName_UIUN.text; 
+					$ c_Rate_Statement::UserIndex = $ b_UserIndex_UIUN.text; 
+					$ c_Rate_Statement::UserName = $ b_UserName_UIUN.text; 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
 								std::cout  << "    UserIndex = "  << $c_Rate_Statement::UserIndex  << "   UserName = "  << $c_Rate_Statement::UserName << std::endl   ;
@@ -3155,11 +3164,11 @@ c_Rate_Statement
 			 |
 			 (  b_UserName_UNUI ws* ( b_UserIndex_UNUI ws* )? 			// if both are given, then an alternative sequence is allowed too.
 				{
-					$c_Rate_Statement::UserIndex = $b_UserIndex_UNUI.text; 
-					$c_Rate_Statement::UserName = $b_UserName_UNUI.text; 
+					$ c_Rate_Statement::UserIndex = $ b_UserIndex_UNUI.text; 
+					$ c_Rate_Statement::UserName = $ b_UserName_UNUI.text; 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-								std::cout  << "    UserName = "  << $c_Rate_Statement::UserName    << "   UserIndex = "  << $c_Rate_Statement::UserIndex << std::endl   ;
+								std::cout  << "    UserName = "  << $ c_Rate_Statement::UserName    << "   UserIndex = "  << $ c_Rate_Statement::UserIndex << std::endl   ;
 					}
 				}
 			 )   |   ( )       // Nothing is a valid option too.
@@ -3171,7 +3180,7 @@ c_Rate_Statement
 				//	$ c_Rate_Statement::UserName = $ b_UserName.text; 
 					// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
-						 	std::cout << "    Rate UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+						 	std::cout << "    Rate UserIndex = "  << $ c_Rate_Statement::UserIndex << "   UserName = "  << $ c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 					}
  			} 
 		// Branch to the various sections in order for now:
@@ -3219,7 +3228,7 @@ i_Rate_Does_Field_Rate_Equation_ExponentialWaitingTime
     	PUNCT_BRACKET_ROUND_CLOSING
 			{   //  Is possible to remember variables that were defined in the rule that called this rule... // DEBUG: 
         if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $c_Rate_Statement::UserIndex << "   UserName = "  << $c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
+				std::cout << "    Rate Does ExpWait Field   UserIndex = "  << $ c_Rate_Statement::UserIndex << "   UserName = "  << $ c_Rate_Statement::UserName << "   Currently_Parsed_Rate_ID = "  << $c_Rate_Statement::Currently_Parsed_Rate_ID  << std::endl; 
 		}
 			}  
 ;	
@@ -3245,15 +3254,15 @@ d_Rate_Does_Compute_Exponential_Parameter_Input
 		}
 	}
 	:	'Input' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
-	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $b_Parameter_Type.text; 
-					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
-					$d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
+	 		{    	$ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type = $ b_Parameter_Type.text; 
+					$ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short = $ b_Parameter_Name_Short.text; 
+					$ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking = $ b_Parameter_Name_Speaking.text; 
 				// DEBUG:
         if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Input Parameter"  
-					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
-					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
-					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking 
+					<< "   Type = "  				<< $ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Type 
+					<< "   Name_Short = "  			<< $ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Short 
+					<< "   Name_Speaking = "  		<< $ d_Rate_Does_Compute_Exponential_Parameter_Input::Input_Parameter_Name_Speaking 
 					<< std::endl; 
 		}
 			} 
@@ -3276,15 +3285,15 @@ d_Rate_Does_Compute_Exponential_Parameter_Output
 		}
 	}
 	:	'Output' ws+ b_Parameter_Type ws+ b_Parameter_Name_Short ws+ b_Parameter_Name_Speaking
-	 		{    	$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $b_Parameter_Type.text; 
-					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = $b_Parameter_Name_Short.text; 
-					$d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = $b_Parameter_Name_Speaking.text; 
+	 		{    	$ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type = $ b_Parameter_Type.text; 
+					$ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short = $ b_Parameter_Name_Short.text; 
+					$ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking = $ b_Parameter_Name_Speaking.text; 
 				// DEBUG:
         if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
 				std::cout << "    Output Parameter"  
-					<< "   Type = "  				<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type 
-					<< "   Name_Short = "  			<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short 
-					<< "   Name_Speaking = "  		<< $d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking 
+					<< "   Type = "  				<< $ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Type 
+					<< "   Name_Short = "  			<< $ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Short 
+					<< "   Name_Speaking = "  		<< $ d_Rate_Does_Compute_Exponential_Parameter_Output::Output_Parameter_Name_Speaking 
 					<< std::endl; 
 		}
 			} 
@@ -3303,10 +3312,10 @@ d_Rate_Does_Compute_Exponential_Computation
 		}
 	}
 	:	'Computation' ws+ b_Equation
-	 		{    	$d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $b_Equation.text; 
+	 		{    	$ d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation = $ b_Equation.text; 
 				// DEBUG:
 		        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__DetailData_Initialization_enum ) ) {
-						std::cout << "    Computation"   << "   Equation = "  << $d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
+						std::cout << "    Computation"   << "   Equation = "  << $ d_Rate_Does_Compute_Exponential_Computation::Computation_SubEquation  << std::endl; 
 				}
 			} 
 	;
@@ -3417,8 +3426,8 @@ b_Equation  				:	b_String		;
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		
 		PUNCT_BRACKET_ROUND_OPENING   ws*
- 			{   // 	$ c_TimeSeries_Statement::UserIndex = $b_UserIndex.text; 
-				//	$ c_TimeSeries_Statement::UserName = $b_UserName.text; 
+ 			{   // 	$ c_TimeSeries_Statement::UserIndex = $ b_UserIndex.text; 
+				//	$ c_TimeSeries_Statement::UserName = $ b_UserName.text; 
 					
 					
  			// Get a new timeseries from the Interface ... TODO redesign so we can access existing time series...
@@ -4710,8 +4719,8 @@ d_InfoBlock
 			// TODO: In the Code below: Adjust the base class (here      d_InfoBlock    ) to its rightful identity...
 			( b_UserIndex_UIUN ws*  (b_UserName_UIUN ws* )?			// if both are given, then an alternative sequence is allowed too.
 				{
-					$ d_InfoBlock::UserIndex = $b_UserIndex_UIUN.text; 
-					$ d_InfoBlock::UserName = $b_UserName_UIUN.text; 
+					$ d_InfoBlock::UserIndex = $ b_UserIndex_UIUN.text; 
+					$ d_InfoBlock::UserName = $ b_UserName_UIUN.text; 
 					//DEBUG
 					std::cout  << "    UserIndex = "  << $ d_InfoBlock::UserIndex  << "   UserName = "  << $ d_InfoBlock::UserName << std::endl   ;
 				}
@@ -4767,7 +4776,7 @@ d_InfoBlock
 					( 	b_AuthorLine 	ws* )+			// there was at least one authorline before the details. 	
 					(
 						(	( 	Label_DetailsText=b_DetailsText   ws* 	// Details follow on AuthorLine
-		 					// { $ d_InfoBlock::DetailsText 		= $Label_DetailsText.text;    }  
+		 					// { $ d_InfoBlock::DetailsText 		= $ Label_DetailsText.text;    }  
 		 					// works without problem http://stackoverflow.com/questions/16389578/init-declarator-is-a-non-unique-reference-antlr
 							) 			
 							(  	b_AuthorLine  	ws* )*	 		// optional
@@ -5096,8 +5105,8 @@ b_UserName
 	
 	    old_STRING
 			{   $b_UserName::FinalString 		= $old_STRING.text  ; 
-				$b_UserName::LineNumber 		= $old_STRING.line ;  // ->get_line()
-				$b_UserName::PositionInLine 	= $old_STRING.pos ; //->get_charPositionInLine()
+		//		$ b_UserName::LineNumber 		= $ old_STRING.line ;  // ->get_line()
+		//		$ b_UserName::PositionInLine 	= $ old_STRING.pos ; //->get_charPositionInLine()
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 							std::cout  << "    old_STRING =   "  << $old_STRING.text  << std::endl   ; 
@@ -5105,8 +5114,8 @@ b_UserName
 			}	
 	|	old_IDENTIFIER
 			{   $b_UserName::FinalString 		= $old_IDENTIFIER.text  ; 
-				$b_UserName::LineNumber 		= $old_IDENTIFIER.line ; 
-				$b_UserName::PositionInLine 	= $old_IDENTIFIER.pos ; //->get_charPositionInLine()
+			//	$ b_UserName::LineNumber 		= $ old_IDENTIFIER.line ; 
+			//	$ b_UserName::PositionInLine 	= $ old_IDENTIFIER.pos ; //->get_charPositionInLine()
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 						 std::cout  << "    old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl   ; 
@@ -5143,7 +5152,9 @@ b_UserIndex
 	@after
 	{	// DEBUG: 
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-							std::cout 	<< "    Complete Content of:   Basic Data for     UserIndex at Line "  << $b_UserIndex::LineNumber  << " Position "  << $b_UserIndex::PositionInLine << " ==  "<< $b_UserIndex::FinalString << std::endl;
+							std::cout 	<< "    Complete Content of:   Basic Data for     UserIndex "  
+						//	<< "at Line "   << $ b _UserIndex::LineNumber  << " Position "  << $ b_UserIndex::PositionInLine << " ==  "
+						<< $b_UserIndex::FinalString << std::endl;
 					}
 	
 	}	
@@ -5153,8 +5164,8 @@ b_UserIndex
 			//	$ b_UserIndex::LineNumber 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
 			//	$ b_UserIndex::PositionInLine 	= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 				$b_UserIndex::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.text  ; 
-				$b_UserIndex::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.line ; 
-				$b_UserIndex::PositionInLine 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.pos ; 
+		//			$ b_UserIndex::LineNumber 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.line ; 
+		//			$ b_UserIndex::PositionInLine 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 						 std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $b_UserIndex::FinalString  << std::endl   ; 
@@ -5162,8 +5173,8 @@ b_UserIndex
 			}	
 	|	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
 			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.text  ; 
-				$b_UserIndex::LineNumber 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.line ; 
-				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.pos ; 
+			//		$ b_UserIndex::LineNumber 	= $ old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.line ; 
+			//		$ b_UserIndex::PositionInLine 	= $ old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			 			std::cout  << "    old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $b_UserIndex::FinalString  << std::endl   ; 
@@ -5171,8 +5182,8 @@ b_UserIndex
 			}	
 	|	old_USERINDEX_3LEVEL_OR_MORE
 			{   $b_UserIndex::FinalString 		= $old_USERINDEX_3LEVEL_OR_MORE.text  ; 
-				$b_UserIndex::LineNumber 	= $old_USERINDEX_3LEVEL_OR_MORE.line ; 
-				$b_UserIndex::PositionInLine 	= $old_USERINDEX_3LEVEL_OR_MORE.pos ; 
+			//		$ b_UserIndex::LineNumber 	= $ old_USERINDEX_3LEVEL_OR_MORE.line ; 
+			//		$ b_UserIndex::PositionInLine 	= $ old_USERINDEX_3LEVEL_OR_MORE.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 			 				std::cout  << "    old_USERINDEX_3LEVEL_OR_MORE =   "  << $b_UserIndex::FinalString  << std::endl   ; 
@@ -5199,38 +5210,42 @@ b_Number_Unsigned
 	@after
 	{	// DEBUG:
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Unsigned at Line "  << $b_Number_Unsigned::LineNumber 
-										<< " Position "  << $b_Number_Unsigned::PositionInLine << " ==  "<< $b_Number_Unsigned::FinalString << std::endl;
+							std::cout 	<< "    Complete Content of:   Basic Data for     Number_Unsigned  " << $b_Number_Unsigned::FinalString << std::endl;
+						//  << "at Line" << $ b_Number_Unsigned::LineNumber  << " Position "  << $ b_Number_Unsigned::PositionInLine << " ==  "
 					}
 					
 			if ($b_Number_Unsigned::FinalString 	== "NoNumberHere") {$b_Number_Unsigned::FinalString 		= "";}		
 					
 	}	
 	:	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.text; // ->getText()  ; 
+			//	$ b_Number_Unsigned::LineNumber 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+			//	$ b_Number_Unsigned::PositionInLine 	= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  			std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+			  			std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.text  // ->getText()  
+			  			<< std::endl   ; 
 					}
 			}	
 	|	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.text; // ->getText()  ; 
+			//	$ b_Number_Unsigned::LineNumber 		= $ old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
+			//	$ b_Number_Unsigned::PositionInLine 	= $ old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			  				std::cout  << "    UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  
+			  				<< $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.text  // ->getText()  
+			  				<< std::endl   ; 
 					}
 			}	
 	|	old_UNSIGNED_FLOAT_WITH_EXPONENT
-			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_EXPONENT->getText()  ; 
-				$b_Number_Unsigned::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
-				$b_Number_Unsigned::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
+			{   $b_Number_Unsigned::FinalString 		= $old_UNSIGNED_FLOAT_WITH_EXPONENT.text; // ->getText()  ; 
+			//	$ b_Number_Unsigned::LineNumber 		= $ old_UNSIGNED_FLOAT_WITH_EXPONENT->get_line() ; 
+			//	$ b_Number_Unsigned::PositionInLine 	= $ old_UNSIGNED_FLOAT_WITH_EXPONENT->get_charPositionInLine() ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			  				std::cout  << "    old_UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $old_UNSIGNED_FLOAT_WITH_EXPONENT->getText()  << std::endl   ; 
+			  				std::cout  << "    old_UNSIGNED_FLOAT_WITH_EXPONENT =   "  << $old_UNSIGNED_FLOAT_WITH_EXPONENT.text  // ->getText()  
+			  				<< std::endl   ; 
 					}
 			}	
 	;
@@ -5247,7 +5262,11 @@ b_String
 		old_STRING
 			{ 	// DEBUG:
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    old_STRING LineNumber = "  << $old_STRING->get_line()  << "   Position = "  <<  $old_STRING->get_charPositionInLine() << "     "  << $old_STRING->getText()  << std::endl   ; 
+			 				std::cout  << 
+			 				// "    old_STRING LineNumber = "  << $ old_STRING->get_line()  << "   Position = "  
+			 				//<<  $ old_STRING->get_charPositionInLine() << "     "  << 
+			 				$old_STRING.text // ->getText()  
+			 				<< std::endl   ; 
 					}
 			}	
     ;    
@@ -5257,8 +5276,9 @@ b_Identifier
 	   	{
 			// DEBUG:
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-				std::cout  << "    old_IDENTIFIER LineNumber = "  << $old_IDENTIFIER.line  << "   Position = "  
-				<<  $old_IDENTIFIER->get_charPositionInLine() << "     "  << $old_IDENTIFIER.text  << std::endl   ; 
+				std::cout  
+				// << "    old_IDENTIFIER LineNumber = "  << $ old_IDENTIFIER.line  << "   Position = "   <<  $ old_IDENTIFIER->get_charPositionInLine() 
+				<< "     "  << $old_IDENTIFIER.text  << std::endl   ; 
 							//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
 					}
 		}
@@ -6841,7 +6861,7 @@ COMMENT_MULTI_LINE_NESTED_END_Unimportant    	:	'--!'   ;
 ESC_SEQ
     :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
     |   UNICODE_ESC
-    |   OCTAL_ESC
+  //  |   OCTAL_ESC
     ;
 
 

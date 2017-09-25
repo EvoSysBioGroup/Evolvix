@@ -21,6 +21,11 @@ Initial Amount of Foxes     =     (   50 - 10   )
 -----------------------------
 
 
+/Users/LL/LLRepositories/Evolvix_2017/EvolvixWorking_Rewrite_2015_old_Parser_2017_06_29_MAA/Source/Libraries/Parser/Source/Evolvix_Parser_Generated/Evolvix_Language_Definition_ANTLRParser.cpp:31407:16: error: use of undeclared identifier
+       'c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere_stack'; did you mean 'm_c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere_stack'?
+                                   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere_stack.Evolvix_ElementaryArithmeticExpression = Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt; 
+                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                m_c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere_stack
 
 
 
@@ -112,12 +117,109 @@ c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_
 		
 		
 		
+
+c_Calc_Evolvix_ElementaryArithmeticExpression_ExplicitCalc___WhiteSpaceTailMin1_ProcessedBelow  // elementary Calculation is already in brackets outside of here! 
+// consuming all white space up to here. 
+// in brackets, do not search for parts here; 
+// must be identified later by Transformer, to guarantee all have been read in. Just read in the string to be used in MuParser.
+	:	  ( ( 'calc' ws* ) | ( 'Calc'  ws* )   )
+		  (  c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere    )
+	;
+
+
+c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere 
+	scope {       	 
+      		//  declaring this here clashes with ANTLRs auto generated code - std::string Evolvix_ ElementaryArithmeticExpression_Returned;
+      		std::string Evolvix_ElementaryArithmeticExpression; 
+    	}
+	@init
+	{		
+		$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = ""; 
+		//   Evolvix_ ElementaryArithmetic Expression_Returned = "( 0 )"; 
+		
+		
+		
+		// TURN ON the global bool FSM that tracks the current status of Evolvix_CalcExpression_CurrentlyParsing
+        
+	        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+	        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+	        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = "" ;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt = "" ;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt = "" ;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+	         Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted = true ; 	// NotYetStarted: True if InProgress = False and Used = True
+	         Evolvix_CalcExpression_CurrentlyParsing__InProgress = false ; 		// InProgress  True while NotYetStarted and Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__Completed = false ;  		// Completed:   True while NotYetStarted = False , Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  = 0 ;  		// ErrorCount: True only if there are any problems:  place msgs in string:
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages = "" ; 		// ErrorMesages: accumulate all problem info here.
+	         Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR = false;    // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+	         
+         		
+		
+		
+		// Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt was reset above
+		
+		
+		
+		
+		
+		// DEBUG: 
+		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Category_Initialization_enum ) ) {
+			std::cout << "\n--- Found beginning of:   c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere \n";
+		}
+ 	}	@after
+	{	
+	
+	   // *************************** Dangerous operation, since Dollar text could be anything:
+			Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt   = $text  ; 
+			$c_Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc___WhiteSpaceTailMin1_ProcessedHere::Evolvix_ElementaryArithmeticExpression = Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt; 
+
+		if (  Debug_Parser_Verbosity >= static_cast<long>( DebugParser__Category_Initialization_PrintAfter_enum ) ) {
+			std::cout  << "    Complete   Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc   after parsing =    "  << Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt <<  std::endl ; 
+		}
+
+
+
+		// TURN OFF the global bool FSM that tracks the current status of Evolvix_CalcExpression_CurrentlyParsing
+        
+	        // 2017-08-08 Global string for handing back Math Arithmetic expressions as a whole for further processing elsewhere. 
+	        // Approach: make  one uniquely entered parser rule for expressions that will populate the global string for the last implicit Calc Expression parsed.
+	        // So it is always easily accessible, like the verbosity settings. This is possible, because the parser is NOT parallel.  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt = "" ;   // Latest_CalcExpr_AsParsedInEvx_Txt: The payload expr text as rceived from Evolvix. Others are Status variables for FSM keeping states safe: 
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4MuParser_Txt = "" ;   // Latest_CalcExpr_AsBuilt4MuParser_Txt: The payload expr text, as constructed by THIS ANTLR Parser for MuParser  
+	         Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsBuilt4vfGen_Txt = "" ;   // Latest_CalcExpr_AsBuilt4vfGen_Txt: Construct as you go Translation for vfGen (vector-field Generator... xml syntax...)  
+	         Evolvix_CalcExpression_CurrentlyParsing__NotYetStarted = true ; 	// NotYetStarted: True if InProgress = False and Used = True
+	         Evolvix_CalcExpression_CurrentlyParsing__InProgress = false ; 		// InProgress  True while NotYetStarted and Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__Completed = false ;  		// Completed:   True while NotYetStarted = False , Completed = False
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorCount  = 0 ;  		// ErrorCount: True only if there are any problems:  place msgs in string:
+	         Evolvix_CalcExpression_CurrentlyParsing__ErrorMessages = "" ; 		// ErrorMesages: accumulate all problem info here.
+	         Evolvix_CalcExpression_CurrentlyParsing__UsedByMovingToEIR = false;    // UsedByMovingToEIR: = False initially, untill calling it all to place it into EIR
+	         
+         		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 	
 		
 		// DEBUG:
 		if (  Debug_Parser_Verbosity >= static_cast<long>(DebugParser__Field_Summary_enum ) ) {
-		  std::cout 	<< "    Complete Content of:   Basic Data for    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt as set by c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow ==  "
+		  std::cout 	<< "    Complete Content of:   Basic Data for    Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt as set by Calc_Evolvix_ElementaryArithmeticExpression_ImplicitCalc Dollar Text ==  "
 		  			<< Evolvix_CalcExpression_CurrentlyParsing__Latest_CalcExpr_AsParsedInEvx_Txt << std::endl;
 		}
 	}	
@@ -146,7 +248,7 @@ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow
 c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere 
 	:	
 	
-	 	( '(' ws+  '-' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere     ')' ws+ )
+	 	( '('   '-' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere     ')' ws+ )
 	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_AdditionToSum___WhiteSpaceTailMin1_ProcessedHere     ')' ws+ )
 		
 	|	(                  c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow        )
@@ -180,7 +282,7 @@ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere
 	|	( '(' ws+          '+' ws+ c_Calc_Evolvix_Product___WhiteSpaceTailMin1_ProcessedBelow   	   ')' ws+ )
 	
 	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		           ')' ws+ )
-	|	( '(' ws+          c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		 	   ')' ws+ )
+	|	( '('           c_Calc_Evolvix_Sum___WhiteSpaceTailMin1_ProcessedBelow		 	   ')' ws+ )
 	
 	|	( '(' ws+  '-' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow  ')' ws+  )
 	|	( '(' ws+  '+' ws+ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow  ')' ws+  )
@@ -198,11 +300,11 @@ c_Calc_Evolvix_Factor_PowersRootsLogs___WhiteSpaceTailMin1_ProcessedHereOrBelow 
 	|	(       c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   '^_' ws+ c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere     )
 
 
-	|	(  'Exp' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Exp' ws* '('           c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
 	
 	|	( 'Log10' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
 	
-	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
+	|	(  'Log2' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')'   )
 	
 
 	|	(  'LogE' ws* '(' ws+          c_Calc_Evolvix_FactorInProduct___WhiteSpaceTailMin1_ProcessedHere   ')' ws+  )
@@ -263,6 +365,9 @@ c_Calc_Evolvix_IdentifierName___WhiteSpaceTailAll_ProcessedAbove
   
   
 c_Calc_Evolvix_Number_Unsigned___WhiteSpaceTailAll_ProcessedAbove 			:	b_Number_Unsigned ;
+
+
+
 
 
 
