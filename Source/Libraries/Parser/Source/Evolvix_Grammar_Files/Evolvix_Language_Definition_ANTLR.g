@@ -30,7 +30,7 @@ grammar Evolvix_Language_Definition_ANTLR ;
  
 options
 {
-    language = Cpp  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
+    language = C  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
     
     backtrack=true;  	// helps resolve ambiguities, especially during protoyping
     memoize=true;		// makes backtrack more efficient at the cost of memory
@@ -5095,18 +5095,18 @@ b_UserName
 	
 	
 	    old_STRING
-			{   $b_UserName::FinalString 		= $old_STRING->getText()  ; 
-				$b_UserName::LineNumber 		= $old_STRING->get_line() ; 
-				$b_UserName::PositionInLine 	= $old_STRING->get_charPositionInLine() ; 
+			{   $b_UserName::FinalString 		= $old_STRING.text  ; 
+				$b_UserName::LineNumber 		= $old_STRING.line ;  // ->get_line()
+				$b_UserName::PositionInLine 	= $old_STRING.pos ; //->get_charPositionInLine()
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-							std::cout  << "    old_STRING =   "  << $old_STRING->getText()  << std::endl   ; 
+							std::cout  << "    old_STRING =   "  << $old_STRING.text  << std::endl   ; 
 					}
 			}	
 	|	old_IDENTIFIER
 			{   $b_UserName::FinalString 		= $old_IDENTIFIER.text  ; 
 				$b_UserName::LineNumber 		= $old_IDENTIFIER.line ; 
-				$b_UserName::PositionInLine 	= $old_IDENTIFIER->get_charPositionInLine() ; 
+				$b_UserName::PositionInLine 	= $old_IDENTIFIER.pos ; //->get_charPositionInLine()
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
 						 std::cout  << "    old_IDENTIFIER =   "  << $old_IDENTIFIER.text  << std::endl   ; 
@@ -5148,30 +5148,34 @@ b_UserIndex
 	
 	}	
 	:	old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL
-			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+			{   	
+			//	$ b_UserIndex::FinalString 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  ; 
+			//	$ b_UserIndex::LineNumber 		= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_line() ; 
+			//	$ b_UserIndex::PositionInLine 	= $ old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->get_charPositionInLine() ; 
+				$b_UserIndex::FinalString 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.text  ; 
+				$b_UserIndex::LineNumber 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.line ; 
+				$b_UserIndex::PositionInLine 		= $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-						 std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL->getText()  << std::endl   ; 
+						 std::cout  << "    old_UNSIGNED_INTEGER_OR_USERINDEX_1LEVEL =   "  << $b_UserIndex::FinalString  << std::endl   ; 
 					}
 			}	
 	|	old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL
-			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  ; 
-				$b_UserIndex::LineNumber 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->get_charPositionInLine() ; 
+			{   $b_UserIndex::FinalString 		= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.text  ; 
+				$b_UserIndex::LineNumber 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.line ; 
+				$b_UserIndex::PositionInLine 	= $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 			std::cout  << "    old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL->getText()  << std::endl   ; 
+			 			std::cout  << "    old_UNSIGNED_FLOAT_WITH_NO_EXPONENT_OR_USERINDEX_2LEVEL =   "  << $b_UserIndex::FinalString  << std::endl   ; 
 					}
 			}	
 	|	old_USERINDEX_3LEVEL_OR_MORE
-			{   $b_UserIndex::FinalString 		= $old_USERINDEX_3LEVEL_OR_MORE->getText()  ; 
-				$b_UserIndex::LineNumber 		= $old_USERINDEX_3LEVEL_OR_MORE->get_line() ; 
-				$b_UserIndex::PositionInLine 	= $old_USERINDEX_3LEVEL_OR_MORE->get_charPositionInLine() ; 
+			{   $b_UserIndex::FinalString 		= $old_USERINDEX_3LEVEL_OR_MORE.text  ; 
+				$b_UserIndex::LineNumber 	= $old_USERINDEX_3LEVEL_OR_MORE.line ; 
+				$b_UserIndex::PositionInLine 	= $old_USERINDEX_3LEVEL_OR_MORE.pos ; 
 			// DEBUG
 					if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__BasicData_Level_4_enum ) ) {
-			 				std::cout  << "    old_USERINDEX_3LEVEL_OR_MORE =   "  << $old_USERINDEX_3LEVEL_OR_MORE->getText()  << std::endl   ; 
+			 				std::cout  << "    old_USERINDEX_3LEVEL_OR_MORE =   "  << $b_UserIndex::FinalString  << std::endl   ; 
 					}
 			}	
 	;
