@@ -1,6 +1,0 @@
-[submodule "Documentation"]
-	path = Documentation
-	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-Documentation
-[submodule "DesignDocs"]
-	path = DesignDocs
-	url = gitolite@esbg-git-1.discovery.wisc.edu:Evolvix-DesignDocs
