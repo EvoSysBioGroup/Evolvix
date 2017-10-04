@@ -685,6 +685,20 @@ c_QuestFile   // returns []
 	;
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 c_Statement_Implicit 		
 @after{  	
 
@@ -5837,8 +5851,30 @@ old_STRING
         |   '"' (ESC_SEQ|~('\\'|'\n'|'"'))* '"'        // TODO: Should the \n be in here? Why can't that be in a String??  . Also, handle EOF better...
         )
 	;
-	
- 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -6091,13 +6127,14 @@ UPPERCASE_Z :  FRAGMENT_LETTER_UPPERCASE_Z      ;
 
 
 
-ASCII_Control_BELL_ALERT_HUMANS_in_C                :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER   ;
-ASCII_Control_BACKSPACE_DELETE_PREVIOUS_CHAR_in_C   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER   ;
-ASCII_Control_HORIZONTAL_TAB_in_C                   :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER   ;
-ASCII_Control_LINE_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER   ;
-ASCII_Control_VERTICAL_TAB_in_C                     :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER   ;
-ASCII_Control_FORM_FEED_in_C                        :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER   ;
-ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER   ;
+ASCII_C_Control_BELL_ALERT_HUMANS               :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER   ;
+ASCII_C_Control_BACKSPACE_DELETE_PREVIOUS_CHAR  :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER   ;
+
+ASCII_C_Control_HORIZONTAL_TAB                  :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_C_Control_LINE_FEED                       :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER   ;
+ASCII_C_Control_VERTICAL_TAB                    :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER   ;
+ASCII_C_Control_FORM_FEED                       :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER   ;
+ASCII_C_Control_CARRIAGE_RETURN                 :   FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS   FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER   ;
  
  
  
@@ -6247,48 +6284,50 @@ ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_
             fragment FRAGMENT_LETTER_UPPERCASE_Z  :	'Z' ;
 
 
-
+ 
+ 
 
     
     fragment FRAGMENT_C99_PREFIX_FOR_COMMON_ASCII_CONTROLS     
         : '\\'     //  e.g. prefix for the t in: \t tab etc. 
+        
         ;
 
 
     fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_SYMBOL_NAME :      'BEL'       ; //   
     fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_HEX :      '07'        ; //  
     fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_UNICODE_DEC :      '07'        ; //  
-    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER :      'a'         ; //  not available
+    fragment FRAGMENT_CONTROL_BELL_ALERT_HUMANS_ASCII_C_CHARACTER :      'a'         ; //  
 
     fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_SYMBOL_NAME :      'BS'        ; //   
     fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_HEX :      '08'        ; //  
     fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_UNICODE_DEC :      '08'        ; //  
-    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER :      'b'         ; //  not available
+    fragment FRAGMENT_CONTROL_BACKSPACE_DELETE_PREVIOUS_CHAR_ASCII_C_CHARACTER :      'b'         ; //  
 
     fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_SYMBOL_NAME :      'HT'        ; //   
     fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_HEX :      '09'        ; //  
     fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_UNICODE_DEC :      '09'        ; //  
-    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER :      't'         ; //  not available
+    fragment FRAGMENT_CONTROL_HORIZONTAL_TAB_ASCII_C_CHARACTER :      't'         ; // 
 
     fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_SYMBOL_NAME :      'LF'         ; //   
     fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_HEX :     ('0A' | '0a') ; //  
     fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_UNICODE_DEC :      '10'         ; //  
-    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER :      'n'          ; //  not available
+    fragment FRAGMENT_CONTROL_LINE_FEED_ASCII_C_CHARACTER :      'n'          ; //  
 
     fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_SYMBOL_NAME :      'VT'         ; //   
     fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_HEX :     ('0B' | '0b') ; //  
     fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_UNICODE_DEC :      '11'         ; //  
-    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER :      'v'          ; //  not available
+    fragment FRAGMENT_CONTROL_VERTICAL_TAB_ASCII_C_CHARACTER :      'v'          ; // 
 
     fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_SYMBOL_NAME :      'FF'         ; //   
     fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_HEX :     ('0C' | '0c') ; //  
     fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_UNICODE_DEC :      '12'         ; //  
-    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER :      'f'          ; //  not available
+    fragment FRAGMENT_CONTROL_FORM_FEED_ASCII_C_CHARACTER :      'f'          ; // 
 
     fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_SYMBOL_NAME :      'CR'         ; //   
     fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_HEX :     ('0D' | '0d') ; //  
     fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_UNICODE_DEC :      '13'         ; //  
-    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER :      'r'          ; //  not available
+    fragment FRAGMENT_CONTROL_CARRIAGE_RETURN_ASCII_C_CHARACTER :      'r'          ; // 
 
 
 
@@ -6364,36 +6403,43 @@ ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_
    fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_SYMBOL_NAME :      'NULL'        ; //   
    fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_HEX :      '00'        ; //  
    fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_DEC :      '00'        ; //  
+   fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_UNICODE_OCT :      '0'        ; //  
 // fragment FRAGMENT_CONTROL_NULL_CHARACTER_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_SYMBOL_NAME :      'SOH'        ; //   
    fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_HEX :      '01'        ; //  
    fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_DEC :      '01'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_UNICODE_OCT :      '1'        ; //  
 // fragment FRAGMENT_CONTROL_START_OF_HEADER_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_SYMBOL_NAME :      'STX'        ; //   
    fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_HEX :      '02'        ; //  
    fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_DEC :      '02'        ; //  
+   fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_UNICODE_OCT :      '2'        ; //  
 // fragment FRAGMENT_CONTROL_START_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_SYMBOL_NAME :      'ETX'        ; //   
    fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_HEX :      '03'        ; //  
    fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_DEC :      '03'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_UNICODE_OCT :      '3'        ; //  
 // fragment FRAGMENT_CONTROL_END_OF_TEXT_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_SYMBOL_NAME :      'EOT'        ; //   
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_HEX :      '04'        ; //  
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_DEC :      '04'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_UNICODE_OCT :      '4'        ; //  
 // fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_SYMBOL_NAME :      'ENQ'        ; //   
    fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_HEX :      '05'        ; //  
    fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_DEC :      '05'        ; //  
+   fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_UNICODE_OCT :      '5'        ; //  
 // fragment FRAGMENT_CONTROL_ENQUIRY_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'ACK'        ; //   
    fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '06'        ; //  
    fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '06'        ; //  
+   fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_UNICODE_OCT :      '6'        ; //  
 // fragment FRAGMENT_CONTROL_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available        
         
         
@@ -6408,97 +6454,116 @@ ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_
    fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_SYMBOL_NAME :      'SO'        ; //   
    fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_HEX :     ('0E' | '0e') ; //  
    fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_DEC :      '14'         ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_UNICODE_OCT :      '16'         ; //  
 // fragment FRAGMENT_CONTROL_SHIFT_OUT_ASCII_C_CHARACTER :      ''           ; //  not available
  
    fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_SYMBOL_NAME :      'SI'        ; //   
    fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_HEX :     ('0F' | '0f') ; //  
    fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_DEC :      '15'         ; //  
+   fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_UNICODE_OCT :      '17'         ; //  
 // fragment FRAGMENT_CONTROL_SHIFT_IN_ASCII_C_CHARACTER :      ''           ; //  not available
  
    fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_SYMBOL_NAME :      'DLE'        ; //   
    fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_HEX :      '10'        ; //  
    fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_DEC :      '16'        ; //  
+   fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_UNICODE_OCT :      '20'        ; //  
 // fragment FRAGMENT_CONTROL_DATA_LINK_ESCAPE_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_SYMBOL_NAME :      'DC1'        ; //   
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_HEX :      '11'        ; //  
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_DEC :      '17'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_UNICODE_OCT :      '21'        ; //  
 // fragment FRAGMENT_CONTROL_DEVICE_CONTROL_1_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_SYMBOL_NAME :      'DC2'        ; //   
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_HEX :      '12'        ; //  
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_DEC :      '18'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_UNICODE_OCT :      '22'        ; //  
 // fragment FRAGMENT_CONTROL_DEVICE_CONTROL_2_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_SYMBOL_NAME :      'DC3'        ; //   
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_HEX :      '13'        ; //  
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_DEC :      '19'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_UNICODE_OCT :      '23'        ; //  
 // fragment FRAGMENT_CONTROL_DEVICE_CONTROL_3_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_SYMBOL_NAME :      'DC4'        ; //   
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_HEX :      '14'        ; //  
    fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_DEC :      '20'        ; //  
+   fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_UNICODE_OCT :      '24'        ; //  
 // fragment FRAGMENT_CONTROL_DEVICE_CONTROL_4_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_SYMBOL_NAME :      'NAK'        ; //   
    fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_HEX :      '15'        ; //  
    fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_DEC :      '21'        ; //  
+   fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_UNICODE_OCT :      '25'        ; //  
 // fragment FRAGMENT_CONTROL_NAK_NEGATIVE_ACKNOWLEDGE_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_SYMBOL_NAME :      'SYN'        ; //   
    fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_HEX :      '16'        ; //  
    fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_DEC :      '22'        ; //  
+   fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_UNICODE_OCT :      '26'        ; //  
 // fragment FRAGMENT_CONTROL_SYNCHRONOUS_IDLE_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_SYMBOL_NAME :      'ETB'        ; //   
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_HEX :      '17'        ; //  
    fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_DEC :      '23'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_TRANSMISSION_BLOCK_ASCII_UNICODE_OCT :      '27'        ; //  
 // fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_SYMBOL_NAME :      'CAN'        ; //   
    fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_HEX :      '18'        ; //  
    fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_DEC :      '24'        ; //  
+   fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_UNICODE_OCT :      '30'        ; //  
 // fragment FRAGMENT_CONTROL_CANCEL_SIGN_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_SYMBOL_NAME :      'EM'        ; //   
    fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_HEX :      '19'        ; //  
    fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_DEC :      '25'        ; //  
+   fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_UNICODE_OCT :      '31'        ; //  
 // fragment FRAGMENT_CONTROL_END_OF_MEDIUM_ASCII_C_CHARACTER :      ''          ; //  not available
 
    fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_SYMBOL_NAME :      'SUB'        ; //   
    fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_HEX :     ('1A' | '1a') ; //  
    fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_DEC :      '26'         ; //  
+   fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_UNICODE_OCT :      '32'         ; //  
 // fragment FRAGMENT_CONTROL_SUBSTITUTE_ASCII_C_CHARACTER :      ''           ; //  not available
 
    fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_SYMBOL_NAME :      'ESC'        ; //   
    fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_HEX :     ('1B' | '1b') ; //  
    fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_DEC :      '27'         ; //  
+   fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_UNICODE_OCT :      '33'         ; //  
 // fragment FRAGMENT_CONTROL_ESCAPE_SYMBOL_ASCII_C_CHARACTER :      ''           ; //  not available
 
    fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_SYMBOL_NAME :      'FS'         ; //   
    fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_HEX :     ('1C' | '1c') ; //  
    fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_DEC :      '28'         ; //  
+   fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_UNICODE_OCT :      '34'         ; //  
 // fragment FRAGMENT_CONTROL_FILE_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
 
    fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_SYMBOL_NAME :      'GS'         ; //   
    fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_HEX :     ('1D' | '1d') ; //  
    fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_DEC :      '29'         ; //  
+   fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_UNICODE_OCT :      '35'         ; //  
 // fragment FRAGMENT_CONTROL_GROUP_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
 
    fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_SYMBOL_NAME :      'RS'         ; //   
    fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_HEX :     ('1E' | '1e') ; //  
    fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_DEC :      '30'         ; //  
+   fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_UNICODE_OCT :      '36'         ; //  
 // fragment FRAGMENT_CONTROL_RECORD_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
 
    fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_SYMBOL_NAME :      'US'         ; //   
    fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_HEX :     ('1F' | '1f') ; //  
    fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_DEC :      '31'         ; //  
+   fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_UNICODE_OCT :      '37'        ; //  
 // fragment FRAGMENT_CONTROL_UNIT_SEPARATOR_ASCII_C_CHARACTER :      ''           ; //  not available
 
 
    fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_SYMBOL_NAME :      'DEL'        ; //   
    fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_HEX :     ('7F' | '7f') ; //  
    fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_DEC :      '127'        ; //  
+   fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_UNICODE_OCT :      '177'        ; //  
 // fragment FRAGMENT_CONTROL_DELETE_NEXT_CHAR_ASCII_C_CHARACTER :      ''           ; //  not available
 
          
@@ -6506,26 +6571,180 @@ ASCII_Control_CARRIAGE_RETURN_in_C                  :   FRAGMENT_C99_PREFIX_FOR_
         
         
         
-        
-        
-
+      
         
 ////////////////////////////////////////////////////// UTF8 char parsing here /////////////////////////    
         
-    fragment    UTF8_UNCHECKED_BYTE_IN_TEXT 
+
+// fragment 						// Allow all these inside of selected strings and InfoBlocks. No Need to compose UTF8 in parser (for now...)
+UTF8_CodePoint_Above7bit_OK			// All higher code points allowed in Unicode UTF8 ==> (go to ASCII of core Evolvix for lower 7 bits above)
+									//    fragment    UTF8_CodePoint_Above7bit_OK
         :
-                 ( UTF8_Byte_1of1 | UTF8_Byte_2of1  )+   
+                 (  
+                 
+                 //		fragment    UTF8_CodePoint_Sequence_OK__WithoutQuotes
+                 //		( UTF8_Byte_1of1  )   |    // The first 7 bits of Unicode and/or ASCII ==> are combined above in other ways.
+                 	
+                 
+                 	( OCTAL_ESC_UTF8_Byte_1of2  OCTAL_ESC_UTF8_Byte_2ofN  )
+                 |	( OCTAL_ESC_UTF8_Byte_1of3  OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN )
+                 |	( OCTAL_ESC_UTF8_Byte_1of4  OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN )
+                 |	( OCTAL_ESC_UTF8_Byte_1of5  OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN )
+                 |	( OCTAL_ESC_UTF8_Byte_1of6  OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN OCTAL_ESC_UTF8_Byte_2ofN )                 
+                 )+
                 // TODO EXCLUDE "" and do proper structure.... for a text literal '"' '"'
-        ;        
-    fragment UTF8_Byte_1of1 : ( '\u0001' .. '\u007F' ) ;
-    fragment UTF8_Byte_2of1 : ( '\u0080' .. '\u00FF' ) ;
+        ;      
 
-////////////////////////////////////////////////////// UTF8 char parsing above /////////////////////////  
+// fragment 						// Allow all these inside of selected strings and InfoBlocks. No Need to compose UTF8 in parser (for now...)
+UTF8_CodePoint_Above7bit_KO			// All higher code points allowed in Unicode UTF8 ==> (go to ASCII of core Evolvix for lower 7 bits above)
+		:		OCTAL_ESC_UTF8_Byte_Illegal
+		;
+
+
+// 	OCTAL_ESC__UTF8_Byte_1of2 :  	// 	('C0'   'DF')	('300'   '337')		110xxxxx	= 	11000000 to	11011111	32	char
+// 	OCTAL_ESC__UTF8_Byte_1of3 :  	// 	('E0'   'EF')	('340'   '357')		1110xxxx	= 	11100000 to	11101111	16 	char
+// 	OCTAL_ESC__UTF8_Byte_1of4 :  	// 	('F0'   'F7')	('360'   '367')		11110xxx	= 	11110000 to	11110111	8 	char
+// 	OCTAL_ESC__UTF8_Byte_1of5 : 	// 	('F8'   'FB')	('370'   '373')		111110xx	= 	11111000 to	11111011	4 	char
+// 	OCTAL_ESC__UTF8_Byte_1of6 : 	// 	('FC'   'FD')	('374'   '375')		1111110x	= 	11111100 to	11111101	2 	char
+    
+// 	OCTAL_ESC__UTF8_Byte_2ofN : 	//  ('80'   'BF')	('200'   '277')		10xxxxxx	= 	10000000 to	10111111	64 	char
+    
+		////////////////////////////////////////////////////// UTF8 char parsing  /////////////////////////  
+		//
+		//  CodeCatchup:	
+		//	see 	https://www.ietf.org/rfc/rfc2044.txt
+		//			https://www.codeproject.com/Articles/38242/Reading-UTF-with-C-streams#mozTocId645325
+		//
+		//	UTF-8 encoding breakes the bit-string representing an Unicode Code Point into Bytes
+		//		bits      UCS-4 range (hex.)      UTF-8 octet sequence (binary)
+		//		7 bits    0000 0000 - 0000 007F   0xxxxxxx											( = 7 bit ASCII characters )
+		//		11 bits   0000 0080 - 0000 07FF   110xxxxx 10xxxxxx
+		//		16 bits   0000 0800 - 0000 FFFF   1110xxxx 10xxxxxx 10xxxxxx
+		//		21 bits   0001 0000 - 001F FFFF   11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+		//		26 bits   0020 0000 - 03FF FFFF   111110xx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx				( Hypothetical )
+		//		31 bits   0400 0000 - 7FFF FFFF   1111110x 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 	( Hypothetical )
+		//	As far the actual UCS space concerned, no encoding should exist for more than 21 bits. Hence, the last
+		//  two rules don't have an actual application, and -in fact- actual Unicode specifications consider them invalid.
+		//  Endiannes is irrelevant since all bytes define an implicit order becuase they 
+		//  are given in a certain sequence. Hence, they remain the same independently on who read/writes them.
+		//
+		
+		
+		
+	
+
+
+fragment 
+OCTAL_ESC_UTF8_Byte_1of2   // 	('C0'   'DF')	('300'   '337')		110xxxxx	= 	11000000 to	11011111	32	char
+    :   
+    	'\\' ('3') ('0'..'3') ('0'..'7')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_Byte_1of3   // 	('E0'   'EF')	('340'   '357')		1110xxxx	= 	11100000 to	11101111	16 	char
+    :   
+    	'\\' ('3') ('4'..'5') ('0'..'7')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_Byte_1of4   // 	('F0'   'F7')	('360'   '367')		11110xxx	= 	11110000 to	11110111	8 	char
+    :   
+    	'\\' ('3') ('6') ('0'..'7')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_Byte_1of5  	// 	('F8'   'FB')	('370'   '373')		111110xx	= 	11111000 to	11111011	4 	char
+    :   
+    	'\\' ('3') ('7') ('0'..'3')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_Byte_1of6  // 	('FC'   'FD')	('374'   '375')		1111110x	= 	11111100 to	11111101	2 	char
+    :   
+    	'\\' ('3') ('7') ('4'..'5')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_Byte_2ofN  //  ('80'   'BF')	('200'   '277')		10xxxxxx	= 	10000000 to	10111111	64 	char
+    :   
+    	'\\' ('2') ('0'..'7') ('0'..'7')
+    ;
 
 
 
-         
-        
+fragment
+OCTAL_ESC_UTF8_Byte_Illegal  //  ('FE'   'FF')	('376'   '377')		1111111x	= 	11111110 to	11111111	2 	char		Fully Illegal in all of UTF-8  = SHOULD Never appear!
+    :   
+    	'\\' ('3') ('7') ('6'..'7')
+    ;
+
+fragment
+OCTAL_ESC_UTF8_NULL_Byte  //  ('00'   '00')	('000'   '000')		00000000	= 	00000000 to	00000000	1 	char		Indicates end of string in C and C++
+    :   
+    	'\\' ('0') 
+    ;
+
+
+
+/////////////////////////////////////
+
+
+  
+								
+							        
+								////////////////////////////////////////////////////// UTF8 char parsing here /////////////////////////    
+								        
+								/*
+								fragment UTF8_CodePoint_Above7bit_OK			// All higher code points allowed in Unicode UTF8 ==> (go to ASCII of core Evolvix for lower 7 bits above)
+												//    fragment    UTF8_CodePoint_Above7bit_OK
+								        :
+								                 (  
+								                 
+								                 //		fragment    UTF8_CodePoint_Sequence_OK__WithoutQuotes
+								                 //		( UTF8_Byte_1of1  )   |    // The first 7 bits of Unicode and/or ASCII ==> are combined above in other ways.
+								                 	
+								                 
+								                 	( UTF8_Byte_1of2  UTF8_Byte_2ofN  )
+								                 |	( UTF8_Byte_1of3  UTF8_Byte_2ofN UTF8_Byte_2ofN )
+								                 |	( UTF8_Byte_1of4  UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN )
+								                 |	( UTF8_Byte_1of5  UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN )
+								                 |	( UTF8_Byte_1of6  UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN UTF8_Byte_2ofN )                 
+								                 )+
+								                // TODO EXCLUDE "" and do proper structure.... for a text literal '"' '"'
+								        ;        
+								        //													//   HEX range		OCTAL range			Binary Range										
+								        //	maybe combine rest below in similar ways to the first 128 ...     and while doing it, list all illegal sequences				
+								    fragment UTF8_Byte_1of1 : (  '\u01'   '\u7F' ) ;		//  ('01'   '7F')	('001'   '177')		110xxxxx	= 	00000001 to	01111111	127	char above; Excluding Null Character 	
+								    
+								    fragment UTF8_Byte_1of2 : ( '\\' 'u' ('C0'   'DF') ) ;	// 	('C0'   'DF')	('300'   '337')		110xxxxx	= 	11000000 to	11011111	32	char
+								    fragment UTF8_Byte_1of3 : ( '\\' 'u' ('E0'   'EF') ) ;	// 	('E0'   'EF')	('340'   '357')		1110xxxx	= 	11100000 to	11101111	16 	char
+								    fragment UTF8_Byte_1of4 : ( '\\' 'u' ('F0'   'F7') ) ;	// 	('F0'   'F7')	('360'   '367')		11110xxx	= 	11110000 to	11110111	8 	char
+								    fragment UTF8_Byte_1of5 : ( '\\' 'u' ('F8'   'FB') ) ;	// 	('F8'   'FB')	('370'   '373')		111110xx	= 	11111000 to	11111011	4 	char
+								    fragment UTF8_Byte_1of6 : ( '\\' 'u' ('FC'   'FD') ) ;	// 	('FC'   'FD')	('374'   '375')		1111110x	= 	11111100 to	11111101	2 	char
+								    
+								    fragment UTF8_Byte_2ofN : ( '\\' 'u' ('80'   'BF') ) ;	//  ('80'   'BF')	('200'   '277')		10xxxxxx	= 	10000000 to	10111111	64 	char
+								    
+								    -----TODO NEXT: spell out the characters to get around the counting problem and check if \uFF is a valid way of entering characters!
+								    
+								    fragment UTF8_Byte_Illegal : ( '\uFE' | '\uFF' ) ;	// should never appear
+									// TODO: test for the UTF8 bytes above but without sufficiently many folloiwng 10xxxxxx bytes! that should be recognizeable and produce a valid error...
+								
+							*/
+								
+							
+							
+							fragment
+								OCTAL_ESC
+								    :   '\\' ('0'..'3') ('0'..'7') ('0'..'7')
+								    |   '\\' ('0'..'7') ('0'..'7')
+								    |   '\\' ('0'..'7')
+								    ;
+								
+							fragment
+								HEX_digit_full  : ('0'..'9' |'a'..'f'|'A'..'F') ;
+								
+							         
+								        
         
 
 
@@ -6827,7 +7046,6 @@ old_COMMENT_MULTI_LINE_NESTED_Unimportant
 
 
 
-*/
 
 
 fragment
@@ -6851,8 +7069,10 @@ COMMENT_MULTI_LINE_NESTED_START_Unimportant    	:	'!--'   ;   // This is the exc
 fragment
 COMMENT_MULTI_LINE_NESTED_END_Unimportant    	:	'--!'   ;   
 
+*/
 
 
+/*
 
 ///////////////////////
 // These rules should  never be reached if all lexer symbols above work fine!
@@ -6877,4 +7097,10 @@ fragment
 UNICODE_ESC
     :   '\\' 'u' HEX_DIGIT HEX_DIGIT HEX_DIGIT HEX_DIGIT
     ;
+*/
+
+	// TODO: Deactivate
+ ESC_SEQ 
+ 	:	FRAGMENT_DIGIT_0
+ 	;
 
