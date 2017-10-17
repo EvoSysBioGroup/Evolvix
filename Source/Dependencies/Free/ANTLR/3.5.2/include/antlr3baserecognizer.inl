@@ -260,6 +260,16 @@ void	BaseRecognizer<ImplTraits, StreamType>::displayRecognitionError(ANTLR_UINT8
 	//
 	SuperType* super = static_cast<SuperType*>(this);
 	super->displayRecognitionError(tokenNames, ex);
+	
+	
+	//  Lion 2017-10-08   Test-Code: to see if I can customize error messages here:  START
+	
+	            ELOG( MILESTONE_ALL ) << "Log Evolvix::Parser::TEST-Mockup: I was here to write an displayRecognitionError===";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+
+	            std::cout << "TEST-Mockup: I was here to write an displayRecognitionError " << ex << " <-- was ex" << endl;
+	
+	//  Lion 2017-10-08   Test-Code: to see if I can customize error messages here:  STOP
+
 }
 
 template< class ImplTraits, class StreamType >

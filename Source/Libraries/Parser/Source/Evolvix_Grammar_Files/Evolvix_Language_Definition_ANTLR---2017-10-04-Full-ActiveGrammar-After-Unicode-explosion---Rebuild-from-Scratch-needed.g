@@ -5853,17 +5853,6 @@ old_STRING
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 any_Letter_or_Digit_English_Evolvix_Core  
 : (
 		any_UPPERCASE_LETTER_English_Evolvix_Core 

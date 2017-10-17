@@ -97,9 +97,9 @@ EPB::Quest* Evolvix::Parser::Parse_Quest_File(const std::string Quest_File_Path)
     //                 ========== Parse Start ==========
     //"<<=== Parse Start"
     ELOG( MILESTONE_ALL ) << "Log Evolvix::Parser::Parse_Quest_File: ========== Parsing Started ===========";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
-    std::cout <<             "                                       ========== Parsing Started ==========="  << std::endl; 
+   // std::cout <<             "                                       ========== Parsing Started ==========="  << std::endl; 
     eParser.c_QuestFile();
-    std::cout <<             "                                       ========== Parsing Finished =========="  << std::endl; 
+   // std::cout <<             "                                       ========== Parsing Finished =========="  << std::endl; 
     ELOG( MILESTONE_ALL ) << "Log Evolvix::Parser::Parse_Quest_File: ========== Parsing Finished ==========";   // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
 
 

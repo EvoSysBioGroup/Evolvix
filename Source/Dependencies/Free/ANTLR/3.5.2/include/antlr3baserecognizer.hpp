@@ -38,6 +38,14 @@
 #include    "antlr3defs.hpp"
 #include    "antlr3collections.hpp"
 
+	//  Lion 2017-10-08   Test-Code: to see if I can customize error messages here:  START
+    
+        #include "Evolvix_Headers/Logger.hpp"
+        #include <iostream>
+
+	//  Lion 2017-10-08   Test-Code: to see if I can customize error messages here:  STOP
+
+
 ANTLR_BEGIN_NAMESPACE()
 
 /** \brief Base tracking context structure for all types of
