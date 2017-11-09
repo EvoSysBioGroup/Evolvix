@@ -1426,6 +1426,14 @@ ws_SingleWhiteSpace_ReadingAttempt
 	
 				// to help tell user where spaces are missing:
 				
+				
+					// to help tell user where spaces are missing:
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+				( 0 + $ws_SingleLineEnding.start->get_line()  ) ;                 // ->get_line()   ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+				( 1 + $ws_SingleLineEnding.stop->get_line() ) ;   // ->get_charPositionInLine()  ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+	
+			
 			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
 			//	( 0 + $ ws_SingleLineEnding.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
 			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
@@ -1462,10 +1470,10 @@ ws_SingleWhiteSpace_ReadingAttempt
 				}	
 	
 				// to help tell user where spaces are missing:
-			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-			//	( 0 + $ ws_SingleSpaceOrHorizontalTab->get_line() ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
-			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-			//	( 1 + $ ws_SingleSpaceOrHorizontalTab->get_charPositionInLine() ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+				( 0 + $ws_SingleSpaceOrHorizontalTab.start->get_line()   ) ;                 // ->get_line()ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+				( 1 + $ws_SingleSpaceOrHorizontalTab.stop->get_line()     ) ;   // ->get_charPositionInLine() ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 	
 	

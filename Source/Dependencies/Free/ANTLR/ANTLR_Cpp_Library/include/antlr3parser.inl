@@ -67,157 +67,157 @@ void Parser<ImplTraits>::fillExceptionData( ExceptionBaseType* ex )
 	ex->set_message("Unexpected token");
 }
 
-//////////////////////////////////////////////////////////////////////////////////////////////////////////
-//
-// The following error function was adapted by LL for Evolvix
-//
+// // //////////////////////////////////////////////////////////////////////////////////////////////////////////
+// // //
+// // // The following error function was adapted by LL for Evolvix
+// // //
+// // template< class ImplTraits >
+// // void Parser<ImplTraits>::displayRecognitionError( ANTLR_UINT8** tokenNames, ExceptionBaseType* ex )
+// // {
+// // 	typename ImplTraits::StringStreamType errtext;
+// //     errtext << "\n*** Oops! The Evolvix Parser had problems understanding your code near the following position: \n";
+// // 
+// // 
+// //     // Composing the User friendly part of the Error message
+// //     
+// // 	// See if there is a 'filename' we can use
+// // 	//
+// //     errtext << "    Filename    :   " ;
+// //     if( ex->get_streamName().empty() )
+// // 	{
+// // 		if(ex->get_token()->get_type() == CommonTokenType::TOKEN_EOF)
+// // 		{
+// // 			errtext << "End of input. \n";
+// // 		}
+// // 		else
+// // 		{
+// // 			errtext << "Unknown source. \n";
+// // 		}
+// // 	}
+// // 	else
+// // 	{   // there is a file name to report.
+// // 		errtext << ex->get_streamName() <<"\n" ;
+// // 	}
+// // 
+// // 	// Next comes the line number and position in line
+// // 	//
+// // 	errtext     << "    Linenumber  :   "
+// //                 << this->get_rec()->get_state()->get_exception()->get_line() << "   " 
+// //                 << "         Position in line :   "
+// //                 << (this->get_rec()->get_state()->get_exception()->get_charPositionInLine() +1 ) << "   \n" ;
+// //     
+// //     
+// //  
+// // 	errtext << "    Error reason is probably   ";
+// //  	ex->displayRecognitionError( tokenNames, errtext );
+// // 
+// // 
+// //    
+// //     
+// //     // Get Errors for experts...
+// //     
+// // 	errtext << "        For Experts : \n" ;
+// // 	errtext << "        Error Type:   " << this->get_rec()->get_state()->get_exception()->getType()
+// // 							<< "   Meaning:   "
+// // 							<< this->get_rec()->get_state()->get_exception()->get_message() 
+// //                             << "\n" ;
+// // 
+// // 
+// //     // Get the text of the token that is probably the cause for the error
+// // 	// Prepare the knowledge we know we have
+// // 
+// //     const CommonTokenType* theToken   = 
+// //                 this->get_rec()->get_state()->get_exception()->get_token();
+// // 	StringType  ttext			= theToken->toString();
+// // 	
+// //     if  (theToken != NULL)
+// // 	{
+// // 		if (theToken->get_type() == CommonTokenType::TOKEN_EOF)
+// // 		{
+// // 			errtext << "    Error occurred at the end of the file.  \n";
+// // 		}
+// // 		else
+// // 		{
+// // 			// Guard against null text in a token
+// // 			//
+// // 			errtext << "        Problem may be near:\n        " << ( ttext.empty() 
+// // 											? "        No text available. " : ttext ) << "\n";
+// // 		}
+// // 	}
+// // 
+// // 
+// // 	// errtext << "        Error reason is probably ";
+// // 	errtext << "\n";
+// // 
+// // 
+// //     //	ex->displayRecognitionError( tokenNames, errtext );
+// //     
+// //     // print to screen:
+// // 	ImplTraits::displayRecognitionError( errtext.str() );
+// // 
+// // 
+// // 
+// // }
+// // 
+// // 
+// // 
+// // // The untouched C++ error reporting function form the original ANTLR C++ Target:
+// // //
 template< class ImplTraits >
 void Parser<ImplTraits>::displayRecognitionError( ANTLR_UINT8** tokenNames, ExceptionBaseType* ex )
 {
 	typename ImplTraits::StringStreamType errtext;
-    errtext << "\n*** Oops! The Evolvix Parser had problems understanding your code near the following position: \n";
-
-
-    // Composing the User friendly part of the Error message
-    
 	// See if there is a 'filename' we can use
 	//
-    errtext << "    Filename    :   " ;
-    if( ex->get_streamName().empty() )
+	if( ex->get_streamName().empty() )
 	{
 		if(ex->get_token()->get_type() == CommonTokenType::TOKEN_EOF)
 		{
-			errtext << "End of input. \n";
+			errtext << "-end of input-(";
 		}
 		else
 		{
-			errtext << "Unknown source. \n";
+			errtext << "-unknown source-(";
 		}
 	}
 	else
-	{   // there is a file name to report.
-		errtext << ex->get_streamName() <<"\n" ;
+	{
+		errtext << ex->get_streamName() << "(";
 	}
 
-	// Next comes the line number and position in line
+	// Next comes the line number
 	//
-	errtext     << "    Linenumber  :   "
-                << this->get_rec()->get_state()->get_exception()->get_line() << "   " 
-                << "         Position in line :   "
-                << (this->get_rec()->get_state()->get_exception()->get_charPositionInLine() +1 ) << "   \n" ;
-    
-    
- 
-	errtext << "    Error reason is probably   ";
- 	ex->displayRecognitionError( tokenNames, errtext );
+	errtext << this->get_rec()->get_state()->get_exception()->get_line() << ") ";
+	errtext << " : error " << this->get_rec()->get_state()->get_exception()->getType()
+							<< " : "
+							<< this->get_rec()->get_state()->get_exception()->get_message();
 
-
-   
-    
-    // Get Errors for experts...
-    
-	errtext << "        For Experts : \n" ;
-	errtext << "        Error Type:   " << this->get_rec()->get_state()->get_exception()->getType()
-							<< "   Meaning:   "
-							<< this->get_rec()->get_state()->get_exception()->get_message() 
-                            << "\n" ;
-
-
-    // Get the text of the token that is probably the cause for the error
 	// Prepare the knowledge we know we have
+	//
+	const CommonTokenType* theToken   = this->get_rec()->get_state()->get_exception()->get_token();
+	StringType ttext			= theToken->toString();
 
-    const CommonTokenType* theToken   = 
-                this->get_rec()->get_state()->get_exception()->get_token();
-	StringType  ttext			= theToken->toString();
-	
-    if  (theToken != NULL)
+	errtext << ", at offset , "
+			<< this->get_rec()->get_state()->get_exception()->get_charPositionInLine();
+	if  (theToken != NULL)
 	{
 		if (theToken->get_type() == CommonTokenType::TOKEN_EOF)
 		{
-			errtext << "    Error occurred at the end of the file.  \n";
+			errtext << ", at <EOF>";
 		}
 		else
 		{
 			// Guard against null text in a token
 			//
-			errtext << "        Problem may be near:\n        " << ( ttext.empty() 
-											? "        No text available. " : ttext ) << "\n";
+			errtext << "\n    near " << ( ttext.empty()
+											? "<no text for the token>" : ttext ) << "\n";
 		}
 	}
 
-
-	// errtext << "        Error reason is probably ";
-	errtext << "\n";
-
-
-    //	ex->displayRecognitionError( tokenNames, errtext );
-    
-    // print to screen:
+	ex->displayRecognitionError( tokenNames, errtext );
 	ImplTraits::displayRecognitionError( errtext.str() );
-
-
-
 }
 
-
-
-// The untouched C++ error reporting function form the original ANTLR C++ Target:
-//
-//template< class ImplTraits >
-//void Parser<ImplTraits>::displayRecognitionError( ANTLR_UINT8** tokenNames, ExceptionBaseType* ex )
-//{
-//	typename ImplTraits::StringStreamType errtext;
-//	// See if there is a 'filename' we can use
-//	//
-//	if( ex->get_streamName().empty() )
-//	{
-//		if(ex->get_token()->get_type() == CommonTokenType::TOKEN_EOF)
-//		{
-//			errtext << "-end of input-(";
-//		}
-//		else
-//		{
-//			errtext << "-unknown source-(";
-//		}
-//	}
-//	else
-//	{
-//		errtext << ex->get_streamName() << "(";
-//	}
-//
-//	// Next comes the line number
-//	//
-//	errtext << this->get_rec()->get_state()->get_exception()->get_line() << ") ";
-//	errtext << " : error " << this->get_rec()->get_state()->get_exception()->getType()
-//							<< " : "
-//							<< this->get_rec()->get_state()->get_exception()->get_message();
-//
-//	// Prepare the knowledge we know we have
-//	//
-//	const CommonTokenType* theToken   = this->get_rec()->get_state()->get_exception()->get_token();
-//	StringType ttext			= theToken->toString();
-//
-//	errtext << ", at offset , "
-//			<< this->get_rec()->get_state()->get_exception()->get_charPositionInLine();
-//	if  (theToken != NULL)
-//	{
-//		if (theToken->get_type() == CommonTokenType::TOKEN_EOF)
-//		{
-//			errtext << ", at <EOF>";
-//		}
-//		else
-//		{
-//			// Guard against null text in a token
-//			//
-//			errtext << "\n    near " << ( ttext.empty()
-//											? "<no text for the token>" : ttext ) << "\n";
-//		}
-//	}
-//
-//	ex->displayRecognitionError( tokenNames, errtext );
-//	ImplTraits::displayRecognitionError( errtext.str() );
-//}
-//
 
 
 
