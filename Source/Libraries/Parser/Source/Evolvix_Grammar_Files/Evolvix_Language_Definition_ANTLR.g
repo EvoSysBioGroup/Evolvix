@@ -28,6 +28,126 @@ grammar Evolvix_Language_Definition_ANTLR ;
  
 // TODO: Produce an error message whenever users choose an identifier that is actually a keyword.... (else the parser will complain and it looks like as if out of nowhere...)
  
+ 
+ 
+ 
+ 
+//////////////////////////////////////////////////////////////////////////////////////////
+//    
+//    
+//    
+//    Token Info - Passive ANTLRv3r5p2 Listening API    of    antlr3commontoken.hpp        
+//    ========================================================================================== 
+//    
+//    Can be called on any token a rule might provide access to like this, for example:
+//    
+//        $OneOfMyRules_with_StartAndStopToken.start->get_line()
+//        $OneOfMyRules_with_StartAndStopToken.stop->get_line()
+//    
+//    The following common token API functions can be called for either of them 
+//    (Lion thinks as of 2017-11-09; still need to test this, maybe they only work for start;
+//    also, the active token-stream manipulation calls are not given here):
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_line() ;  
+//                            //  Pointer to Fn that gets line number where the token resides
+//                            
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_charPositionInLine() ;  
+//                            //  Pointer to Fn that gets pos number ( offset in line where token exists)
+//    
+//    StringType      result = $OneOfMyRules_with_StartAndStopToken.start->toString() ; 
+//                            // more user friendly type of token variant of getText() below
+//                            // Pointer to Fn getting a text representation of this token that 
+//                            // can be printed with embedded control codes such as \n is replaced 
+//                            // with the printable sequence "\\n". This also yields a string 
+//                            // structure that can be used more easily than the pointer to 
+//                            // the input stream in certain situations.
+//                            //
+//                            // Raw API: careful:  
+//                            // $OneOfMyRules_with_StartAndStopToken.start->getText() has only a pointer to
+//                            // non-escaped text of token (not the friendly pANTLR3_STRING from above! ) 
+//    
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->getType() ;  
+//                            //  Pointer to Fn that gets the type of the token.
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_channel() ;  
+//                            //  Pointer to Fn that gets the channel into which the token was placed 
+//                            //  allowing parsers to tune in and out of such channels for diverse purposes.
+//                            //  channel 99 is by definition "Hidden" and makes its content be ignored. 
+//    
+//    //  ANTLR_MARKER        //  is an element of the current token input stream 
+//                            //  and points to some token index in the range of 0...n-1 
+//    
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_tokenIndex() ;  
+//                            //  Pointer to Fn that gets the index 0...n-1 of the token in the token input stream.
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_startIndex() ;  
+//                            //  Pointer to Fn that gets the start index of the token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical with    get_tokenIndex
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_stopIndex() ;  
+//                            //  Pointer to Fn that gets the stop index for this token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical or +1 of get_startIndex () for 1 character tokens. ???
+//                            
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_lineStart() ;  
+//                            //  Pointer to Fn that gets the line start for this token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical or +1 of get_startIndex () for 1 character tokens. ???
+//                            
+//                                
+//                                
+//                                
+//                            
+//    
+//    Risky Token Stream manipulation ANTLRv3r5p2 API Function Calls (sometimes used by ANTLR3). 
+//    ========================================================================================== 
+//    
+//    //      Pointer to a function that 'might' be able to set the text associated
+//    //      with a token. Imaginary tokens such as an ANTLR3_CLASSIC_TOKEN may actually
+//    //      do this, however many tokens such as ANTLR3_COMMON_TOKEN do not actaully have
+//    //      strings associated with them but just point into the current input stream. These
+//    //      tokens will implement this function with a function that errors out (probably
+//    //      drastically.
+//    void    set_tokText( const StringType& text );
+//    void	setText(ANTLR_UINT8* text);
+//    void	setText(const char* text);
+//    
+//    //      Pointer to Fn that sets the type of this token
+//    void	set_type(ANTLR_UINT32 ttype);
+//    
+//    //      Pointer to Fn that sets the 'line' number where this token reside
+//    void set_line(ANTLR_UINT32 line);
+//    
+//    //      Pointer to Fn that sets the offset in the line where this token exists
+//    void	set_charPositionInLine(ANTLR_INT32 pos);
+//    
+//    //      Pointer to Fn that sets the channel that this token should belong to
+//    void set_channel(ANTLR_UINT32 channel);
+//    
+//    //      Pointer to Fn that can set the token index of this token in the token input stream.
+//    void	set_tokenIndex(ANTLR_MARKER tokenIndex);
+//    
+//    //      Pointer to Fn that sets the start index in the input stream for this token.
+//    void	set_startIndex(ANTLR_MARKER index);
+//    
+//    //      Pointer to Fn that sets the stop index in the input stream for this token.
+//    void	set_stopIndex(ANTLR_MARKER index);
+//    
+//    //      (Lion-Assumed 2017-11 TODO: Test ):      
+//    //      Pointer to Fn that sets the stop index in the input stream for this token.
+//    void	set_lineStart( const StreamDataType* lineStart );
+//    
+//    
+//    	
+ 
+ 
+ 
+ 
+ 
+ 
 options
 {
     language = Cpp  ;	// pp Cpp C	// 2017-07 Lion: Switch to C from Cpp for testing in ANTLRworks 1.4.3, but DONT forget to switch back to CPP before compiling with python developer automation -test (antr commandline does it differently)
@@ -1384,68 +1504,324 @@ wso // == WhitespaceOptional // WhitespaceMustHaveOne // WhitespaceRecommended W
 	;	
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//    
+//    
+//    
+//    Token Info - Passive ANTLRv3r5p2 Listening API    of    antlr3commontoken.hpp        
+//    ========================================================================================== 
+//    
+//    Can be called on any token a rule might provide access to like this, for example:
+//    
+//        $OneOfMyRules_with_StartAndStopToken.start->get_line()
+//        $OneOfMyRules_with_StartAndStopToken.stop->get_line()
+//    
+//    The following common token API functions can be called for either of them 
+//    (Lion thinks as of 2017-11-09; still need to test this, maybe they only work for start;
+//    also, the active token-stream manipulation calls are not given here):
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_line() ;  
+//                            //  Pointer to Fn that gets line number where the token resides
+//                            
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_charPositionInLine() ;  
+//                            //  Pointer to Fn that gets pos number ( offset in line where token exists)
+//    
+//    StringType      result = $OneOfMyRules_with_StartAndStopToken.start->toString() ; 
+//                            // more user friendly type of token variant of getText() below
+//                            // Pointer to Fn getting a text representation of this token that 
+//                            // can be printed with embedded control codes such as \n is replaced 
+//                            // with the printable sequence "\\n". This also yields a string 
+//                            // structure that can be used more easily than the pointer to 
+//                            // the input stream in certain situations.
+//                            //
+//                            // Raw API: careful:  
+//                            // $OneOfMyRules_with_StartAndStopToken.start->getText() has only a pointer to
+//                            // non-escaped text of token (not the friendly pANTLR3_STRING from above! ) 
+//    
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->getType() ;  
+//                            //  Pointer to Fn that gets the type of the token.
+//    
+//    ANTLR_UINT32    result = $OneOfMyRules_with_StartAndStopToken.start->get_channel() ;  
+//                            //  Pointer to Fn that gets the channel into which the token was placed 
+//                            //  allowing parsers to tune in and out of such channels for diverse purposes.
+//                            //  channel 99 is by definition "Hidden" and makes its content be ignored. 
+//    
+//    //  ANTLR_MARKER        //  is an element of the current token input stream 
+//                            //  and points to some token index in the range of 0...n-1 
+//    
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_tokenIndex() ;  
+//                            //  Pointer to Fn that gets the index 0...n-1 of the token in the token input stream.
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_startIndex() ;  
+//                            //  Pointer to Fn that gets the start index of the token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical with    get_tokenIndex
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_stopIndex() ;  
+//                            //  Pointer to Fn that gets the stop index for this token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical or +1 of get_startIndex () for 1 character tokens. ???
+//                            
+//                            
+//    ANTLR_MARKER    result = $OneOfMyRules_with_StartAndStopToken.start->get_lineStart() ;  
+//                            //  Pointer to Fn that gets the line start for this token as an   
+//                            //  index position in the token input stream.
+//                            //  TODO: check if this is identical or +1 of get_startIndex () for 1 character tokens. ???
+//                            
+//                                
+//                                
+//                                
+//                            
+//    
+//    Risky Token Stream manipulation ANTLRv3r5p2 API Function Calls (sometimes used by ANTLR3). 
+//    ========================================================================================== 
+//    
+//    //      Pointer to a function that 'might' be able to set the text associated
+//    //      with a token. Imaginary tokens such as an ANTLR3_CLASSIC_TOKEN may actually
+//    //      do this, however many tokens such as ANTLR3_COMMON_TOKEN do not actaully have
+//    //      strings associated with them but just point into the current input stream. These
+//    //      tokens will implement this function with a function that errors out (probably
+//    //      drastically.
+//    void    set_tokText( const StringType& text );
+//    void	setText(ANTLR_UINT8* text);
+//    void	setText(const char* text);
+//    
+//    //      Pointer to Fn that sets the type of this token
+//    void	set_type(ANTLR_UINT32 ttype);
+//    
+//    //      Pointer to Fn that sets the 'line' number where this token reside
+//    void set_line(ANTLR_UINT32 line);
+//    
+//    //      Pointer to Fn that sets the offset in the line where this token exists
+//    void	set_charPositionInLine(ANTLR_INT32 pos);
+//    
+//    //      Pointer to Fn that sets the channel that this token should belong to
+//    void set_channel(ANTLR_UINT32 channel);
+//    
+//    //      Pointer to Fn that can set the token index of this token in the token input stream.
+//    void	set_tokenIndex(ANTLR_MARKER tokenIndex);
+//    
+//    //      Pointer to Fn that sets the start index in the input stream for this token.
+//    void	set_startIndex(ANTLR_MARKER index);
+//    
+//    //      Pointer to Fn that sets the stop index in the input stream for this token.
+//    void	set_stopIndex(ANTLR_MARKER index);
+//    
+//    //      (Lion-Assumed 2017-11 TODO: Test ):      
+//    //      Pointer to Fn that sets the stop index in the input stream for this token.
+//    void	set_lineStart( const StreamDataType* lineStart );
+//    
+//    
+//    	
+
+
+
+
+
+
+		
 ws_SingleWhiteSpace_ReadingAttempt
-	
-		// @ after
-		// see DEBUG output below for indicating positions of recognized whitespaces
-		// 
-		// Higher level Functions will : Output a warning to log and screen 
-		// IFF there was NO whitespace where one was expected.  
-		// ==> Goal: Train users to work with Evolvix Whitespace
+
+    // @ after
+    // see DEBUG output below for indicating positions of recognized whitespaces
+    // 
+    // Higher level Functions will : Output a warning to log and screen 
+    // IFF there was NO whitespace where one was expected.  
+    // ==> Goal: Train users to work with sufficient Whitespace in Evolvix 
 		
-		
-	:
+:
 			// Later: Todo integrate Comments ...
 			// COMMENT_MULTI_LINE_NESTED_Unimportant   
 			// Must follow after Multi line comment to avoid allowing Single line comments to mask multi-line comments in "//  !!/ " 
 			// old_COMMENT_SINGLE_LINE 
 
-	 	(	// should be equivalent to ws
-			( 	ws_SingleLineEnding 
-			{
-				// Execute for live visualization of Whitespace positions
-				if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
-					
-					// Remember the last potential whitespace single position, that may not have been parsed	
-					ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
-						<< "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for ws_SingleSpaceOrHorizontalTab and "W" for ws_SingleLineEnding etc.
-					//	<< "line"    <<  ( 0 + $ ws_SingleLineEnding.line  ) // ANTLR line 1 = 1st line in TextWrangler too
-					//	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding.pos ) //ANTLR pos0 = 1st char in line
-					//	<< "line"    <<  ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					//	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-						; 
-					// std::cout << "Wle" ; // << std::endl
-					// << " line ending  LineNumber = "  << ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
-					// << " line ending  Position = "   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
-					// << " parsed   ->"  << $ ws_SingleLineEnding->getText() << "<-" << std::endl   
-					
-					//   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
-					//   TEST : see if they also work for missing parse text... (i.e. nothing there...)
-					 	 			
-				}	
-	
-				// to help tell user where spaces are missing:
-				
-				
-					// to help tell user where spaces are missing:
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-				( 0 + $ws_SingleLineEnding.start->get_line()  ) ;                 // ->get_line()   ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
-				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $ws_SingleLineEnding.stop->get_line() ) ;   // ->get_charPositionInLine()  ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
-	
-			
-			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
-			//	( 0 + $ ws_SingleLineEnding.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
-			//	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-			//	( 1 + $ ws_SingleLineEnding.pos ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
-	
-	
-							 ELOG( MILESTONE_KEY ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
-				<< "Log Parser worked through another line... "    
-				;
+(	    // should be equivalent to 1 character of ws (WhiteSpace);
+	 	
+    ( 	ws_SingleLineEnding 
+    {
+        // Execute for live visualization of Whitespace positions
+        if (  Debug_Parser_Verbosity_Current >= static_cast<long>(DebugParser__WhitespaceAndComments_Tracking_enum ) ) {
+    
+            // Remember the last potential whitespace single position, that may not have been parsed	
+            ELOG( STATE_ALL ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+                << "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for ws_SingleSpaceOrHorizontalTab and "W" for ws_SingleLineEnding etc.
+            //	<< "line"    <<  ( 0 + $ ws_SingleLineEnding.line  ) // ANTLR line 1 = 1st line in TextWrangler too
+            //	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding.pos ) //ANTLR pos0 = 1st char in line
+            //	<< "line"    <<  ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+            //	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+                ; 
+            // std::cout << "Wle" ; // << std::endl
+            // << " line ending  LineNumber = "  << ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+            // << " line ending  Position = "   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+            // << " parsed   ->"  << $ ws_SingleLineEnding->getText() << "<-" << std::endl   
+    
+            //   Both of the following work in C++:  getCharPositionInLine  get_charPositionInLine
+            //   TEST : see if they also work for missing parse text... (i.e. nothing there...)
+                    
+                    
+                    
+                                    // std::cout << "Wle" ; // << std::endl
+                                    // << " line ending  LineNumber = "  << ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+                                    // << " line ending  Position = "   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+                                    
+                                    
+                                    
+                                    
+                                    // << " parsed   ->"  << $ ws_SingleLineEnding->getText() << "<-" << std::endl   
+    
 
-					
-			}
+        ELOG(   ERROR_CATASTROPHE   ) 
+                                        // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, 
+                                        // DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, 
+                                        // WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, 
+                                        // ERROR_CATASTROPHE//
+                                        
+                << "WS-le: "    // Indicate to users that any whitespace was recognized, where "w" stands for ws_SingleSpaceOrHorizontalTab and "W" for ws_SingleLineEnding etc.
+                
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_line   : " <<     $ws_SingleLineEnding.start->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.start->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.start->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.start->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.start->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.start->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.start->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.start->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_lineStart   : " <<     $ws_SingleLineEnding.start->get_lineStart()   // 
+                            << "\n"<< "start Done. " 
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_line   : " <<     $ws_SingleLineEnding.stop->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.stop->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.stop->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.stop->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.stop->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.stop->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_lineStart   : " <<     $ws_SingleLineEnding.stop->get_lineStart()   // 
+                            << "\n"<< "stop Done. " 
+                            
+        ;
+                            
+                          
+                            
+                
+            //	<< "line"    <<  ( 0 + $ ws_SingleLineEnding->get_line() ) // ANTLR line 1 = 1st line in TextWrangler too
+            //	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding->get_charPositionInLine() ) //ANTLR pos0 = 1st char in line
+             //   ;                 
+            //	<< "line"    <<  ( 0 + $ ws_SingleLineEnding.line  ) // ANTLR line 1 = 1st line in TextWrangler too
+            //	<< ", pos"   <<  ( 1 + $ ws_SingleLineEnding.pos ) //ANTLR pos0 = 1st char in line
+
+                
+//                    
+//                    
+//                        
+//                            Brief Token Info Overview  of  Passive ANTLRv3r5p2 Listening API of antlr3commontoken.hpp        
+//                            ========================================================================================== 
+//    
+//                            Call that may be made for any token that a rule might specify (start, stop, ...)
+//                                ANTLR_UINT32 result = $MyRuleX.start    ->get_line()
+//                                ANTLR_UINT32 result = $MyRuleX.start    ->get_charPositionInLine()
+//                                StringType   result = $MyRuleX.start    ->toString()  // encoded of type pANTLR3_STRING
+//                                ANTLR_UINT32 result = $MyRuleX.start    ->getType()
+//                                ANTLR_UINT32 result = $MyRuleX.start    ->get_channel()
+//                                ANTLR_MARKER result = $MyRuleX.start    ->get_tokenIndex()
+//                                ANTLR_MARKER result = $MyRuleX.start    ->get_startIndex()
+//                                ANTLR_MARKER result = $MyRuleX.start    ->get_stopIndex()
+//                                ANTLR_MARKER result = $MyRuleX.start    ->get_lineStart()
+//                            //  ANTLR_MARKER // element of current token input stream, points to an index in range of 0...n-1 
+
+
+                       
+                    
+                    
+}	
+
+
+
+
+
+
+
+
+
+// to help tell user where spaces are missing:
+    eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+            ( 0 + $ws_SingleLineEnding.start->get_line()  ) ;                 
+            
+            // ->get_line()   ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+            
+            
+	            
+	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+	( 1 + $ws_SingleLineEnding.start->get_charPositionInLine() ) ;   // ->get_charPositionInLine()  ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+
+
+        //	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
+        //	( 0 + $ ws_SingleLineEnding.line ) ; // ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
+        //	eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
+        //	( 1 + $ ws_SingleLineEnding.pos ) ;//ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+
+
+        ELOG( MILESTONE_KEY ) 
+
+        // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL,
+        //              MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, 
+        //              ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+           << "Log Parser worked through another line... "    
+           
+                           
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_line   : " <<     $ws_SingleLineEnding.start->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.start->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.start->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.start->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.start->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.start->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.start->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.start->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_lineStart   : " <<     $ws_SingleLineEnding.start->get_lineStart()   // 
+                            << "\n"<< "start Done. " 
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_line   : " <<     $ws_SingleLineEnding.stop->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.stop->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.stop->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.stop->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.stop->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.stop->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_lineStart   : " <<     $ws_SingleLineEnding.stop->get_lineStart()   // 
+                            << "\n"<< "stop Done. " 
+                            
+
+        ;
+
+    
+}
 			)
 		| 	
 			(	ws_SingleSpaceOrHorizontalTab
@@ -1473,19 +1849,44 @@ ws_SingleWhiteSpace_ReadingAttempt
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_LineInFile   = 
 				( 0 + $ws_SingleSpaceOrHorizontalTab.start->get_line()   ) ;                 // ->get_line()ANTLR line 1 = 1st line in TextWrangler too ; // not specified if it worked or not; 0 = invalid; 1 = 1st line;
 				eParseVar_Whitespace_in_ThisFile_LastAttemptToReadWhitespace_was_at_CharInLine   = 
-				( 1 + $ws_SingleSpaceOrHorizontalTab.stop->get_line()     ) ;   // ->get_charPositionInLine() ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
+				( 1 + $ws_SingleSpaceOrHorizontalTab.start->get_charPositionInLine()     ) ;   // ->get_charPositionInLine() ANTLR pos0 = 1st char in line ; // not specified if it worked or not; 0 = invalid; 1 = 1st char;
 	
 	
 	
 		
-							 ELOG( MILESTONE_KEY ) // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
-				<< "Log Parser worked through another space or tab... "    
-				;
+			ELOG( MILESTONE_KEY ) << "Log Parser worked through another space or tab... "    
+			// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+                
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_line   : " <<     $ws_SingleLineEnding.start->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.start->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.start->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.start->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.start->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.start->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.start->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.start->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.start->get_lineStart   : " <<     $ws_SingleLineEnding.start->get_lineStart()   // 
+                            << "\n"<< "start Done. " 
+                
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_line   : " <<     $ws_SingleLineEnding.stop->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
+                            	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.stop->get_charPositionInLine()   // 
+                           	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.stop->toString()  << "<---" // 
+                            
+                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.stop->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.stop->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.stop->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_lineStart   : " <<     $ws_SingleLineEnding.stop->get_lineStart()   // 
+                            << "\n"<< "stop Done. " 
+                       ;       
 
-			}
-			)
-		)  
-	;
+		}
+	)
+)  
+;
 			
 			
 		
