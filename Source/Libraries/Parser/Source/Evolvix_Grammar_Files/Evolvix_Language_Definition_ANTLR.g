@@ -1637,7 +1637,6 @@ wso // == WhitespaceOptional // WhitespaceMustHaveOne // WhitespaceRecommended W
 
 
 
-
 		
 ws_SingleWhiteSpace_ReadingAttempt
 
@@ -1785,11 +1784,140 @@ ws_SingleWhiteSpace_ReadingAttempt
 
 
         ELOG( MILESTONE_KEY ) 
+			// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
 
         // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL,
         //              MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, 
         //              ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
-           << "Log Parser worked through another line... "    
+        
+        
+                
+        
+           << "Log EvolvixCoreParser ==> Rule: ws_SingleWhiteSpace_ReadingAttempt found ==> Case: ws_SingleLineEnding ==> Details: line ending"
+           << "\n"<< "Lexer  GrammarFile 		: " <<     " TBD from  const char* Evolvix_Language_Definition_ANTLRLexer::getGrammarFileName()"
+           << "\n"<< "Parser GrammarFile 		: " <<     getGrammarFileName() 
+           
+          
+
+           << "\n"<< "SourceFile parsed : " <<    "To be implemented"
+			<< "\n" 
+			<< "\n"<< "**** Rule                   : ws_SingleWhiteSpace_ReadingAttempt  " 
+			<< "\n"<< "Start Token (first token already belonging to currently parsed Rule) has these Infos : " 
+			<< "\n"<< " 	Line in File 		   : " <<      $ws_SingleLineEnding.start->get_line()   					// ANTLR line 1 = 1st line 		in TextWrangler 
+			<< "\n"<< " 	Position in Line	   : " <<   (  $ws_SingleLineEnding.start->get_charPositionInLine()+ 1 )  	// ANTLR posi 0 = 1st position 	in TextWrangler  
+			<< "\n"<< " 	Token Type Name (ID)   : " <<      getTokenNames()[   $ws_SingleLineEnding.stop->getType() 		]      	// 
+										<< "  ( " <<     					$ws_SingleLineEnding.start->getType()  << " ) " 	// 
+			
+			<< "\n"<< " 	Channel    Name (ID)   : " <<  "To be named  ( " << $ws_SingleLineEnding.start->get_channel()  << " ) "   //  
+			
+			<< "\n"<< " 	Token Position in File : " 	<<     $ws_SingleLineEnding.start->get_tokenIndex()   // 
+			
+									<< " ( from  " 	<<     $ws_SingleLineEnding.start->get_startIndex()   // 
+									<< "  to  " 	<<     $ws_SingleLineEnding.start->get_stopIndex()   << "  )" // 
+			<< "\n"<< " 	SourceFile Text from beginning of line : "    // 
+			<< "\n"<< " 	--->" <<     $ws_SingleLineEnding.start->get_lineStart()  << "<---" // 
+			<< "\n"<< " 	4Geeks: Internal Error Message from the Parser ( ANTLR3 token->toString() ): " 
+			<< "\n"<< " 	--->" <<     $ws_SingleLineEnding.start->toString()  << "<---" // 
+			
+			<< "\n"<< "Stop Token (last token still belonging to currently parsed Rule) has these Infos : " 
+			<< "\n"<< " 	Line in File 		   : " <<      $ws_SingleLineEnding.stop->get_line()   					// ANTLR line 1 = 1st line 		in TextWrangler 
+			<< "\n"<< " 	Position in Line	   : " <<   (  $ws_SingleLineEnding.stop->get_charPositionInLine()+ 1 )  	// ANTLR posi 0 = 1st position 	in TextWrangler  
+			<< "\n"<< " 	Token Type Name (ID)   : " <<      getTokenNames()[   $ws_SingleLineEnding.stop->getType() 		]      	// 
+										<< "  ( " <<     					$ws_SingleLineEnding.stop->getType()  << " ) " 	// 
+			
+			<< "\n"<< " 	Channel    Name (ID)   : " <<  "To be named  ( " << $ws_SingleLineEnding.stop->get_channel()  << " ) "   //  
+			
+			<< "\n"<< " 	Token Position in File : " 	<<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
+			
+									<< " ( from  " 	<<     $ws_SingleLineEnding.stop->get_startIndex()   // 
+									<< "  to  " 	<<     $ws_SingleLineEnding.stop->get_stopIndex()   << "  )" // 
+			<< "\n"<< " 	SourceFile Text from beginning of line : "    // 
+			<< "\n"<< " 	--->" <<     $ws_SingleLineEnding.stop->get_lineStart()  << "<---" // 
+			<< "\n"<< " 	4Geeks: Internal Error Message from the Parser ( ANTLR3 token->toString() ): " 
+			<< "\n"<< " 	--->" <<     $ws_SingleLineEnding.stop->toString()  << "<---" // 
+			<< "\n"<< "**** End ****\n" 
+
+		// CodeCatchup: (Lion 2017-11-17)
+		// Instructions for how to construct these messages:
+		
+
+			// Table of all token names in symbolic order, mainly used for error reporting. 
+			// Cpp: using namespace antlr3;  which means that the following line is NOT in the antlr3 namespace
+			// ANTLR_UINT8* Evolvix_Language_Definition_ANTLRParserTokenNames[347+4]  = { 
+			//		  (ANTLR_UINT8*) "<invalid>",       //  String to print to indicate an invalid token 
+			//        (ANTLR_UINT8*) "<NextToken>",
+			//       }
+                  // The following worked and was equivalent to the shorter function call used in the end (i.e.  getTokenNames()[  $ws_SingleLineEnding.stop->getType() ] ; see below   ):     
+                  //         	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                  //         	<< "\n"<< "getType (text from dereferencing  Evolvix_Language_Definition_ANTLRParserTokenNames[ $ws_SingleLineEnding.stop->getType() ]  : " 
+                  //         		<<     Evolvix_Language_Definition_ANTLRParserTokenNames[  $ws_SingleLineEnding.stop->getType() ]     // 
+                  //         	// the following did NOT work:   since this is not in the namespace antlr3:   *antlr3::Evolvix_Language_Definition_ANTLRParserTokenNames[  $ws_SingleLineEnding.stop->getType() ]     // 
+			// 
+            //         
+			//  // Return token names used by this parser:  
+			//  // The returned pointer is used as an index into the token names table 
+			//  // (using the token number as the index = return Pointer to first char * in the table )
+			//  //    static ANTLR_UINT8**	getTokenNames()   {      return Evolvix_Language_Definition_ANTLRParserTokenNames;  }
+			//		      cout:   << "\n"<< "getType (text from dereferencing  getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]  : " 
+			//                    <<    getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]     // 
+					
+					
+					
+					
+					
+//    
+						//      Symbolic definitions of all the tokens that the parser will work with.
+						//    
+						//      class Evolvix_Language_Definition_ANTLRParserTokens
+						//      {   public: enum Tokens  {
+						//    		EOF_TOKEN = Evolvix_Language_Definition_ANTLRParserImplTraits::CommonTokenType::TOKEN_EOF 
+						//    		// special case
+						//                    Antlr will define EOF, but we can't use that as it it is too common in in C header 
+						//                    files and that would be confusing. There is no way to filter this out at the moment
+						//                    so we just undef it here for now. That isn't the value we get back from C recognizers
+						//                    anyway. We are looking for ANTLR_TOKEN_EOF.
+						//    		, ASCII_C_Control_CARRIAGE_RETURN = 5           // Standard Rules look like this. 
+						//    		, ASCII_C_Control_LINE_FEED = 8 
+						//    		// ...  Symbolic definitions of all the tokens that the parser will work with.
+						//    	    , UTF8_CodePoint_Above7bit_OK = 340 
+						//          };  // end enum
+						//      };      // end class
+						//    
+						//      Access enums for back-translating in the course as follows:
+						//      
+						//          x =  $MyRule.start->getType()          // gets the start-token of MyRule. 
+						//
+						//      
+						//          Define something similar to S005_ParameterArray,
+						//          where the position of each element coincides with the one determined by the Parser-Enum
+						//          Then use the parser number to look up the texts.
+
+        
+        
+        
+        
+        //  The following code was the original where the working translation was found; Keep for now for futher debugging. The code above maybe too "nice" to be informative....
+        //  ultimately the code below has to go or be formalihzed too...
+        
+        
+        
+                                    	<< "\n\n\n\n\n\n\n------------------------------------- rest is MM much less polished ----------"
+                            	<< "\n"<< "getType (text from dereferencing  getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]  : " 
+                            		<<    getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]     // 
+                            	
+		
+                            	
+                            	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.stop->get_channel()   // 
+                            	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
+                            	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.stop->get_startIndex()   // 
+                            << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.stop->get_stopIndex()   // 
+                            	<< "\n"<< "$ws_SingleLineEnding.stop->get_lineStart   : " <<     $ws_SingleLineEnding.stop->get_lineStart()   // 
+                            << "\n"<< "stop Done. " 
+
+        
+        
+        
+           << "\n\n\nLog Parser worked through another line... "    
            
                            
                 
@@ -1809,7 +1937,33 @@ ws_SingleWhiteSpace_ReadingAttempt
                             	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.stop->get_charPositionInLine()   // 
                            	<< "\n"<< "toString   : --->" <<     $ws_SingleLineEnding.stop->toString()  << "<---" // 
                             
-                            	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                            
+
+
+
+					// Table of all token names in symbolic order, mainly used for error reporting. 
+					// Cpp: using namespace antlr3;  which means that the following line is NOT in the antlr3 namespace
+					// ANTLR_UINT8* Evolvix_Language_Definition_ANTLRParserTokenNames[347+4]  = { 
+					//		  (ANTLR_UINT8*) "<invalid>",       //  String to print to indicate an invalid token 
+					//        (ANTLR_UINT8*) "<NextToken>",
+					//       }
+                    // The following worked and was equivalent to the shorter function call used in the end (i.e.  getTokenNames()[  $ws_SingleLineEnding.stop->getType() ] ; see below   ):     
+                    //         	<< "\n"<< "getType   : " <<     $ws_SingleLineEnding.stop->getType()   // 
+                    //         	<< "\n"<< "getType (text from dereferencing  Evolvix_Language_Definition_ANTLRParserTokenNames[ $ws_SingleLineEnding.stop->getType() ]  : " 
+                    //         		<<     Evolvix_Language_Definition_ANTLRParserTokenNames[  $ws_SingleLineEnding.stop->getType() ]     // 
+                    //         	// the following did NOT work:   since this is not in the namespace antlr3:   *antlr3::Evolvix_Language_Definition_ANTLRParserTokenNames[  $ws_SingleLineEnding.stop->getType() ]     // 
+					// 
+                    //         
+					//  // Return token names used by this parser:  
+					//  // The returned pointer is used as an index into the token names table 
+					//  // (using the token number as the index = return Pointer to first char * in the table )
+					//  //    static ANTLR_UINT8**	getTokenNames()   {      return Evolvix_Language_Definition_ANTLRParserTokenNames;  }
+
+                            	<< "\n"<< "getType (text from dereferencing  getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]  : " 
+                            		<<    getTokenNames()[  $ws_SingleLineEnding.stop->getType() ]     // 
+                            	
+		
+                            	
                             	<< "\n"<< "get_channel   : " <<     $ws_SingleLineEnding.stop->get_channel()   // 
                             	<< "\n"<< "get_tokenIndex   : " <<     $ws_SingleLineEnding.stop->get_tokenIndex()   // 
                             	<< "\n"<< "get_startIndex   : " <<     $ws_SingleLineEnding.stop->get_startIndex()   // 
@@ -1819,7 +1973,8 @@ ws_SingleWhiteSpace_ReadingAttempt
                             
 
         ;
-
+        
+						
     
 }
 			)
@@ -1854,9 +2009,65 @@ ws_SingleWhiteSpace_ReadingAttempt
 	
 	
 		
-			ELOG( MILESTONE_KEY ) << "Log Parser worked through another space or tab... "    
-			// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
                 
+                
+                
+                
+        ELOG( MILESTONE_KEY ) 
+			// Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL, MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE//
+
+        // Severity:= one of SEVERITY_ALL, STATE_ALL, STATE_MID, STATE_KEY, DEBUG_ALL, DEBUG_MID, DEBUG_KEY, MILESTONE_ALL,
+        //              MILESTONE_MID, MILESTONE_KEY, WARNING_ALL, WARNING_MID, WARNING_KEY, ERROR_EASY, 
+        //              ERROR_BY_USER, ERROR_BY_CODER, ERROR_JAMMEDJOB, ERROR_IN_SCIENCE, ERROR_CATASTROPHE
+        
+        
+                
+        
+           << "Log EvolvixCoreParser ==> Rule: ws_SingleWhiteSpace_ReadingAttempt found ==> Case: ws_SingleSpaceOrHorizontalTab ==> Details: space or tab "
+           << "\n"<< "Lexer  GrammarFile 		: " <<     " TBD from  const char* Evolvix_Language_Definition_ANTLRLexer::getGrammarFileName()"
+           << "\n"<< "Parser GrammarFile 		: " <<     getGrammarFileName() 
+           
+          
+
+           << "\n"<< "SourceFile parsed : " <<    "To be implemented"
+			<< "\n" 
+			<< "\n"<< "**** Rule                   : ws_SingleWhiteSpace_ReadingAttempt  " 
+			<< "\n"<< "Start Token (first token already belonging to currently parsed Rule) has these Infos : " 
+			<< "\n"<< " 	Line in File 		   : " <<      $ws_SingleSpaceOrHorizontalTab.start->get_line()   					// ANTLR line 1 = 1st line 		in TextWrangler 
+			<< "\n"<< " 	Position in Line	   : " <<   (  $ws_SingleSpaceOrHorizontalTab.start->get_charPositionInLine()+ 1 )  	// ANTLR posi 0 = 1st position 	in TextWrangler  
+			<< "\n"<< " 	Token Type Name (ID)   : " <<      getTokenNames()[   $ws_SingleSpaceOrHorizontalTab.stop->getType() 		]      	// 
+										<< "  ( " <<     					$ws_SingleSpaceOrHorizontalTab.start->getType()  << " ) " 	// 
+			
+			<< "\n"<< " 	Channel    Name (ID)   : " <<  "To be named  ( " << $ws_SingleSpaceOrHorizontalTab.start->get_channel()  << " ) "   //  
+			
+			<< "\n"<< " 	Token Position in File : " 	<<     $ws_SingleSpaceOrHorizontalTab.start->get_tokenIndex()   // 
+			
+									<< " ( from  " 	<<     $ws_SingleSpaceOrHorizontalTab.start->get_startIndex()   // 
+									<< "  to  " 	<<     $ws_SingleSpaceOrHorizontalTab.start->get_stopIndex()   << "  )" // 
+			<< "\n"<< " 	SourceFile Text from beginning of line : "    // 
+			<< "\n"<< " 	--->" <<     $ws_SingleSpaceOrHorizontalTab.start->get_lineStart()  << "<---" // 
+			<< "\n"<< " 	4Geeks: Internal Error Message from the Parser ( ANTLR3 token->toString() ): " 
+			<< "\n"<< " 	--->" <<     $ws_SingleSpaceOrHorizontalTab.start->toString()  << "<---" // 
+			
+			<< "\n"<< "Stop Token (last token still belonging to currently parsed Rule) has these Infos : " 
+			<< "\n"<< " 	Line in File 		   : " <<      $ws_SingleSpaceOrHorizontalTab.stop->get_line()   					// ANTLR line 1 = 1st line 		in TextWrangler 
+			<< "\n"<< " 	Position in Line	   : " <<   (  $ws_SingleSpaceOrHorizontalTab.stop->get_charPositionInLine()+ 1 )  	// ANTLR posi 0 = 1st position 	in TextWrangler  
+			<< "\n"<< " 	Token Type Name (ID)   : " <<      getTokenNames()[   $ws_SingleSpaceOrHorizontalTab.stop->getType() 		]      	// 
+										<< "  ( " <<     					$ws_SingleSpaceOrHorizontalTab.stop->getType()  << " ) " 	// 
+			
+			<< "\n"<< " 	Channel    Name (ID)   : " <<  "To be named  ( " << $ws_SingleSpaceOrHorizontalTab.stop->get_channel()  << " ) "   //  
+			
+			<< "\n"<< " 	Token Position in File : " 	<<     $ws_SingleSpaceOrHorizontalTab.stop->get_tokenIndex()   // 
+			
+									<< " ( from  " 	<<     $ws_SingleSpaceOrHorizontalTab.stop->get_startIndex()   // 
+									<< "  to  " 	<<     $ws_SingleSpaceOrHorizontalTab.stop->get_stopIndex()   << "  )" // 
+			<< "\n"<< " 	SourceFile Text from beginning of line : "    // 
+			<< "\n"<< " 	--->" <<     $ws_SingleSpaceOrHorizontalTab.stop->get_lineStart()  << "<---" // 
+			<< "\n"<< " 	4Geeks: Internal Error Message from the Parser ( ANTLR3 token->toString() ): " 
+			<< "\n"<< " 	--->" <<     $ws_SingleSpaceOrHorizontalTab.stop->toString()  << "<---" // 
+			<< "\n"<< "**** End ****\n" 
+
+                /*
                 
                             	<< "\n"<< "$ws_SingleLineEnding.start->get_line   : " <<     $ws_SingleLineEnding.start->get_line()   // ANTLR line 1 = 1st line in TextWrangler too
                             	<< "\n"<< "get_charPositionInLine   : " <<     $ws_SingleLineEnding.start->get_charPositionInLine()   // 
@@ -1881,7 +2092,9 @@ ws_SingleWhiteSpace_ReadingAttempt
                             << "\n"<< "get_stopIndex   : " <<     $ws_SingleLineEnding.stop->get_stopIndex()   // 
                             	<< "\n"<< "$ws_SingleLineEnding.stop->get_lineStart   : " <<     $ws_SingleLineEnding.stop->get_lineStart()   // 
                             << "\n"<< "stop Done. " 
-                       ;       
+                            
+                            */
+           ;       
 
 		}
 	)
