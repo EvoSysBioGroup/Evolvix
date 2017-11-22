@@ -84,7 +84,8 @@ https://github.com/antlr/antlr3/issues/182
 
 
     Gariben commented on Jan 6
-    If you try to build the C++ Target in HPUX, somehow the pair in the TokensType::iterator has a different value than the reference... the ANTLR_MARKER becomes const-qualified, and therefore you can't dereference the pair, breaking any instances with TokensType::iterators being dereferenced.
+    If you try to build the C++ Target in HPUX, somehow the pair in the TokensType::iterator has a different value than the reference... 
+    the ANTLR_MARKER becomes const-qualified, and therefore you can't dereference the pair, breaking any instances with TokensType::iterators being dereferenced.
 
     I don't know why this is happening, but I was able to get it to build by const qualifying the UnOrderedMapType and OrderedMapType in antlr3memory.h    (= antlr3memory.hpp on my system, LL):
 
